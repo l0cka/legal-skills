@@ -3,7 +3,7 @@
   "jurisdiction": "ACT",
   "forums": ["Supreme Court of the Australian Capital Territory", "Magistrates Court of the Australian Capital Territory"],
   "holiday_table": "act",
-  "note": "Verified against legislation.act.gov.au on 2026-08-26. The Court Procedures Rules 2006 contain no time-reckoning rule of their own; the Legislation Act 2001 applies to every ACT Act and statutory instrument, so periods under the rules are worked out under s 151 (table item 2: a period 'after' a stated day or event excludes that day) and roll under s 151A to the next 'working day', which for a thing done at a court registry is a day the registry is open (dictionary, pt 1). Rule 6300(1) closes the registry on Saturdays, Sundays, public holidays, days between 26 December and 1 January, and days a registrar directs. The script approximates registry-open days with the weekend-and-public-holiday table; the 27-31 December closure is recorded as an uncertain window in that table so the script refuses rather than guesses, and every computed date carries a warning to confirm the registry was open. Legislation Act s 152 (continuing effect of obligations) is not a time-reckoning rule and is not tabled. Magistrates Court civil claims are governed by the same rules (CPR r 6(1)); no Magistrates Court-specific period is tabled. An entry returned to pending-verification fails closed until re-verified.",
+  "note": "Verified against legislation.act.gov.au on 2026-08-26; Court Procedures Rules 2006 (SL2006-29) version R73 (effective 1 August 2026, SL2026-11) re-confirmed current on legislation.act.gov.au on 2026-12-16. The Court Procedures Rules 2006 contain no time-reckoning rule of their own; the Legislation Act 2001 applies to every ACT Act and statutory instrument, so periods under the rules are worked out under s 151 (table item 2: a period 'after' a stated day or event excludes that day) and roll under s 151A to the next 'working day', which for a thing done at a court registry is a day the registry is open (dictionary, pt 1). Rule 6300(1) closes the registry on Saturdays, Sundays, public holidays, days between 26 December and 1 January, and days a registrar directs. The script approximates registry-open days with the weekend-and-public-holiday table; the 27-31 December closure is recorded as an uncertain window in that table so the script refuses rather than guesses, and every computed date carries a warning to confirm the registry was open. Legislation Act s 152 (continuing effect of obligations) is not a time-reckoning rule and is not tabled. Magistrates Court civil claims are governed by the same rules (CPR r 6(1)); no Magistrates Court-specific period is tabled. An entry returned to pending-verification fails closed until re-verified.",
   "computation_provisions": [
     {
       "id": "act-la-s151",
@@ -27,7 +27,7 @@
       "role": "registry_closure_days",
       "summary": "The registry must be open between 9.15 am and 1 pm and between 2 pm and 4.15 pm each day other than a Saturday, Sunday or public holiday (r 6300(1)(a)), a day that falls between 26 December in a year and 1 January the following year (r 6300(1)(b)), or a day or part-day a registrar directs the registry to be closed (r 6300(1)(c)). Read with the 'working day' definition, these are the days on which a filing period cannot end.",
       "source_url": "https://www.legislation.act.gov.au/sl/2006-29/",
-      "evidence": {"state": "verified", "checked": "2026-08-26", "method": "Plain HTTP download of the official current republication PDF (DownloadFile/sl/2006-29/current/PDF), text extracted with pdftotext and r 6300 read in full.", "version": "Republication No 73, effective 1 August 2026 (last amendment SL2026-11)"}
+      "evidence": {"state": "verified", "checked": "2026-12-16", "method": "Full r 6300 text read from official republication R73 PDF on 2026-08-26; ACT Legislation Register page (sl/2006-29) re-checked on 2026-12-16 confirming R73 remains current.", "version": "Republication No 73, effective 1 August 2026 (last amendment SL2026-11; re-checked 16 December 2026)"}
     }
   ],
   "period_rules": [
@@ -46,7 +46,7 @@
         "A defendant may take no step without a notice of intention to respond or defence except with leave (r 100); a defendant challenging jurisdiction or asserting an irregularity must file a conditional notice of intention to respond (r 111).",
         "Rollover is computed as the next weekday that is not a listed ACT public holiday; s 151A moves the last day to the next 'working day', which for filing means a day the registry is open (r 6300(1)) — the 27-31 December closure is an uncertain window in the holiday table and a registrar-directed closure is not, so confirm the registry was open on the candidate date."
       ],
-      "evidence": {"state": "verified", "checked": "2026-08-26", "method": "Plain HTTP download of the official current republication PDF, text extracted with pdftotext; period and trigger in r 102(1)(a) confirmed exactly, r 102(1)(b)-(3), r 100 and r 111 read for the warnings.", "version": "Republication No 73, effective 1 August 2026 (last amendment SL2026-11)"}
+      "evidence": {"state": "verified", "checked": "2026-12-16", "method": "Full text of rr 100, 102 and 111 read from official republication R73 PDF on 2026-08-26; ACT Legislation Register page (sl/2006-29) re-checked on 2026-12-16 confirming R73 remains current.", "version": "Republication No 73, effective 1 August 2026 (last amendment SL2026-11; re-checked 16 December 2026)"}
     },
     {
       "id": "act-cpr-appeal-notice-ca",
@@ -62,7 +62,7 @@
         "Further time may be allowed by the Supreme Court on an application filed before the end of the 28-day period (r 5405(1)(b)); after that, div 5.4.3 (leave to appeal out of time from final judgments) applies, and the Court of Appeal may at any time and for special reasons give leave to file (r 5405(2)).",
         "Rollover is computed as the next weekday that is not a listed ACT public holiday; s 151A moves the last day to the next 'working day', which for filing means a day the registry is open (r 6300(1)) — the 27-31 December closure is an uncertain window in the holiday table and a registrar-directed closure is not, so confirm the registry was open on the candidate date."
       ],
-      "evidence": {"state": "verified", "checked": "2026-08-26", "method": "Plain HTTP download of the official current republication PDF, text extracted with pdftotext; period and trigger in r 5405(1)(b) confirmed exactly, r 5405(1)(a) and (2) read for the warnings.", "version": "Republication No 73, effective 1 August 2026 (last amendment SL2026-11)"}
+      "evidence": {"state": "verified", "checked": "2026-12-16", "method": "Full text of r 5405 read from official republication R73 PDF on 2026-08-26; ACT Legislation Register page (sl/2006-29) re-checked on 2026-12-16 confirming R73 remains current.", "version": "Republication No 73, effective 1 August 2026 (last amendment SL2026-11; re-checked 16 December 2026)"}
     }
   ]
 }

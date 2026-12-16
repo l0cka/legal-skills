@@ -54,8 +54,9 @@ To triage a received NDA use `$triage-inbound-nda`.
    into mutual duties silently. Check any liability or indemnity interaction;
    apply the [UCT checklist](../../references/unfair-contract-terms-checklist.md)
    if standard-form consumer/small-business coverage is possible. Verify any
-   statutory proposition with `$check-commonwealth-legislation`. Run
-   `review-draft-against-checklist` before handing over.
+   statutory proposition with `$check-commonwealth-legislation`. Complete the
+   reconciliation and marker checks inline; run `$review-draft-against-checklist`
+   only when the user requests a separate post-draft checklist review.
 
 ## Result contract
 

@@ -1,6 +1,6 @@
 ---
 name: map-evidence-inconsistencies
-description: Where matter documents and accounts agree, diverge or are silent on each fact, as a Word file. Use for witness preparation and cross-examination. For the chronology use `$build-evidence-chronology`. Never decides which account is right.
+description: Map where matter documents agree, diverge or are silent per fact, as a Word file. Use for witness prep. For chronologies use `$build-evidence-chronology`. Never decides which account is right.
 ---
 
 # Map Evidence Inconsistencies
@@ -35,6 +35,16 @@ For the chronology use `$build-evidence-chronology`.
      `candidate` and ask the practitioner to confirm before treating the map as
      complete.
    - State that the map covers only the supplied and readable sources.
+   <!-- ai-tool:code -->
+   - When supplied files are PDFs and command execution is available, extract
+     page-indexed text, metadata, SHA-256 and Bates/exhibit IDs offline first
+     (optional `pdfplumber`/`pypdf`/`pikepdf`/`pdftotext`; fails closed with
+     `UNAVAILABLE` if absent):
+
+     ```bash
+     python3 <skill-root>/../build-evidence-chronology/scripts/extract_pdf_bundle.py <pdf_or_dir>... --output bundle.json [--max-pages N]
+     ```
+   <!-- /ai-tool:code -->
 2. Build the fact-by-source review table.
    - Use the runtime's native review-table or structured document-review feature
      when available. Do not replace an available native table with prose.
@@ -75,6 +85,29 @@ For the chronology use `$build-evidence-chronology`.
      do not shrink text to force the table onto fewer pages.
    - Mark the document `DRAFT - HUMAN REVIEW REQUIRED`. Use reviewer names,
      firm branding or matter identifiers only when supplied or approved.
+   <!-- ai-tool:code -->
+   - When command execution is available and no custom Word template is
+     supplied, generate the formatted A4 `.docx` deterministically with the
+     shared stdlib helper (accepts `--input <file.json>` or stdin; pass
+     `--force` only with user confirmation to overwrite):
+
+     ```bash
+     python3 <skill-root>/../build-evidence-chronology/scripts/build_evidence_docx.py --input inconsistency-map.json --output <destination.docx>
+     ```
+
+     Input JSON keys: required `title` and `tables` (`[{"heading", "columns": [...], "rows": [[...]]}]`);
+     optional `matter_label`, `orientation` (`"landscape"` default or `"portrait"`),
+     `status_banner`, `generated_on`, `scope`, and `sections` (`[{"heading", "items": [...] | "text": "..."}]`).
+     Resolve `<skill-root>` as the directory containing this `SKILL.md`.
+   - When the user also requests a companion Excel schedule alongside (never
+     in place of) the `.docx`, generate a formatted `.xlsx` workbook (same JSON
+     payload keys; optional `openpyxl`, fails closed with `UNAVAILABLE` if
+     absent):
+
+     ```bash
+     python3 <skill-root>/../build-evidence-chronology/scripts/build_schedule_xlsx.py --kind inconsistency_map --input inconsistency-map.json --output <destination.xlsx> [--force]
+     ```
+   <!-- /ai-tool:code -->
 6. Check traceability and gaps.
    - Confirm that every matrix cell other than `silent` points to a source and
      usable pinpoint or an express pinpoint limitation, and that every
@@ -86,6 +119,15 @@ For the chronology use `$build-evidence-chronology`.
      contains the expected sections and rows. Use the runtime's document
      preview when available and inspect every page. If visual inspection is
      unavailable, state that limitation in the document and result status.
+   <!-- ai-tool:code -->
+   - For offline visual QA when LibreOffice (`soffice`) and Poppler (`pdftoppm`
+     or `pdf2image`) are installed, render each page to PNG and inspect the
+     images (fails closed with `UNAVAILABLE` if absent):
+
+     ```bash
+     python3 <skill-root>/../build-evidence-chronology/scripts/render_docx_preview.py --input <destination.docx> --output-dir <preview-dir> [--dpi 150] [--max-pages 20]
+     ```
+   <!-- /ai-tool:code -->
 
 ## Court use
 
@@ -138,4 +180,14 @@ agreed fact. Do not claim the map is complete beyond the supplied and readable
 sources or the confirmed fact list. Do not alter, send, file, publish or
 disclose source documents or the map without separate human authorisation. Do
 not substitute Markdown, PDF, a spreadsheet or prose-only output for the
+required `.docx` map.
+
+## AI-tool mode
+
+Use this section when the host cannot run code. The AI-tool bundle ships this
+section and leaves the code steps out; hosts that can run code ignore it.
+General rules: [AI-tool mode](../../references/ai-tool-mode.md).
+
+Use the host's native Word document export or return `NOT READY` if the host
+cannot produce a valid `.docx`. Never substitute prose or Markdown for the
 required `.docx` map.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify WA Judgment"
+  short_description: "Confirm a Western Australian court or tribunal citation at the WA eCourts Portal"
+  default_prompt: "Use $verify-wa-judgment to confirm this Western Australian citation exists at the WA eCourts Portal and record its provenance."

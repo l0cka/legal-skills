@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-from layout import PLUGIN, area_cases, area_markdown, area_skill_files, case_prompt, load_case
+from layout import EVALS, PLUGIN, area_cases, area_markdown, area_skill_files, case_prompt, load_case
 
 ROOT = Path(__file__).resolve().parents[1]
 AREA = "contract-review"
@@ -106,7 +106,7 @@ class AustralianContractReviewTests(unittest.TestCase):
                 self.assertTrue("VERIFIED" in row or "verify against" in row)
 
     def test_reference_only_reuse_and_boundary_scenarios_are_exercised(self) -> None:
-        case = load_case(PLUGIN / "evals" / f"{AREA}-renewal-on-commencement" / "case.yaml")
+        case = load_case(EVALS / f"{AREA}-renewal-on-commencement" / "case.yaml")
         prompt = case_prompt(case)
         grader = next(grader["criteria"] for grader in case["graders"] if grader["name"] == "workflow")
         self.assertIn("reference-only", prompt)

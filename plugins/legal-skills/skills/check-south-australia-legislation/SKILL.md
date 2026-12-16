@@ -1,6 +1,6 @@
 ---
 name: check-south-australia-legislation
-description: Verify South Australian legislation at the official SA legislation publisher - in force, version on a date, citation match. Use for South Australian law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify SA legislation on legislation.sa.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check South Australia Legislation

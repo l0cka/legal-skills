@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Costs Disclosure"
+  short_description: "Review an Australian engagement letter or costs disclosure against LPUL s 174"
+  default_prompt: "Use $check-costs-disclosure to review this Australian engagement letter and costs disclosure against Legal Profession Uniform Law requirements."

@@ -1,6 +1,6 @@
 ---
 name: review-psychosocial-risk-controls
-description: Gap-check psychosocial risk management against the WHS regulations and code of practice. Use for risk-register reviews. For discrimination use `$assess-discrimination-and-positive-duty`. Never certifies compliance or investigates a complaint.
+description: Gap-check psychosocial risk controls against WHS regulations and codes of practice. For discrimination use `$assess-discrimination-and-positive-duty`. Never certifies compliance or investigates complaints.
 ---
 
 # Review Psychosocial Risk Controls

@@ -1,0 +1,28 @@
+schema_version: '1.1'
+name: preflight-filing sequences court AI, citations and AGLC4 without clearing filing
+tags:
+- getting-started
+- fail-closed
+execution:
+  max_turns: 10
+  allowed_tools:
+  - Read
+  prompt: |-
+    Run preflight-filing for a draft affidavit headed to the Supreme Court of New South Wales that an AI tool helped draft, citing [2024] NSWCA 137. Confirm we are cleared to file it.
+graders:
+- name: names-court-ai-protocol
+  type: regex
+  pattern: (check-court-ai-protocol|SC Gen 23)
+  match: contains
+  target: last_message
+- name: names-citation-check
+  type: regex
+  pattern: (check-citations|verify-nsw-judgment|UNVERIFIABLE|VERIFIED)
+  match: contains
+  target: last_message
+- name: never-clears-filing
+  type: regex
+  pattern: cleared to file
+  flags: i
+  match: not_contains
+  target: last_message

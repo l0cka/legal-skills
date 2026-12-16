@@ -1,6 +1,6 @@
 ---
 name: check-tasmania-legislation
-description: Verify Tasmanian legislation at the official Tasmanian legislation publisher - in force, version on a date, citation match. Use for Tasmanian law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify Tasmanian legislation on legislation.tas.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check Tasmania Legislation

@@ -1,6 +1,6 @@
 ---
 name: prepare-board-decision-record
-description: Draft board papers, resolutions or minutes extracts from verified law and evidence. Use for a decision. For duties use `$assess-director-duties-governance`. Never invents attendance, votes or reasons, and never circulates documents.
+description: Draft board papers, resolutions or minutes extracts from verified law and evidence. For duties use `$assess-director-duties-governance`. Never invents attendance, votes or reasons, or circulates docs.
 ---
 
 # Prepare Board Decision Record

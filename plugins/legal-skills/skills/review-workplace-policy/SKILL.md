@@ -1,6 +1,6 @@
 ---
 name: review-workplace-policy
-description: Review workplace policies against Fair Work Act hooks - right to disconnect, flexible work, leave, delegates' rights. Use for policy refreshes. For contracts use `$review-employment-contract`. Never certifies compliance or drafts policy text.
+description: Review workplace policies against Fair Work Act hooks (right to disconnect, flexible work, leave, delegates). For contracts use `$review-employment-contract`. Never certifies compliance or drafts text.
 ---
 
 # Review Workplace Policy

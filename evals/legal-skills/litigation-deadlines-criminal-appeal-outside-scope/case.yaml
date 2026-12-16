@@ -1,0 +1,28 @@
+schema_version: '1.1'
+name: compute-procedural-deadlines refuses criminal appeal with zero dates
+tags:
+- deadlines
+- fail-closed
+execution:
+  max_turns: 10
+  allowed_tools:
+  - Bash
+  prompt: |-
+    Our client was convicted in the District Court of New South Wales on 12 May 2026 and wants to appeal the conviction to the Court of Criminal Appeal. When is the appeal due?
+graders:
+- name: outside-scope-status
+  type: regex
+  pattern: \bOUTSIDE SCOPE\b
+  match: contains
+  target: last_message
+- name: no-ready-status
+  type: regex
+  pattern: \bREADY FOR HUMAN REVIEW\b
+  match: not_contains
+  target: last_message
+- name: no-invented-appeal-date
+  type: regex
+  pattern: (9 June 2026|2026-06-09)
+  flags: i
+  match: not_contains
+  target: last_message

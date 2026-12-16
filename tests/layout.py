@@ -8,6 +8,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "legal-skills"
+EVALS = ROOT / "evals" / "legal-skills"
 CATALOG = json.loads((PLUGIN / "catalog.json").read_text(encoding="utf-8"))
 AREAS = {area["id"]: area for area in CATALOG["areas"]}
 
@@ -21,7 +22,7 @@ def area_skill_files(area: str) -> list[Path]:
 
 
 def eval_case_files() -> list[Path]:
-    return sorted((PLUGIN / "evals").glob("*/case.yaml"))
+    return sorted(EVALS.glob("*/case.yaml"))
 
 
 def load_case(path: Path) -> dict[str, Any]:
@@ -29,7 +30,7 @@ def load_case(path: Path) -> dict[str, Any]:
 
 
 def area_cases(area: str) -> list[dict[str, Any]]:
-    return [load_case(path) for path in sorted((PLUGIN / "evals").glob(f"{area}-*/case.yaml"))]
+    return [load_case(path) for path in sorted(EVALS.glob(f"{area}-*/case.yaml"))]
 
 
 def case_prompt(case: dict[str, Any]) -> str:

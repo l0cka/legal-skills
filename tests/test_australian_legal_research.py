@@ -467,6 +467,9 @@ class AustralianCaseLawPluginTests(unittest.TestCase):
         "verify-hca-judgment",
         "verify-nsw-judgment",
         "verify-qld-judgment",
+        "verify-wa-judgment",
+        "verify-sa-judgment",
+        "verify-tribunal-judgment",
         "verify-federal-judgment",
         "verify-case-quote",
     }
@@ -475,6 +478,9 @@ class AustralianCaseLawPluginTests(unittest.TestCase):
         "verify-hca-judgment",
         "verify-nsw-judgment",
         "verify-qld-judgment",
+        "verify-wa-judgment",
+        "verify-sa-judgment",
+        "verify-tribunal-judgment",
         "verify-federal-judgment",
         "verify-case-quote",
     )
@@ -587,6 +593,37 @@ class ParseCitationTests(unittest.TestCase):
         self.assertEqual(record["court"], "Supreme Court of Victoria")
         self.assertIsNone(record["route"])
         self.assertIn("not yet supported", record["note"])
+        self.assertIn("supremecourt.vic.gov.au", record["manual_source"])
+
+    def test_wa_sa_and_tribunal_citations_route_to_their_verifiers(self) -> None:
+        cases = (
+            ("[2024] WASC 1", "verify-wa-judgment"),
+            ("[2023] WASAT 12", "verify-wa-judgment"),
+            ("(2020) 55 WAR 1", "verify-wa-judgment"),
+            ("[2024] SASC 10", "verify-sa-judgment"),
+            ("[2023] SACAT 5", "verify-sa-judgment"),
+            ("(2021) 138 SASR 1", "verify-sa-judgment"),
+            ("[2025] FWCFB 266", "verify-tribunal-judgment"),
+            ("[2025] ARTA 14", "verify-tribunal-judgment"),
+        )
+        for citation, expected in cases:
+            with self.subTest(citation=citation):
+                self.assertEqual(parse_citation.parse(citation)["route"], expected)
+
+    def test_victorian_and_other_unsupported_courts_return_manual_sources(self) -> None:
+        for citation, domain in (
+            ("[2023] VCC 100", "countycourt.vic.gov.au"),
+            ("[2024] VCAT 42", "vcat.vic.gov.au"),
+            ("(2022) 67 VR 1", "supremecourt.vic.gov.au"),
+            ("[2024] TASSC 3", "supremecourt.tas.gov.au"),
+            ("[2024] ACTSC 5", "courts.act.gov.au"),
+            ("[2024] NTSC 7", "supremecourt.nt.gov.au"),
+            ("[2024] ATP 2", "takeovers.gov.au"),
+        ):
+            with self.subTest(citation=citation):
+                record = parse_citation.parse(citation)
+                self.assertIsNone(record["route"])
+                self.assertIn(domain, record["manual_source"])
 
     def test_unknown_court_identifier_has_no_route(self) -> None:
         record = parse_citation.parse("[2020] ZZZ 1")
@@ -609,6 +646,38 @@ class ParseCitationTests(unittest.TestCase):
         record = parse_citation.parse("Smith v Jones")
         self.assertEqual(record["citation_type"], "unknown")
         self.assertIsNone(record["route"])
+
+
+VIC_SCRIPT = PLUGIN / "skills" / "check-victoria-legislation" / "scripts" / "vic_lookup.py"
+VIC = load_script("vic_lookup", VIC_SCRIPT)
+QLD_SCRIPT = PLUGIN / "skills" / "check-queensland-legislation" / "scripts" / "qld_lookup.py"
+QLD = load_script("qld_lookup", QLD_SCRIPT)
+
+
+class VicAndQldLookupTests(unittest.TestCase):
+    def test_vic_lookup_builds_in_force_and_version_urls(self) -> None:
+        result = VIC.build_urls("interpretation-legislation-act-1984", "acts", "in-force", "134")
+        self.assertEqual(
+            result["versionPage"],
+            "https://www.legislation.vic.gov.au/in-force/acts/interpretation-legislation-act-1984/134",
+        )
+        self.assertIn("do not establish", result["warning"])
+        with self.assertRaises(VIC.LookupInputError):
+            VIC.build_urls("Bad Slug!", "acts")
+        with self.assertRaises(VIC.LookupInputError):
+            VIC.build_urls("test-act-2020", "acts", "as-made", "001")
+
+    def test_qld_lookup_builds_current_and_point_in_time_urls(self) -> None:
+        result = QLD.build_urls("act-1954-003", "inforce", "2026-08-14")
+        self.assertEqual(
+            result["wholeHtml"],
+            "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-08-14/act-1954-003",
+        )
+        self.assertIn("does not prove the title operated", result["warning"])
+        with self.assertRaises(QLD.LookupInputError):
+            QLD.build_urls("bad-id", "inforce")
+        with self.assertRaises(QLD.LookupInputError):
+            QLD.build_urls("act-1954-003", "inforce", "2026-02-30")
 
 
 # --- AGLC4 citation formatting ---------------------------------------------

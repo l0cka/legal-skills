@@ -26,12 +26,13 @@
     {
       "id": "getting-started",
       "displayName": "Getting Started",
-      "shortDescription": "Four commands you type to set up profiles, start a matter, check every citation in a draft and see what the plugin covers.",
+      "shortDescription": "Five commands you type to set up profiles, start a matter, check citations, pre-flight a court filing and see what the plugin covers.",
       "lawCheckedOn": "2026-11-10",
       "skills": [
         "setup",
         "start",
         "check-citations",
+        "preflight-filing",
         "help"
       ]
     },
@@ -157,6 +158,7 @@
       "lawCheckedOn": "2026-10-13",
       "skills": [
         "build-negotiation-redline-memo",
+        "check-costs-disclosure",
         "check-unfair-contract-terms",
         "configure-review-playbook",
         "review-commercial-agreement",
@@ -191,6 +193,7 @@
         "configure-corporations-governance",
         "maintain-corporations-governance-calendar",
         "prepare-board-decision-record",
+        "respond-regulatory-notice",
         "review-corporations-governance-framework"
       ],
       "methodDocument": "governance-source-and-control-method.md",
@@ -276,7 +279,10 @@
         "verify-federal-judgment",
         "verify-hca-judgment",
         "verify-nsw-judgment",
-        "verify-qld-judgment"
+        "verify-qld-judgment",
+        "verify-sa-judgment",
+        "verify-tribunal-judgment",
+        "verify-wa-judgment"
       ]
     },
     {

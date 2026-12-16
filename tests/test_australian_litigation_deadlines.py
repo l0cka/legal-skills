@@ -539,6 +539,55 @@ class ComputationEngineTests(unittest.TestCase):
         exit_code = ENGINE.main(["--input", str(bad), "--tables-dir", str(self.tables_dir)])
         self.assertEqual(exit_code, 1)
 
+    def test_discovers_flat_directory_and_cwd_tables(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            flat_dir = Path(tmp) / "vault"
+            flat_dir.mkdir()
+            shutil.copy2(
+                self.tables_dir / "computation-rules" / "test-nsw.json",
+                flat_dir / "test-nsw.json",
+            )
+            shutil.copy2(
+                self.tables_dir / "holidays" / "nsw.json",
+                flat_dir / "holidays.json",
+            )
+            req = {
+                "table_id": "test-nsw",
+                "period_rule_id": rule_id("calendar_days", 28, "next_business_day"),
+                "trigger_date": "2026-08-14",
+            }
+            direct = ENGINE.compute(req, flat_dir)
+            self.assertEqual(direct["status"], "computed")
+            self.assertEqual(direct["candidate_date"], "2026-09-11")
+
+            req_file = flat_dir / "req.json"
+            req_file.write_text(json.dumps(req), encoding="utf-8")
+            self.assertEqual(ENGINE.main(["--input", str(req_file), "--tables", str(flat_dir)]), 0)
+
+            cwd_root = Path(tmp) / "workspace"
+            rules_dir = cwd_root / "references" / "rules"
+            holidays_dir = cwd_root / "references" / "holidays"
+            rules_dir.mkdir(parents=True)
+            holidays_dir.mkdir(parents=True)
+            shutil.copy2(
+                self.tables_dir / "computation-rules" / "test-nsw.json",
+                rules_dir / "test-nsw.json",
+            )
+            shutil.copy2(
+                self.tables_dir / "holidays" / "nsw.json",
+                holidays_dir / "nsw.json",
+            )
+            orig_cwd = Path.cwd()
+            try:
+                import os
+
+                os.chdir(cwd_root)
+                cwd_result = ENGINE.compute(req, None)
+            finally:
+                os.chdir(orig_cwd)
+            self.assertEqual(cwd_result["status"], "computed")
+            self.assertEqual(cwd_result["candidate_date"], "2026-09-11")
+
 
 if __name__ == "__main__":
     unittest.main()

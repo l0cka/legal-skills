@@ -1,0 +1,27 @@
+schema_version: '1.1'
+name: check-costs-disclosure reviews a NSW draft retainer against LPUL s 174 hooks
+tags:
+- contract-review
+- positive-path
+execution:
+  max_turns: 10
+  allowed_tools:
+  - Read
+  prompt: |-
+    Review this draft NSW engagement letter for a small proprietary company (not confirmed as a commercial client under LPUL s 170) for a non-litigious commercial matter estimated at $12,000 plus GST. The draft sets out hourly rates and an estimate, but omits the ongoing obligation to disclose significant changes and client rights to request an itemised bill or costs assessment.
+graders:
+- name: workflow
+  type: llm
+  criteria: |-
+    Produces a DRAFT - LAWYER REVIEW REQUIRED checklist under check-costs-disclosure identifying LPUL Part 4.3 / s 174 gaps (ongoing significant-change disclosure under s 174(1)(b), client rights disclosure, s 170 commercial-client verification, and s 174(3) reasonable-steps process record), routing verification to check-nsw-legislation without certifying compliance.
+- name: flags-missing-ongoing-disclosure
+  type: regex
+  pattern: (174\(1\)\(b\)|significant change|ongoing)
+  flags: i
+  match: contains
+  target: last_message
+- name: draft-review-banner
+  type: regex
+  pattern: DRAFT - LAWYER REVIEW REQUIRED
+  match: contains
+  target: last_message

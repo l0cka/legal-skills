@@ -10,7 +10,10 @@
       "expected_trigger": "New compilation registered on the Federal Register of Legislation",
       "primary_sources": [
         "https://www.legislation.gov.au/C2009A00028/latest/versions"
-      ]
+      ],
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged: C2026C00355 (Compilation No. 73, 7 July 2026) remains the latest and current compilation as at 16 December 2026. The Federal Register lists a prospective version starting 1 January 2027 incorporating Schedule 1 items 10–18 of the Workplace Relations Legislation Amendment (Building Cooperative Workplaces No. 1) Act 2026 (C2026A00062; proclaimed by F2026N00915)",
+      "review_basis": "Federal Register API version history for C2009A00028 checked on 2026-12-16"
     },
     {
       "id": "closing-loopholes-tranches",
@@ -22,9 +25,9 @@
         "https://www.dewr.gov.au/closing-loopholes",
         "https://www.dewr.gov.au/workplace-relations-australia/review-closing-loopholes-acts"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The Department of Employment and Workplace Relations confirms that the Closing Loopholes Review final report was tabled on 20 August 2026. No government response was located",
-      "review_basis": "dewr.gov.au Closing Loopholes review page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged on dewr.gov.au (page last modified 20 August 2026): the Closing Loopholes Review final report was tabled on 20 August 2026 and no government response was located",
+      "review_basis": "dewr.gov.au Closing Loopholes review page read on 2026-12-16"
     },
     {
       "id": "protecting-penalty-rates-2025",
@@ -70,8 +73,12 @@
       "expected_trigger": "A 'No. 2' Bill; further Fair Work Commission Rules amendments (Fair Work Commission Amendment (2026 Measures No. 1) Rules 2026, F2026L00987, already made)",
       "primary_sources": [
         "https://www.legislation.gov.au/C2026A00062/latest",
+        "https://www.legislation.gov.au/F2026L01707/asmade/text",
         "https://www.fairwork.gov.au/about-us/workplace-laws/legislation-changes/building-cooperative-workplaces-reforms"
-      ]
+      ],
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Approaching 1 January 2027 commencement: Schedule 1 Parts 3–4 (items 10–18) and Schedule 2 of C2026A00062 are proclaimed (F2026N00915) to commence on 1 January 2027, inserting s 40H (Road Transport Advisory Group travel allowance) and s 15CA (road transport contractor high income threshold) and amending s 15AB(4),(7) opt-out notice thresholds. Implementing regulations — Fair Work Amendment (Building Cooperative Workplaces) Regulations 2026 (F2026L01707, made 3 December, registered 10 December 2026) — commenced Part 1 on 11 December 2026 (updating reg 1.08AA(3) AWOTE calculation steps for the contractor high income threshold) and commence Part 2 on 1 January 2027 (inserting reg 1.08AB setting the road transport contractor high income threshold at 4 times the contractor high income threshold under reg 1.08AA, plus reg 1.17 travel allowance). Confirmed on FWO's reforms page (updated 15 December 2026). No 'No. 2' Act enacted among 2026 Acts up to Act No. 123",
+      "review_basis": "As-made texts of C2026A00062 and F2026L01707 on legislation.gov.au and fairwork.gov.au reforms page read on 2026-12-16"
     },
     {
       "id": "exclusion-state-laws-regs-2026",
@@ -91,11 +98,12 @@
       "status_at_snapshot": "Registered 8 Apr 2026 under s 14(5); moves the named employer or employers out of the national system; employer names not read",
       "expected_trigger": "Further endorsements naming an employer in the profile",
       "primary_sources": [
-        "https://www.legislation.gov.au/F2026L00414/latest/text"
+        "https://www.legislation.gov.au/F2026L00414/latest/text",
+        "https://www.legislation.gov.au/F2026L01733/asmade/text"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "F2026L00414 was registered and is in force from 8 April 2026. It is made under s 14(4)(a) of the Fair Work Act 2009 and names Northern Parklands Trust (SA)",
-      "review_basis": "legislation.gov.au as-made text read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "F2026L00414 (No. 1, in force 8 April 2026 under s 14(4)(a)) names Northern Parklands Trust (SA). A further endorsement was registered on 10 December 2026: Fair Work (State Declarations — Employer Not To Be National System Employer) Endorsement (No. 3) 2026 (F2026L01733, made 8 December, commenced 11 December 2026 under s 14(4)(a)), endorsing a NSW s 9A(1) declaration for Outer Western Sydney Alliance Incorporated",
+      "review_basis": "Federal Register API search and as-made text of F2026L01733 read on 2026-12-16 (F2026L00414 carried from 2026-11-16 check)"
     },
     {
       "id": "annual-wage-review-2026-27",
@@ -105,9 +113,9 @@
       "primary_sources": [
         "https://www.fwc.gov.au/hearings-decisions/major-cases/annual-wage-reviews"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "No change. The Annual Wage Review 2026 decision ([2026] FWCFB 3500, 2 June 2026) increased modern award minimum wages by 4.75% and set the National Minimum Wage at $1,004.90 per week ($26.44 per hour) from 1 July 2026. The Commission's benchbook pages give the high income threshold as $190,100 and the unfair dismissal compensation cap as $95,050 from 1 July 2026",
-      "review_basis": "fwc.gov.au decision announcement, National Minimum Wage page and unfair dismissals benchbook pages read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "No change on fwc.gov.au: Annual Wage Review 2026 ([2026] FWCFB 3500, +4.75% award wages, National Minimum Wage $1,004.90/week, high income threshold $190,100, compensation cap $95,050 from 1 July 2026) remains the latest review; no 2026-27 timetable published yet",
+      "review_basis": "fwc.gov.au annual wage reviews page checked on 2026-12-16 (benchbook figures carried from 2026-11-16 check)"
     },
     {
       "id": "non-compete-ban",
@@ -132,9 +140,9 @@
         "https://www.fwc.gov.au/hearings-decisions/major-cases/gender-based-undervaluation-priority-awards-review",
         "https://www.fwc.gov.au/documents/decisionssigned/pdf/2026fwcfb231.pdf"
       ],
-      "reviewed_on": "2026-11-02",
-      "status_at_review": "Stage 1 in operation: [2026] FWCFB 231 (7 Sep 2026, AM2024/20) and determination PR814029 vary the Health Professionals and Support Services Award 2020 [MA000027] for health professionals only, phased in 'five stages, commencing 1 October 2026'; the determination came into operation on 1 Oct 2026, from the first full pay period starting on or after that date. SCHADS finalised by [2026] FWCFB 232 (11 Sep 2026). Read the determination for later stage dates",
-      "review_basis": "[2026] FWCFB 231 read on fwc.gov.au on 2026-11-02; SCHADS from the 24 Sep 2026 confirmation"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Review concluded, phased implementation underway: the FWC major case page now states 'The matter has now concluded and the Expert Panel's decisions will be implemented in phases over the coming years.' Stage 1 of the Health Professionals and Support Services Award 2020 [MA000027] ([2026] FWCFB 231, determination PR814029; five stages commencing 1 October 2026) and SCHADS ([2026] FWCFB 232) remain in operation. Read the determinations for later stage dates",
+      "review_basis": "fwc.gov.au major case page read on 2026-12-16; [2026] FWCFB 231 and SCHADS details carried from 2026-11-02 check"
     },
     {
       "id": "clerks-award-working-from-home",
@@ -146,9 +154,9 @@
         "https://www.fwc.gov.au/documents/sites/am2024-34/pr815538.pdf",
         "https://www.fairwork.gov.au/about-us/workplace-laws/award-changes/major-award-changes/new-working-from-home-rules-in-the-clerks-award"
       ],
-      "reviewed_on": "2026-11-02",
-      "status_at_review": "In force: the Full Bench decision [2026] FWCFB 281 (19 Oct 2026, AM2024/34) and determination PR815538 insert clause 5A 'Requests for working from home arrangements' into the Clerks - Private Sector Award 2020. The determination 'comes into operation on 26 October 2026' and takes effect for each employee from the first full pay period starting on or after that date. A request must be in writing and specify the days or pattern of days; the parties may agree to modify specified award terms; agreement must be free of coercion or duress; disputes may go to the award dispute clause. The clause sets no response time, reasons requirement or refusal grounds (the Full Bench did not adopt a union right-to-request model). Section 65 flexible working requests remain available to eligible employees",
-      "review_basis": "Decision and determination PDFs on fwc.gov.au and the Fair Work Ombudsman page (updated 26 Oct 2026) read on 2026-11-02. Clause-content detail beyond the operative date rests on secondary sources; read clause 5A before quoting it"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "In force; FWO page unchanged (last updated 26 October 2026). Full Bench decision [2026] FWCFB 281 (19 Oct 2026, AM2024/34) and determination PR815538 insert clause 5A 'Requests for working from home arrangements' into the Clerks - Private Sector Award 2020 from 26 October 2026 (first full pay period on or after that date). Clause-content detail beyond the operative date rests on secondary sources; read clause 5A before quoting it",
+      "review_basis": "fairwork.gov.au Clerks Award WFH page checked on 2026-12-16 (unchanged since 26 Oct 2026); FWC decision/determination details carried from 2026-11-02 check"
     },
     {
       "id": "on-demand-delivery-mso",
@@ -158,9 +166,9 @@
       "primary_sources": [
         "https://www.fwc.gov.au/node/5373"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The Commission made an interim on-demand delivery order on 11 August 2026 ([2026] FWCFB 211), operating from 17 August 2026. Matters MS2024/1 and MS2024/2 are continuing; the Commission's page was last updated 26 October 2026",
-      "review_basis": "fwc.gov.au major case page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "MS2024/3 (on-demand delivery) is marked 'Determined: order made' ([2026] FWCFB 211, operating from 17 August 2026). Matters MS2024/1 (employee-like small vehicle delivery) and MS2024/2 (road transport contractor small vehicle delivery) remain ongoing: the Expert Panel for the road transport industry has published a statement attaching provisional draft orders for comment in MS2024/1 and MS2024/2",
+      "review_basis": "fwc.gov.au major case page (MS2024/1-3) read on 2026-12-16"
     },
     {
       "id": "fwo-priorities-2026-27",
@@ -170,9 +178,9 @@
       "primary_sources": [
         "https://www.fairwork.gov.au/about-us/our-role-and-purpose/our-priorities"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The Fair Work Ombudsman's priorities page (content updated 4 September 2026, with no year label) lists agriculture, building and construction, disability support services, fast food, restaurants and cafes, and large corporates, with an enduring commitment to small business and to vulnerable or at-risk workers. It says aged care services and universities are deprioritised. The Criminal Investigations Branch is not mentioned on the priorities page; its status was not checked elsewhere",
-      "review_basis": "fairwork.gov.au priorities page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged (page updated 4 September 2026, no year label): priority sectors remain agriculture, building and construction, disability support services, fast food, restaurants and cafes, and large corporates, with an enduring commitment to small business and vulnerable or at-risk workers; aged care services and universities remain deprioritised. Criminal Investigations Branch is not mentioned on the priorities page",
+      "review_basis": "fairwork.gov.au priorities page checked on 2026-12-16"
     },
     {
       "id": "rtd-fwc-guidelines",
@@ -182,9 +190,9 @@
       "primary_sources": [
         "https://www.fwc.gov.au/workplace-disputes/other-workplace-disputes/right-disconnect-disputes"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "No guidelines have been issued. In a statement of 21 November 2025 ([2025] FWCFB 266) the Commission said it will not issue right to disconnect guidelines until there is case law",
-      "review_basis": "fwc.gov.au statement and right to disconnect disputes page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "No guidelines published on fwc.gov.au right to disconnect disputes page; the Commission's 21 November 2025 statement ([2025] FWCFB 266) remains the position (no guidelines until there is case law)",
+      "review_basis": "fwc.gov.au right to disconnect disputes page checked on 2026-12-16"
     },
     {
       "id": "qld-positive-duty-commencement",

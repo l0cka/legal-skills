@@ -65,3 +65,34 @@ shows whether material has been superseded, replaced or rectified.
 
 Recheck these live sources when the workflow is used. Register interfaces,
 metadata and available historical material can change.
+
+## Worked example
+
+An illustrative `VERIFIED WITH QUALIFICATIONS` result (take real values only
+from the official pages inspected during the check):
+
+```text
+VERIFIED WITH QUALIFICATIONS
+
+Requested check: Privacy Act 1988 (Cth) s 13G
+Jurisdiction: Commonwealth of Australia
+As at: 2024-01-01
+Official title: Privacy Act 1988
+Collection: Act
+Title ID: C2004A03712
+Current title status: In force (present status; commencement caveat below)
+Applicable version: Compilation No. 97, Register ID C2023C00347
+Version status: In force at the requested date
+Version period: 2023-10-18 to 2024-05-22
+Currency flags: None reported by the Register for this version; check the
+  All versions page for amending Acts commencing after 2024-01-01
+Official sources: Title page, point-in-time result and All versions page for
+  C2004A03712; authorised PDF for the selected compilation
+Checked: 2026-08-26, Australia/Sydney
+Limitations and review: Interpretation and application of s 13G are for
+  lawyer review; case law was not considered
+```
+
+The qualification is what separates this from `VERIFIED`: identity and version
+are established, but a currency flag relevant to the request must be surfaced
+rather than silently dropped.

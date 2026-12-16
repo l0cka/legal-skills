@@ -12,9 +12,11 @@ layers independently:
    including sections 5B, 6, 6A–6D, 7–7C and 13–16C.
 3. `Codes and instruments`: Part IIIB, section 100, Privacy Regulations and the
    OAIC registered-code inventory applicable to the facts.
-4. `Known future amendments`: enacted changes whose future compilation may not
-   yet exist, including C2024A00128 Schedule 1 Part 15 items 87–88 (application provision item 89) commencing
-   10 December 2026.
+4. `Uncompiled and future amendments`: enacted changes whose compilation may not
+   yet exist, including C2024A00128 Schedule 1 Part 15 items 87–88 (application
+   provision item 89; commenced 10 December 2026, uncompiled as at 16 December
+   2026), C2026A00072 Schedule 1 items 46–47 (commencing 1 January 2027) and
+   C2026A00117 Schedule 2 Part 2 items 53–53A (commencing 2 December 2027).
 5. `Guidance`: separately versioned OAIC APP Guidelines and topic guidance.
 
 Use the Federal Register and `$check-commonwealth-legislation` for current law.
@@ -104,7 +106,8 @@ fact-triggered layers are independently established may the legal workflow
 report `APP FRAMEWORK VERIFIED`, qualified to those sources, facts and dates.
 If any layer is missing, use `APP FRAMEWORK NOT VERIFIED – DO NOT RELY`.
 
-The known-future ledger includes the 10 December 2026 automated-decision
-amendments and their application to post-commencement decisions even where the
-arrangement, information use or acquisition occurred earlier. Invoke
+The amendment ledger includes the 10 December 2026 automated-decision
+amendments (in force; uncompiled in the Privacy Act as at 16 December 2026) and
+their application to post-commencement decisions even where the arrangement,
+information use or acquisition occurred earlier. Invoke
 `$assess-automated-decision-transparency` when that entry is relevant.

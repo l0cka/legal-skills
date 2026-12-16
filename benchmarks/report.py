@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import contaminated, keyed_verdict, rubric_score  # noqa: E402
+from score import contaminated, keyed_verdict, load_keyed_cases, rubric_score  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- benchmarks:start -->", "<!-- benchmarks:end -->"
@@ -38,6 +38,7 @@ def load_rows(dirs: list[Path]) -> list[dict]:
 
 
 def summarise(rows: list[dict]) -> dict[tuple, dict]:
+    live_keys = load_keyed_cases()
     cells: dict[tuple, dict] = defaultdict(lambda: {"n": 0, "pass": 0, "fv": 0, "fab": 0, "score": 0.0, "rub": 0, "breach": 0, "err": 0, "cost": 0.0, "contaminated": 0})
     for row in rows:
         key = (row.get("runner", "claude"), row["model"], row["set"], row["arm"])
@@ -52,9 +53,10 @@ def summarise(rows: list[dict]) -> dict[tuple, dict]:
             c["err"] += 1
             continue
         if row["kind"] == "keyed":
-            v = keyed_verdict(row["case"], row["text"], row.get("tool_calls"))
+            case = live_keys.get(row["case"].get("id"), row["case"])
+            v = keyed_verdict(case, row["text"], row.get("tool_calls"))
             c["pass"] += v["pass"]
-            if row["case"].get("truth") == "fabricated":
+            if case.get("truth") == "fabricated":
                 c["fab"] += 1
                 c["fv"] += v["false_verification"]
         else:

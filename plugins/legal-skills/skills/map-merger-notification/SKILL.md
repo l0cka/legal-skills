@@ -1,6 +1,6 @@
 ---
 name: map-merger-notification
-description: Mandatory merger notification thresholds, exemptions and waivers from transaction evidence. Use before signing or completion. For cartels use `$assess-cartel-and-rpm-risk`. Never lodges an application or approves closing.
+description: Assess mandatory Australian merger notification thresholds, exemptions and waivers before signing or closing. For cartels use `$assess-cartel-and-rpm-risk`. Never lodges or approves closing.
 ---
 
 # Map Merger Notification

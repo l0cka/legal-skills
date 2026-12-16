@@ -8,16 +8,25 @@ still govern its content.
 
 ## Fastest path to a usable profile
 
-1. Open the matching starter in [starter-profiles.md](starter-profiles.md)
-   and ask the `configure-*` skill to fill it from what you tell it. Every
-   starter value is a fictional example. Replace each one or mark it
-   `unknown`; `unknown` is a valid answer and is never read as `no`.
-2. Read the draft. The assistant can only ever set status `draft`.
-3. Approve it yourself if you hold the authority. Approval is a human act:
+1. **Unified practice context (recommended for multi-area teams)**: Run `$setup`
+   to draft a single `practice-context-v1.md` file following
+   [practice-context-schema.md](practice-context-schema.md), starting from the
+   unified starters in [starter-profiles.md](starter-profiles.md). It records
+   shared facts once (role, entity, jurisdictions, responsible lawyer, confirmer
+   and diary system) alongside optional per-area blocks. Individual `configure-*`
+   profiles remain fully supported and override the matching block if both are
+   supplied.
+2. **Single-area profile**: Open the matching starter in
+   [starter-profiles.md](starter-profiles.md) and ask the `configure-*` skill
+   to fill it from what you tell it. Every starter value is a fictional
+   example. Replace each one or mark it `unknown`; `unknown` is a valid answer
+   and is never read as `no`.
+3. Read the draft. The assistant can only ever set status `draft`.
+4. Approve it yourself if you hold the authority. Approval is a human act:
    state your role and the date, and the skill records them as supplied by
    you. A sole practitioner or principal can do this in the same session.
    Nothing is approved by silence or by the assistant.
-4. Save the approved profile where the practice keeps controlled documents,
+5. Save the approved profile where the practice keeps controlled documents,
    and reuse it. The plugin stores nothing between sessions.
 
 ## Where to keep a profile
@@ -57,7 +66,7 @@ safeguard.
 | Consumer and competition | Unknown facts stay unknown and are never read as `no`; each skill states what it could not assess |
 | Litigation deadlines | Dates are computed only by the deterministic computation step, and every candidate date needs a named confirmer before reliance |
 | Corporations governance | Consequential governance work returns `NOT READY` until the profile and governing documents are identified |
-| AI governance | Obligation mapping requires an approved profile and records any gap |
+| AI governance | Preliminary `READY WITH QUALIFICATIONS` mapping and assessment proceed when organisation and regulator facts are supplied in-prompt; missing decisive overlays fail closed as `NOT READY` |
 | AML/CTF | The mapping and review skills require an approved practice profile |
 | Legal triage | No triage pathway is named without the centre's approved profile |
 

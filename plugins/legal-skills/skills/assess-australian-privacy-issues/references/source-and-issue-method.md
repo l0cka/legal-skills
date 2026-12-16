@@ -51,7 +51,7 @@ Use this table to generate questions, not conclusions.
 | Surveillance, monitoring, biometrics or employee information | Privacy Act coverage and exemptions; applicable State or Territory surveillance, workplace-surveillance, health-records and public-sector privacy legislation |
 | Overseas disclosure, offshore storage or foreign recipient | Privacy Act cross-border rules, contractual allocation and any applicable sector or data-specific restriction |
 | Intentional or reckless intrusion, surveillance, scraping, profiling, deepfake, disclosure or publication | Privacy Act Schedule 2 statutory privacy tort, screened independently of APP coverage |
-| Automated or AI-assisted consequential decision | Current transparency duties, APP 1.7–1.9 from 10 December 2026, and WA PRIS IPP 10 where applicable |
+| Automated or AI-assisted consequential decision | Current transparency duties including APP 1.7–1.9 (in force from 10 December 2026; check compilation incorporation), and WA PRIS IPP 10 where applicable |
 
 Also test whether an exemption, small-business rule, employee-records rule,
 journalism rule, political exemption, secrecy provision or sector-specific

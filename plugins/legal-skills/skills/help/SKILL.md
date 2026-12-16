@@ -22,7 +22,8 @@ legal work.
    `privacy`), show only the matching practice areas and their skills, with
    each skill's one-line description.
 3. Otherwise show:
-   - the four commands: `$setup`, `$start`, `$check-citations` and `$help`,
+   - the five commands: `$setup`, `$start`, `$check-citations`,
+     `$preflight-filing` and `$help`,
      one line each, written the way this host types them:
      `/legal-skills:setup` in Claude Code and Cowork, `$setup` in ChatGPT
      Work and Codex, `/setup` in Cursor. If the host is unclear, show all
@@ -43,7 +44,7 @@ legal work.
 ## Result contract
 
 ```text
-Commands: <four lines>
+Commands: <five lines>
 Practice areas: <area — one line; skill count> | <matching skills for the topic>
 Profiles in this session: <identifier, version, status> | none found
 Limits: <two lines>

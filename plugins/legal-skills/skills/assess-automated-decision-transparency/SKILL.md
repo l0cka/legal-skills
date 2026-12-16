@@ -9,9 +9,9 @@ description: Privacy transparency duties for automated and AI-assisted decisions
 
 Assess current and commencing Australian privacy transparency obligations for
 automated and AI-assisted decisions, including Privacy Act APP 1.7–1.9
-commencing 10 December 2026 and Western Australia PRIS IPP 10 from 1 July
-2026. Use for decision inventories, privacy-policy readiness, consequential AI
-decisions, procurement and deployments spanning those dates. Do not use for
+(in force from 10 December 2026) and Western Australia PRIS IPP 10 from 1 July
+2026. Use for decision inventories, privacy-policy compliance and readiness,
+consequential AI decisions, procurement and deployments spanning those dates. Do not use for
 case law, discrimination-law conclusions or autonomous deployment approval.
 
 Separate current law, enacted future law and transition work. Read
@@ -29,21 +29,23 @@ For wider privacy use `$assess-australian-privacy-issues`.
    date. Distinguish a solely automated decision from a program doing something
    substantially and directly related to making a decision.
 2. Invoke `$check-commonwealth-legislation` for the Privacy Act at the current
-   and decision dates and `$trace-commonwealth-legislative-change` through 10
-   December 2026 where relevant. Invoke
+   and decision dates and `$trace-commonwealth-legislative-change` where
+   unincorporated amendments or a future horizon apply. Invoke
    `$route-australian-privacy-jurisdiction` for State or Territory overlays.
-3. Apply the future-law ledger in the reference even if no future compilation
-   yet displays APP 1.7–1.9. For decisions after commencement, do not exclude a
-   system merely because its arrangement, data use or acquisition occurred
-   earlier.
+3. Apply the commenced-amendment ledger in the reference if the latest Privacy
+   Act compilation has not yet incorporated APP 1.7–1.9. For decisions after
+   10 December 2026 commencement, do not exclude a system merely because its
+   arrangement, data use or acquisition occurred earlier.
 4. Determine the privacy-policy information needed for in-scope program use:
    kinds of personal information, solely automated decisions and decisions
    involving relevant program-performed steps. Verify exact current text before
    stating an obligation.
-5. Treat the Children’s Online Privacy Code as developing unless the current
-   official register confirms registration and application. The OAIC must
-   register it by 10 December 2026; verify whether it has been registered. Keep guidance,
-   discrimination, administrative and employment issues in separate rows.
+5. Distinguish registration from operational commencement for the *Privacy
+   (Children's Online Privacy) Code 2026* (`F2026L01709`): registered on
+   10 December 2026, with s 2 deferring operational commencement to 12 months
+   after registration (10 December 2027); verify current status and application
+   on legislation.gov.au. Keep guidance, discrimination, administrative and
+   employment issues in separate rows.
 
 ## Result contract
 

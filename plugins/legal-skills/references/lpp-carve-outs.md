@@ -5,8 +5,9 @@ Laundering and Counter-Terrorism Financing Act 2006* (Cth), as amended. This
 reference maps the mechanics; it never supports a conclusion that privilege
 applies or is lost in a given case. Every section number is a routing lead —
 verify through `$check-commonwealth-legislation` at use time. AUSTRAC's LPP
-guidance page (last updated 1 July 2026 at the snapshot date) is the
-regulator's interpretation:
+guidance page (last updated 18 November 2026 when checked on 16 December 2026;
+note it had not yet been updated for the 27 November 2026 statutory change or
+the 15 December 2026 Ministerial Guidelines) is the regulator's interpretation:
 <https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/reporting-us/legal-professional-privilege>.
 Record the page's current last-updated date at use; it may have changed
 since the snapshot.
@@ -36,17 +37,19 @@ exist: one for reporting obligations (lodged with the SMR or TTR through
 AUSTRAC Online) and one for notices and requests for information (lodged by
 email).
 
-**Verify at use — pending change.** At the 24 September 2026 review (checked
-against the Parliament of Australia bill page and Bills Digest), the
-*Anti-Money Laundering and Counter-Terrorism Financing Amendment Bill 2026*
-as introduced would require an LPP form given in response to a notice
-to be given to the agency that issued the notice rather than to the AUSTRAC
-CEO. The House passed it with 25 Government amendments on 16 September 2026;
-at the 16 November 2026 review it had passed both Houses that day without Senate amendment and had not
-received Royal Assent, so it is not yet law. As passed, Schedule 3 Part 3 keeps that change and commences at
-the later of the commencement of Schedule 4 to the 2024 amending Act and the day after assent. Check its status before mapping where any LPP form
-goes, and treat the position above as current only until the change is
-verified in force.
+**Notice-issuer rule in force from 27 November 2026.** Verified on
+16 December 2026 in the as-made text of the *Anti-Money Laundering and
+Counter-Terrorism Financing Amendment Act 2026* (`C2026A00106`, Act No. 106 of
+2026, Royal Assent 26 November 2026) and AML/CTF Act Compilation No. 64
+(`C2026C00520`, effective 27 November 2026): Schedule 3 Part 3 (items 14–23)
+commenced on **27 November 2026**. For notices given under s 49(1) or s 202(2)
+on or after 27 November 2026 (item 23), items 14–16 and 20–22 amend ss 49(4)
+and 202(5) so the recipient must give the LPP form **to the notice issuer**
+rather than to the AUSTRAC CEO, and items 17–19 insert s 176(1A) empowering
+either the issuer or the AUSTRAC CEO to apply for a civil penalty order for a
+contravention of s 49(4) or s 202(5). Check AUSTRAC's updated form-delivery
+instructions at use time because AUSTRAC's LPP webpage (last updated 18 November
+2026) had not yet reflected this commencement as at 16 December 2026.
 
 Obligations AUSTRAC identifies as carrying an LPP-form requirement include
 sections 26Q(3) (program documentation requests), 41(4) (SMRs), 43(4)
@@ -75,17 +78,23 @@ notices), 50(7), 75N(4) and 76Q(4) (register decisions), 167(6) and 202(6)
 If information ordinarily included in a TTR is privileged, the LPP form is
 lodged with the TTR within the 10-business-day TTR timeframe.
 
-## Pending layer
+## Ministerial LPP Guidelines (section 242A)
 
 Section 242A provides for ministerial guidelines on the handling of LPP
 claims — review and challenge processes, further-information requests,
-search handling and dispute resolution. As reported at the 24 September 2026
-review (confirm against Home Affairs at use), Home Affairs released Draft
-Legal Professional Privilege Guidelines 2026 for consultation, which closed
-24 June 2026; the final guidelines were still pending. They remain a watch
-item in the
-[watch register](../skills/track-aml-ctf-developments/references/watch-register.json),
-never a current obligation.
+search handling and dispute resolution. Verified on 16 December 2026 on the
+Federal Register of Legislation: the Minister for Home Affairs made the
+*Anti-Money Laundering and Counter-Terrorism Financing Legal Professional
+Privilege Guidelines 2026* (`F2026N00951`, Notifiable Instrument) under
+subsection 242A(1) on **14 December 2026**, registered and in force on
+**15 December 2026** (<https://www.legislation.gov.au/F2026N00951/asmade/text>).
+The Guidelines cover making LPP claims across reporting and compulsory notices,
+examinations, and AUSTRAC monitoring powers/warrants (separating law firm
+premises from non-law firm premises and privileged material containers), and
+streamlined dispute-resolution pathways before court proceedings. Inspect the
+full registered text before relying on any specific procedure; monitor updates
+in the
+[watch register](../skills/track-aml-ctf-developments/references/watch-register.json).
 
 ## Human control
 

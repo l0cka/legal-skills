@@ -25,6 +25,19 @@ class AustralianCorporationsGovernancePluginTests(unittest.TestCase):
         for control in ("cached deadline", "use\n`tbc`", "never rely on", "create a regulator filing"):
             self.assertIn(control, lowered)
 
+    def test_regulatory_notice_preserves_secrecy_and_lpp_without_advising_refusal(self) -> None:
+        text = " ".join(
+            (PLUGIN / "skills" / "respond-regulatory-notice" / "SKILL.md").read_text(encoding="utf-8").lower().split()
+        )
+        for control in (
+            "$build-privilege-log",
+            "$build-document-index",
+            "$compute-procedural-deadlines",
+            "never advise a recipient to ignore or refuse",
+            "tipping-off",
+        ):
+            self.assertIn(control, text)
+
 
 if __name__ == "__main__":
     unittest.main()

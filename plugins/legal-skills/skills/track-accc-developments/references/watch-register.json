@@ -11,9 +11,9 @@
       "primary_sources": [
         "https://www.legislation.gov.au/C2004A00109/latest/versions"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "Latest compilation is C2026C00486 (compilation 168, 27 October 2026). Its only new amendment is the Telecommunications Legislation Amendment (Universal Outdoor Mobile Obligation) Act 2026 (No. 100, 2026) sch 1 item 1, which amends s 151BC(2)(c) in Part XIC and does not touch the ACL. Separately, the Treasury Laws Amendment (Doubling Penalties for ACCC Enforcement) Act 2026 (No. 19, 2026) commenced on 28 March 2026 and replaced the $50,000,000 fixed amount with $100,000,000 in ss 45AF(3)(a), 45AG(3)(a) and 76(1B)(a) and in the listed ACL penalty provisions, including s 224(3A)(a), for conduct on or after that date",
-      "review_basis": "legislation.gov.au version list and the as-made text of Acts No. 100 and No. 19 of 2026 read on 2026-11-16; ACL ss 23 and 224 read in compilation 168"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Latest compilation remains C2026C00486 (compilation 168, 27 October 2026; current as at 16 December 2026). Prospective CCA versions on the Federal Register: 1 January 2027 (Domestic Gas Reservation (Consequential Amendments) Act 2026, C2026A00121, sch 1 items 1–7) and 1 July 2027 (Competition and Consumer Amendment (Unfair Trading Practices) Act 2026, C2026A00064, sch 1 items 1–22). Separately, Competition and Consumer Regulations 2010 moved to compilation 101 (F2026C01330, 5 December 2026, registered 15 December 2026, incorporating F2026L01672 Service of Documents Regulations 2026), and the Competition and Consumer (Exceptional Circumstances—Cyber Incidents) Declaration 2026 (F2026L01747, made and registered 14 December 2026, commenced 15 December 2026 for 6 months under s 95AE(1)) empowers ACCC determinations under ss 92D and 95AC in response to December 2026 cyber attacks",
+      "review_basis": "Federal Register API version histories for C2004A00109 and F1996B01420 and as-made text of F2026L01747 read on 2026-12-16; Act No. 19 ($100m fixed penalty from 28 Mar 2026) and ACL ss 23/224 carried from 2026-11-16 check"
     },
     {
       "id": "merger-instruments",
@@ -23,9 +23,9 @@
       "primary_sources": [
         "https://www.legislation.gov.au/F2025L00753/latest"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "F2026C00002 (1 January 2026) is still the only compilation of the threshold determination. The screening figures in merger-pathways.md match ss 1-9, 1-10, 1-12, 1-13 and 1-14. Under s 7-1 those amounts are indexed on the first day of each calendar year starting on or after 1 January 2027, so recheck every figure from that date. Fees and waiver provisions were not re-read",
-      "review_basis": "legislation.gov.au version list and the text of F2026C00002 read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "F2026C00002 (1 January 2026) remains the latest compilation of the threshold determination on the Federal Register. Section 7-1 verified verbatim: amounts in ss 1-9(1), 1-10(1)-(2), 1-12(1)-(3), 1-13(1), 1-14(1) and the Tribunal fee in s 7-23(3)(b) are indexed on 1 January 2027 (and each 1 January thereafter) using the GDP implicit price deflator factor (3 decimal places, rounded to the nearest $100,000; unchanged if factor <= 1). Verified on accc.gov.au thresholds page on 16 December 2026: ACCC still displays the 1 January 2026 base figures ($200m/$50m/$250m, $500m/$10m, $2m exclusion) with no 2027 indexed dollar figures published yet; recheck on or after 1 January 2027",
+      "review_basis": "Federal Register API version history for F2025L00753, s 7-1 text of F2026C00002, and accc.gov.au thresholds-for-notifying-acquisitions page read on 2026-12-16"
     },
     {
       "id": "merger-forms",
@@ -35,9 +35,9 @@
       "primary_sources": [
         "https://www.legislation.gov.au/F2025L01604/latest"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "F2025L01604 was made on 10 December 2025, is in force from 18 December 2025 and has no later version on the register. The form text was not read",
-      "review_basis": "legislation.gov.au version list read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged on the Federal Register: F2025L01604 (made 10 December 2025, in force 18 December 2025) still has no later version. The form text was not read",
+      "review_basis": "Federal Register API version history for F2025L01604 checked on 2026-12-16"
     },
     {
       "id": "merger-guidance",
@@ -47,9 +47,9 @@
       "primary_sources": [
         "https://www.accc.gov.au/business/mergers-and-acquisitions/guidance-documents-for-the-merger-control-regime"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The ACCC guidance page (modified 23 October 2026) lists the interim Merger process guidelines (December 2025), guidance on notification waivers, a fact sheet on enforcement of notification requirements (8 October 2026), a confidential-information quick guide, a merger reform FAQ updated 26 October 2026 and a Merger guidance note on notification thresholds, version 1, October 2026. The documents themselves were not read",
-      "review_basis": "accc.gov.au guidance page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Verified on accc.gov.au guidance page: lists Merger process quick guide and interim Merger process guidelines (3 December 2025), Merger assessment guidelines (20 June 2025), Guidance on notification waivers (5 August 2026), Fact sheet on enforcement of notification requirements (8 October 2026), confidential-information quick guide (23 June 2026), merger reform FAQ updated 26 October 2026, and Merger guidance note on notification thresholds. The linked PDF documents themselves were not read",
+      "review_basis": "accc.gov.au guidance-documents-for-the-merger-control-regime page read on 2026-12-16"
     },
     {
       "id": "utpa-2026",
@@ -71,9 +71,9 @@
       "primary_sources": [
         "https://www.accc.gov.au/about-us/publications/a-guide-to-making-environmental-claims-for-business"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The guide is still the 12 December 2023 publication. The ACCC page now states that it does not reflect the increases to maximum penalties that took effect on 28 March 2026, that the fixed amount for corporations is now $100 million for conduct on or after that date, and that the publication will be updated",
-      "review_basis": "accc.gov.au publication page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged: the guide remains the 12 December 2023 publication. The ACCC page explicitly states that it does not reflect the increases to maximum penalties that took effect on 28 March 2026, that the fixed amount for corporations is now $100 million for conduct on or after 28 March 2026, and that the publication will be updated",
+      "review_basis": "accc.gov.au publication page read on 2026-12-16"
     },
     {
       "id": "product-instruments",
@@ -104,8 +104,11 @@
       "status_at_snapshot": "Watch source only; priorities are guidance and allegations are not findings",
       "expected_trigger": "New annual ACCC priorities, enforcement proceeding, judgment or updated regulator position affecting a mapped issue",
       "primary_sources": [
-        "https://www.accc.gov.au/about-us/accc-priorities"
-      ]
+        "https://www.accc.gov.au/about-us/accc-strategy-and-priorities"
+      ],
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "The former accc-priorities URL redirects to ACCC strategy and priorities, which sets out ACCC Strategy 2026-29 (three lenses: Sustain, Grow, Reform) and links to annual compliance and enforcement priorities and product safety priorities. Check the linked annual priorities pages directly at use",
+      "review_basis": "accc.gov.au accc-strategy-and-priorities page read on 2026-12-16"
     }
   ]
 }

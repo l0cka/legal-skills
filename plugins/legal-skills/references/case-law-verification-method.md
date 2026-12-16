@@ -28,8 +28,11 @@ subscriptions (Westlaw, Lexis, Jade professional tiers), or both.
 | Federal Circuit and Family Court | `fcfcoa.gov.au` | Direct requests permitted |
 | Federal Court of Australia | `fedcourt.gov.au` (Federal Law Search) | Bot-challenge WAF; human-operated browser only |
 | Queensland courts and tribunals | `queenslandjudgments.com.au` (Incorporated Council of Law Reporting for the State of Queensland and the Supreme Court Library of Queensland) | A direct request returned a decision page on 2026-11-09; return `UNVERIFIABLE` if the page does not render for the client in use. Queensland Reports need a registered account |
+| Western Australian courts and tribunals | `ecourts.justice.wa.gov.au` (eCourts Portal of Western Australia) | Targeted citation and case-name lookups; return `UNVERIFIABLE` if the portal does not render or challenges automated access, or for pre-coverage decisions |
+| South Australian courts and tribunals | `courts.sa.gov.au` (Courts Administration Authority of South Australia) and `sacat.sa.gov.au` | Targeted citation and case-name lookups; return `UNVERIFIABLE` if unavailable or outside online holdings |
+| Commonwealth major tribunals (FWC, ART) | `fwc.gov.au` (Fair Work Commission) and `art.gov.au` (Administrative Review Tribunal) | Direct requests permitted; legacy `AATA` decisions not hosted on `art.gov.au` return `UNVERIFIABLE` |
 | Victorian courts and VCAT | None operated by the courts. The Supreme Court's case summaries page and VCAT's decisions page each say full decisions are on AustLII (read 2026-11-09) | Not supported: AustLII is excluded above, so Victorian citations return `UNVERIFIABLE` with the manual path |
-| Other State and Territory courts | Each court's own website | Not yet mapped by these skills |
+| Tasmania, ACT, Northern Territory and Takeovers Panel | Each court or panel's own website (returned as `manual_source` by the offline parser) | Not yet mapped by a verification skill; return `UNVERIFIABLE` with the official manual URL |
 
 ## Citation grammar
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Tribunal Judgment"
+  short_description: "Confirm an FWC or ART decision at fwc.gov.au or art.gov.au"
+  default_prompt: "Use $verify-tribunal-judgment to confirm this Fair Work Commission or ART citation exists at its official site and record its provenance."

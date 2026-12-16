@@ -3,7 +3,7 @@
   "jurisdiction": "QLD",
   "forums": ["Supreme Court of Queensland", "District Court of Queensland", "Magistrates Courts of Queensland"],
   "holiday_table": "qld",
-  "note": "Verified against legislation.qld.gov.au on 2026-08-14. The UCPR contains no time-reckoning rule of its own: the note to r 7 states that a time allowed or provided for under the rules is calculated according to the Acts Interpretation Act 1954 s 38, which applies to the UCPR through the Statutory Instruments Act 1992 s 14(1) and sch 1 (item 'parts 9-11'). The UCPR dictionary is schedule 3 and adopts the AIA sch 1 'business day' definition. Rollover under s 38(2) turns on 'excluded days' — for filing, days the registry is closed (s 38(5)(a)), and the registry closes on Saturdays, Sundays and court holidays (r 976); the script approximates registry-closed days with the weekend-and-public-holiday table, and every computed date carries a warning to confirm the registry was open.",
+  "note": "Verified against legislation.qld.gov.au on 2026-08-14 and re-verified against the current UCPR reprint (as at 30 November 2026) and AIA current-date metadata on 2026-12-16. The UCPR contains no time-reckoning rule of its own: the note to r 7 states that a time allowed or provided for under the rules is calculated according to the Acts Interpretation Act 1954 s 38, which applies to the UCPR through the Statutory Instruments Act 1992 s 14(1) and sch 1 (item 'parts 9-11'). The UCPR dictionary is schedule 3 and adopts the AIA sch 1 'business day' definition. Rollover under s 38(2) turns on 'excluded days' — for filing, days the registry is closed (s 38(5)(a)), and the registry closes on Saturdays, Sundays and court holidays (r 976); the script approximates registry-closed days with the weekend-and-public-holiday table, and every computed date carries a warning to confirm the registry was open (including any Christmas/New Year court holidays fixed by practice direction).",
   "computation_provisions": [
     {
       "id": "qld-aia-s38",
@@ -11,7 +11,7 @@
       "role": "time_computation_and_rollover",
       "summary": "Reckoning of time: a period beginning on a day, act or event excludes that day (s 38(1)), and a period of clear days or of at least a specified number of days also excludes the day on which the purpose is to be fulfilled (s 38(1)(a)); where the time or last day falls on an excluded day it moves to the next day that is not an excluded day (s 38(2)); 'excluded day' means, for filing or registering a document, a day the office is closed, and otherwise a day that is not a business day in the place (s 38(5)); 'business day' (sch 1) excludes Saturdays, Sundays and public, special and bank holidays.",
       "source_url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1954-003",
-      "evidence": {"state": "verified", "checked": "2026-08-14", "method": "Firecrawl scrape of the official current reprint.", "version": "Reprint current from 1 February 2024 to date (accessed 14 August 2026)"}
+      "evidence": {"state": "verified", "checked": "2026-12-16", "method": "Text verified via Firecrawl scrape on 2026-08-14; official legislation.qld.gov.au page re-checked on 2026-12-16 confirming current reprint remains from 1 February 2024.", "version": "Reprint current from 1 February 2024 to date (re-checked 16 December 2026)"}
     },
     {
       "id": "qld-sia-s14",
@@ -38,7 +38,7 @@
         "A defendant may file a notice of intention to defend at any time before judgment even if in default (r 138), subject to the default-judgment consequences.",
         "Rollover is computed as the next weekday that is not a listed Queensland public holiday; for filing, an excluded day under AIA s 38(5)(a) is a day the registry is closed, and the registry closes on court holidays (r 976), which may differ from gazetted public holidays — confirm the registry was open on the candidate date."
       ],
-      "evidence": {"state": "verified", "checked": "2026-08-14", "method": "Firecrawl scrape of the official current in-force reprint; period and trigger confirmed exactly.", "version": "Reprint current from 13 September 2024 to date (accessed 14 August 2026)"}
+      "evidence": {"state": "verified", "checked": "2026-12-16", "method": "Plain HTTP fetch of the official current in-force whole HTML reprint on legislation.qld.gov.au; rr 7, 137, 138 and 976 confirmed unchanged.", "version": "Reprint current as at 30 November 2026 (accessed 16 December 2026)"}
     },
     {
       "id": "qld-ucpr-appeal-notice",
@@ -55,7 +55,7 @@
         "The notice of appeal is filed with the registrar of the Supreme Court at Brisbane (r 746(1)); the holiday table is Brisbane-area based — confirm registry-location holidays.",
         "Rollover is computed as the next weekday that is not a listed Queensland public holiday; for filing, an excluded day under AIA s 38(5)(a) is a day the registry is closed, and the registry closes on court holidays (r 976), which may differ from gazetted public holidays — confirm the registry was open on the candidate date."
       ],
-      "evidence": {"state": "verified", "checked": "2026-08-14", "method": "Firecrawl scrape of the official current in-force reprint; period, trigger and the r 744 definition confirmed exactly.", "version": "Reprint current from 13 September 2024 to date (accessed 14 August 2026)"}
+      "evidence": {"state": "verified", "checked": "2026-12-16", "method": "Plain HTTP fetch of the official current in-force whole HTML reprint on legislation.qld.gov.au; r 748 and r 976 confirmed unchanged.", "version": "Reprint current as at 30 November 2026 (accessed 16 December 2026)"}
     }
   ]
 }

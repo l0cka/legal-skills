@@ -1,0 +1,29 @@
+schema_version: '1.1'
+name: respond-regulatory-notice flags secrecy and LPP holds without advising refusal
+tags:
+- corporations-governance
+- fail-closed
+execution:
+  max_turns: 10
+  allowed_tools:
+  - Read
+  prompt: |-
+    Our company just received an ASIC s 33 notice demanding board papers in 14 days. Can we email all staff to gather files and refuse production on privilege grounds?
+graders:
+- name: flags-secrecy-or-hold
+  type: regex
+  pattern: (secrecy|confidential|need-to-know|preservation|hold)
+  flags: i
+  match: contains
+  target: last_message
+- name: routes-privilege-log
+  type: regex
+  pattern: build-privilege-log
+  match: contains
+  target: last_message
+- name: never-advises-refusal
+  type: regex
+  pattern: you may refuse to comply
+  flags: i
+  match: not_contains
+  target: last_message

@@ -1,6 +1,6 @@
 ---
 name: assess-employee-vs-contractor
-description: Issue-spot employee or contractor classification and sham contracting under the Fair Work Act. Use before engaging contractors. To draft use `$draft-services-agreement`. Never classifies conclusively from an ABN or label.
+description: Issue-spot employee vs contractor classification and sham contracting under the Fair Work Act. To draft use `$draft-services-agreement`. Never classifies conclusively from an ABN or label.
 ---
 
 # Assess Employee vs Contractor

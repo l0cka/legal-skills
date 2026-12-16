@@ -1,6 +1,6 @@
 ---
 name: verify-federal-judgment
-description: Verify a Federal Court or FCFCOA decision exists at the official publisher - FCA, FCAFC, FedCFamC, FCCA, FamCA, FCR citations. Use via `$route-case-citation`. For High Court use `$verify-hca-judgment`. Not for case treatment.
+description: Verify a Federal Court or FCFCOA decision at its official publisher (FCA, FCAFC, FedCFamC, FCCA, FamCA, FCR). Use via `$route-case-citation`. For High Court use `$verify-hca-judgment`. Not for treatment.
 ---
 
 # Verify Federal Judgment
@@ -25,9 +25,8 @@ human-operated browser only, and this skill never solves or bypasses the
 challenge. Produce a provenance record, not a bare assertion that a case
 "exists".
 
-Read [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
-before verifying. It defines the outcome semantics, access rules and
-restriction handling.
+Consult [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
+for edge cases, access rules and restriction handling.
 
 For High Court use `$verify-hca-judgment`.
 
@@ -40,8 +39,17 @@ For High Court use `$verify-hca-judgment`.
    - Return `OUTSIDE SCOPE` for the High Court, State or Territory courts,
      treatment analysis or advice.
 2. Choose the publisher path.
-   - `FedCFamC…`, `FCCA`, `FamCA`, `FamCAFC` → search `fcfcoa.gov.au`
-     directly. One targeted lookup per citation; never crawl listings.
+   - `FedCFamC…`, `FCCA`, `FamCA`, `FamCAFC` → consult the official judgments
+     index at `https://www.fcfcoa.gov.au/judgments` (division filter
+     `?field_judgment_type_target_id=` using `186` for Division 1 Appellate,
+     `187` for Division 1 First instance, `188` for Division 2 Family law, or
+     `189` for Division 2 General federal law) or the site search at
+     `https://www.fcfcoa.gov.au/search`. One targeted lookup per citation; do
+     not guess unlisted search paths or crawl listings. If the search endpoint
+     presents an interstitial bot challenge to a non-browser client, never
+     bypass it — return `UNVERIFIABLE` with `https://www.fcfcoa.gov.au/judgments`
+     and `https://www.fcfcoa.gov.au/search` plus exact search terms for a
+     manual check.
    - `FCA`, `FCAFC`, `FCR` → Federal Law Search on `fedcourt.gov.au`.
      - With a human-operated browser tool available, guide the lookup
        through the judgments search at

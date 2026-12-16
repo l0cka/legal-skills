@@ -1,72 +1,148 @@
-# Portability: AI tools that run no code
+# Portability: AI tools (no-code and offline-Python bundles)
 
-How Legal Skills reaches AI tools that cannot run code, such as Harvey and
-Legora. The plugin needs a host that loads skills and may run small helper
-programs. The AI-tool bundle is the same content as a folder of Markdown and
-data files with the code removed.
+How Legal Skills reaches AI tools outside the plugin runtimes, such as Harvey
+and Legora. The plugin needs a host that loads skills and may run helper
+programs. `scripts/ai_tool_bundle.py` (invoked via
+`scripts/build-ai-tool-bundle.sh`) builds two bundle profiles from the same
+canonical plugin source:
+
+- **`--profile no-code` (default):** `dist/legal-skills-ai-<version>.zip` —
+  Markdown, data tables, `no-code.md` procedures and the Excel deadline
+  calculator workbook, with all code stripped.
+- **`--profile offline-python`:** `dist/legal-skills-offline-python-<version>.zip`
+  — for hosts with an offline Python sandbox (such as Harvey Vault environments
+  that execute pre-installed Python libraries without outbound network access
+  or `pip install`). Ships all offline `.py` helpers alongside the skills and
+  data tables, while stripping only the two network-only Federal Register
+  scripts to `no-code.md`.
 
 ## What the bundle is
 
 `scripts/build-ai-tool-bundle.sh` builds `dist/legal-skills-ai-<version>.zip`
-from the plugin. The zip has one top-level folder, `legal-skills/`:
+(or `dist/legal-skills-offline-python-<version>.zip` with `--profile
+offline-python`) from the plugin. Both zips have one top-level folder,
+`legal-skills/`:
 
-| Path | Content |
-| --- | --- |
-| `ROUTER.md` | Entry point: which skill for which task, by practice area |
-| `skills/<name>/SKILL.md`, `references/`, `assets/` | Every skill and its linked material |
-| `skills/<name>/no-code.md` | The no-code replacement for each skill that needs code |
-| `references/` | Shared source methods, schemas, rule tables, holiday data and `ai-tool-mode.md` |
-| `references/deadline-calculator.xlsx` | Deadline calculator workbook, generated at build time |
-| `reference/firm/README.md` | Empty slot for firm material; nothing firm-specific ships |
-| `catalog.json`, `PRIVACY.md`, `LICENSE`, `VERSION` | Metadata |
+| Path | `--profile no-code` | `--profile offline-python` |
+| --- | --- | --- |
+| `ROUTER.md` | Entry point by practice area (no-code rules) | Entry point by practice area + offline Python runtime rule |
+| `skills/<name>/SKILL.md`, `references/`, `assets/` | Code-only markers stripped; `## AI-tool mode` kept | Offline skills keep code instructions; 2 network-only FRL skills stripped |
+| `skills/<name>/scripts/*.py` | Omitted | Included for all offline script-backed skills (and cross-area helper scripts in `--area` zips); omitted for the 2 network-only FRL skills |
+| `skills/<name>/no-code.md` | Present for all 18 code-dependent skills | Present for the 2 network-only FRL skills (`check-commonwealth-legislation`, `trace-commonwealth-legislative-change`) |
+| `references/` | Shared methods, schemas, rule tables, holidays, `ai-tool-mode.md` | Same |
+| `references/deadline-calculator.xlsx` | Generated at build time | Included as a human-review fallback |
+| `reference/firm/README.md` | Empty slot for firm material | Same |
+| `catalog.json`, `PRIVACY.md`, `LICENSE`, `VERSION` | Metadata | Same |
 
-Building needs openpyxl (`requirements-build.txt`). Options: `--area <id>` builds one practice-area zip (`legal-skills-ai-<id>-<version>.zip`),
-`--all-areas` builds the full zip and every area zip. The version defaults to
-the plugin version. A rebuild of the same tree on the same machine and toolchain is
-byte-identical; a different zlib version can change the compressed bytes.
+Building needs openpyxl (`requirements-build.txt`). Options:
+`--profile no-code|offline-python` selects the target profile, `--area <id>`
+builds one practice-area zip (`legal-skills-ai-<id>-<version>.zip` or
+`legal-skills-offline-python-<id>-<version>.zip`), and `--all-areas` builds the
+full zip and every area zip. The version defaults to the plugin version. A
+rebuild of the same tree on the same machine and toolchain is byte-identical; a
+different zlib version can change the compressed bytes.
 
-The bundle leaves out `evals/`, `benchmarks/`, `tests/`, plugin manifests,
-agent interface files and every `scripts/` folder. The build fails if a bundled
-Markdown file mentions a script, a Python file or an excluded path, if a
-relative link does not resolve inside the bundle, if a code-only marker is
-left behind, or if a script-backed skill has no AI-tool section. In an area
-zip, a link into a skill of another area is turned into plain text, so no
-link points outside the zip, and `ROUTER.md` omits the cross-area entry
-skills. The build also fails if a skill with an `AI-tool mode` section has no
-`no-code.md`, or its section does not link it.
+In `--profile no-code`, the bundle leaves out `evals/`, `benchmarks/`,
+`tests/`, plugin manifests, agent interface files and every `scripts/` folder.
+The build fails if a bundled Markdown file mentions a script, a Python file or
+an excluded path, if a relative link does not resolve inside the bundle, if a
+code-only marker is left behind, or if a script-backed skill has no AI-tool
+section. In an area zip, a link into a skill of another area is turned into
+plain text, so no link points outside the zip, and `ROUTER.md` omits the
+cross-area entry skills. The build also fails if a skill with an `AI-tool mode`
+section has no `no-code.md`, or its section does not link it.
+
+### Offline-Python profile (`--profile offline-python`)
+
+Designed for legal AI workspaces that provide an isolated offline Python
+sandbox (no outbound network access, no `pip install`) with a pre-installed
+document-processing stack (such as `openpyxl`, `pdfplumber`/`pypdf`/`pikepdf`,
+`diff-match-patch`, LibreOffice `soffice` and Poppler `pdftotext`/`pdftoppm`):
+
+- **Network-only vs offline scripts:** Only two skills ship scripts that make
+  live HTTP calls (`NETWORK_ONLY_SCRIPT_SKILLS`):
+  `check-commonwealth-legislation` (`frl_lookup.py`) and
+  `trace-commonwealth-legislative-change`. Their `scripts/` folder and
+  `<!-- ai-tool:code -->` passages are stripped and replaced with `no-code.md`
+  even in `--profile offline-python`. Every other script-backed and
+  code-dependent skill (16 offline skills) runs purely locally on supplied
+  files and bundled tables.
+- **Self-contained area zips:** For `--profile offline-python --area <id>`,
+  the builder scans bundled `SKILL.md` files for relative cross-skill helper
+  paths (`../<other-skill>/scripts/<tool>.py`, e.g., `contract-review` calling
+  `build-evidence-chronology/scripts/build_schedule_xlsx.py` or
+  `render_docx_preview.py`, and `litigation-deadlines` tribunal skills calling
+  `compute-procedural-deadlines/scripts/compute_deadline.py`) and bundles those
+  offline `.py` helpers automatically while still excluding the two
+  network-only skills.
+- **Optional-import fail-closed contract:** Every Harvey-stack helper that uses
+  an optional library or CLI binary (`build_schedule_xlsx.py` → `openpyxl`;
+  `extract_pdf_bundle.py` → `pdfplumber` → `pypdf` → `pikepdf`+`pdftotext` →
+  `pdftotext`; `render_docx_preview.py` → `soffice` + `pdftoppm`/`pdf2image`)
+  supports `--check-capabilities` and fails closed with JSON
+  `{"status": "UNAVAILABLE", "missing": [...]}` and exit code `2` when
+  required dependencies are absent. `apply_docx_redline.py` defaults to
+  `--granularity word`, using `diff_match_patch` when installed and falling
+  back cleanly to pure-stdlib `difflib` (with `--granularity block` preserved).
+- **Robust Vault path discovery:** `compute_deadline.py` resolves rule and
+  holiday JSON tables across explicit `--tables`, paths relative to `__file__`,
+  `./references/rules` in the working directory, and flat Vault directories
+  containing `holidays.json` / `<table_id>.json` beside `__file__` or in cwd.
+- **Offline runtime rule:** `ROUTER.md` in `offline-python` bundles states
+  explicitly that shipped Python scripts run offline with no internet access
+  and cannot `pip install`; live legislation and judgment verification requires
+  the host's built-in browsing (official publishers only) or lawyer-uploaded
+  official copies, otherwise fail closed (`NOT VERIFIED` / `UNVERIFIABLE`).
+- **Validation:** `--profile offline-python` builds fail if any network-only
+  script ships, if `.pyc` or `__pycache__` files appear, if any bundled `.py`
+  fails `ast.parse`, if any relative Markdown link breaks, if any
+  `<!-- ai-tool:` marker leaks, or if either network-only skill lacks its
+  linked `no-code.md`.
 
 ## What travels, and what does not
 
-Travels: every workflow instruction, result contract and human-review gate,
-the official-source methods, the profile schemas and starter profiles, the
-computation-rule and holiday tables, the profile templates, and the
-candidate-date computation as a spreadsheet a person fills.
-
-Does not travel: the Federal Register helper calls, the NSW URL helper, the
-citation parser, the APP inventory comparison, the triage profile validator
-and every hash or fingerprint. Their no-code procedures give the manual
-steps. Evals and benchmarks stay in the repository.
+- **In `--profile no-code`:** every workflow instruction, result contract,
+  human-review gate, official-source method, profile schema, starter profile,
+  computation-rule and holiday table, and the Excel deadline calculator
+  workbook travel; all Python helpers stay out and are replaced by `no-code.md`
+  procedures.
+- **In `--profile offline-python`:** everything above travels **plus** all
+  offline Python helpers (Word `.docx` builder, Excel `.xlsx` schedule builder,
+  PDF bundle extractor, DOCX visual preview renderer, word-level `.docx`
+  redliner, deadline calculator script, citation parser, state URL builders,
+  APP inventory comparator and triage profile validator). Only the two live
+  Federal Register network scripts, evals and benchmarks stay out.
 
 ## No-code replacements
 
-Seven skills ship code in the plugin, `map-tribunal-review-deadlines` uses the
-deadline code, and `verify-deadline-basis` needs a code-computed fingerprint.
-In the bundle each of the nine has an `## AI-tool mode` section and a
-`no-code.md` procedure beside its `SKILL.md`. A procedure is a spreadsheet
-where a calculation is needed, and a checklist or record table where
-judgement or a manual lookup is enough. Where neither can do the job
-honestly, the procedure says so and keeps `not computed` or `NOT VERIFIED`.
+Eleven skills ship code in the plugin, and seven more skills depend on those
+helpers: `map-tribunal-review-deadlines` uses the deadline code,
+`build-document-index`, `build-privilege-log` and
+`map-evidence-inconsistencies` use the Word/Excel/PDF/preview helpers,
+`review-commercial-agreement` and `review-draft-against-checklist` use the
+optional Excel schedule helper, and `verify-deadline-basis` needs a
+code-computed fingerprint.
+In `--profile no-code` each of the eighteen has an `## AI-tool mode` section
+and a `no-code.md` procedure beside its `SKILL.md` (in `--profile
+offline-python`, only the two network-only Federal Register skills use
+`no-code.md`). A procedure is a spreadsheet where a calculation is needed, and
+a checklist or record table where judgement or a manual lookup is enough. Where
+neither can do the job honestly, the procedure says so and keeps `not computed`
+or `NOT VERIFIED`.
 
-| Skill | Replacement | What stays out |
-| --- | --- | --- |
-| `compute-procedural-deadlines` | Deadline calculator workbook and the steps to fill and read it | The model never states a date; a person reads it |
-| `map-tribunal-review-deadlines` | The same workbook for the ART, NCAT and QCAT general periods; conferring-Act periods and VCAT stay identify-only | Expiry or extension conclusions |
-| `verify-deadline-basis` | Field-by-field change table | The table fingerprint: `not computed` |
-| `check-commonwealth-legislation`, `check-nsw-legislation` | Official-source steps and a record table filled only from pages opened | Live status without browsing: `NOT VERIFIED` |
-| `trace-commonwealth-legislative-change` | Compilation-by-compilation comparison table | Live compilations without browsing: `NOT VERIFIED` |
-| `check-australian-privacy-principles` | Layer-by-layer comparison table | Every digest: `hash not computed` |
-| `route-case-citation` | Manual parse worksheet and the skill's routing table | Proof the decision exists |
-| `configure-legal-triage` | Checklist of the validator's field, control and date checks, including review dates against today's date | `VALIDATED APPROVED PROFILE` |
+| Skill | Replacement (no-code) | Offline-Python profile | What stays out (no-code) |
+| --- | --- | --- | --- |
+| `compute-procedural-deadlines` | Deadline calculator workbook and the steps to fill and read it | Ships `compute_deadline.py` (with Vault path discovery) + workbook fallback | The model never states a date; a person reads it |
+| `map-tribunal-review-deadlines` | The same workbook for the ART, NCAT and QCAT general periods; conferring-Act periods and VCAT stay identify-only | Uses `compute_deadline.py` + workbook fallback | Expiry or extension conclusions |
+| `verify-deadline-basis` | Field-by-field change table | Offline digest / verification runs locally | The table fingerprint: `not computed` |
+| `check-commonwealth-legislation`, `trace-commonwealth-legislative-change` | Official-source steps and record / comparison table | **Stripped to `no-code.md`** (network-only FRL API) | Live status without browsing: `NOT VERIFIED` |
+| `check-nsw-legislation`, `check-victoria-legislation`, `check-queensland-legislation` | Official-source steps and a record table filled only from pages opened | Ships offline URL-builder scripts (`nsw_lookup.py`, `vic_lookup.py`, `qld_lookup.py`) | Live status without browsing: `NOT VERIFIED` |
+| `check-australian-privacy-principles` | Layer-by-layer comparison table | Ships `compare_app_inventory.py` | Every digest: `hash not computed` |
+| `route-case-citation` | Manual parse worksheet and the skill's routing table | Ships `parse_citation.py` | Proof the decision exists |
+| `configure-legal-triage` | Checklist of the validator's field, control and date checks, including review dates against today's date | Ships `validate_triage_profile.py` | `VALIDATED APPROVED PROFILE` |
+| `build-evidence-chronology`, `build-document-index`, `build-privilege-log`, `map-evidence-inconsistencies` | Host native Word export or firm Word template steps | Ships `build_evidence_docx.py`, `build_schedule_xlsx.py`, `extract_pdf_bundle.py`, `render_docx_preview.py` | Substituting prose/Markdown for `.docx` |
+| `build-negotiation-redline-memo` | Full clause-by-clause text negotiation memo and manual Word Compare / Track Changes steps | Ships `apply_docx_redline.py` (`--granularity word\|block`) + `render_docx_preview.py` | Claiming a tracked-changes `.docx` without generating one |
+| `review-commercial-agreement`, `review-draft-against-checklist` | Structured Markdown issues table or host native spreadsheet export | Uses optional `build_schedule_xlsx.py` (`contract_review` / `issue_matrix`) | Claiming an `.xlsx` file without generating one |
 
 ## Deadline calculator workbook
 
@@ -233,10 +309,14 @@ Nothing below was tested against a live tenant.
 
 ### Harvey
 
-1. Download the release zip and unzip it.
+1. Download the release zip matching your workspace — `legal-skills-ai-<version>.zip`
+   (no-code) or `legal-skills-offline-python-<version>.zip` (if your Harvey
+   Vault / Assistant workspace runs offline Python) — and unzip it.
 2. Create a Vault project and upload the `legal-skills` folder's files,
-   keeping the folder layout if the Vault allows it. The full bundle is about
-   226 files and 0.6 MB zipped, far below the reported (unverified) Vault limits.
+   keeping the folder layout if the Vault allows it (note `compute_deadline.py`
+   also discovers flat Vault table layouts if folders are flattened). The full
+   no-code bundle is about 230 files and 0.6 MB zipped, far below the reported
+   (unverified) Vault limits.
 3. Attach the project as a knowledge source in Assistant, or embed
    `ROUTER.md` and the skills you want in a custom workflow. A workflow
    embedded-document cap (reported as 50) is smaller than the full bundle, so

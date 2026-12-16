@@ -10,7 +10,7 @@
     "assess-automated-decision-transparency": "Original current-and-future automated-decision transparency workflow based on verified Commonwealth and Western Australian legislation.",
     "assess-board-ai-oversight": "Original board AI-oversight issue-spotting workflow based on verified Corporations Act provisions, verified case-law leads and labelled regulator guidance.",
     "assess-cartel-and-rpm-risk": "Original CCA cartel, s 45 concerted-practice, RPM, exclusive-dealing and market-power screening based on Parts IV, VII and VIII, with separate exception, authorisation, notification and class-exemption verification.",
-    "assess-consumer-guarantees": "Original ACL s 3, ss 51–64A and supplier/manufacturer remedy workflow, checking Regulations reg 77A and reg 90 at the Federal Register and reusing commercial-drafting UCT review and services drafting.",
+    "assess-consumer-guarantees": "Original ACL s 3, ss 51\u201364A and supplier/manufacturer remedy workflow, checking Regulations reg 77A and reg 90 at the Federal Register and reusing commercial-drafting UCT review and services drafting.",
     "assess-director-duties-governance": "Original Australian director-duty governance issue-spotting workflow based on verified official legislation and organisation-controlled evidence.",
     "assess-discrimination-and-positive-duty": "Original Australian employment discrimination and preventive-duty issue-spotting workflow using the existing controlled employment profile, official legislation and separately labelled regulator guidance, with unresolved-source and human-review controls.",
     "assess-employee-vs-contractor": "Original Australian employment worker-classification and opt-out screening workflow using the existing controlled employment profile, official legislation and separately labelled regulator guidance, with unresolved-source and human-review controls.",
@@ -28,6 +28,7 @@
     "check-australian-privacy-principles": "Original layered APP verification workflow based on official Privacy Act compilations, instruments, code metadata, future amendments and separately versioned OAIC guidance.",
     "check-citations": "Original whole-document wrapper that extracts every reference in a draft and routes it to the plugin's existing official-source verifiers, adding no verification method of its own.",
     "check-commonwealth-legislation": "Original provenance-first workflow based on the official Federal Register of Legislation website, help guidance and public API.",
+    "check-costs-disclosure": "Original Australian engagement letter and costs disclosure review workflow covering Legal Profession Uniform Law Part 4.3 hooks (NSW, Victoria, WA) and routing non-LPUL states to their official Legal Profession Acts.",
     "check-court-ai-protocol": "Original workflow for finding and applying the court or tribunal instrument on generative AI that governs a filed document. The register was built from the Law Society of NSW index (current as at 14 May 2026) and each entry records whether the instrument itself was read at the court's own website on 2026-11-09.",
     "check-northern-territory-legislation": "Original point-in-time verification workflow based on the official Northern Territory legislation database.",
     "check-nsw-legislation": "Original provenance-first workflow based on the official NSW legislation website and public XML export.",
@@ -72,10 +73,12 @@
     "map-tribunal-review-deadlines": "Original tribunal and merits-review deadline mapping workflow for the ART, NCAT and VCAT with mandatory migration warnings.",
     "map-whs-duties": "Original Australian WHS duty-holder mapping workflow over a dated framework reference checked against Safe Work Australia and the Federal Register of Legislation on 28 October 2026, with jurisdiction-specific legislation checkers and human-review controls.",
     "oppose-as-counsel": "Original jurisdiction-agnostic opposing-counsel drill. Counters are grounded or marked speculation. The skill does not advise the opposing party.",
+    "preflight-filing": "Original court-filing pre-flight command sequencing check-court-ai-protocol, check-citations and format-aglc4-citations into one practitioner sign-off report without clearing a filing.",
     "prepare-board-decision-record": "Original controlled board-material drafting workflow based on verified official legislation and approved company governance documents.",
     "pressure-test-argument": "Original jurisdiction-agnostic critique workflow. The lawyer supplies the argument, jurisdiction, and record. The skill returns premises, leaps, missing authorities, adverse facts, and weaker framings, and does not rewrite them as final advice.",
     "pressure-test-strategy": "Original jurisdiction-agnostic strategy challenge for forum, timing, settlement, and escalation. It names unstated risks and path dependence and does not file or contact a counterparty.",
     "red-team-evidence": "Original jurisdiction-agnostic evidence challenge. Provenance, the lawyer's own hearsay or weight frame, and opponent attacks stay on the supplied record. Admissibility is not decided.",
+    "respond-regulatory-notice": "Original Australian compulsory regulatory notice and subpoena first-response workflow covering statutory power verification, secrecy/tipping-off holds, LPP preservation and evidence/privilege hand-offs.",
     "review-aml-ctf-program": "Original AML/CTF program and CDD framework gap-review workflow, based on the amended AML/CTF Act, the AML/CTF Rules 2025 and AUSTRAC's legal profession program starter kit.",
     "review-commercial-agreement": "Original inbound MSA, SaaS, supply and services review workflow reusing services drafting, document checklist, employment and privacy assessments.",
     "review-corporations-governance-framework": "Original evidence-per-finding Australian company governance review workflow informed by official regulator and legislation sources.",
@@ -109,6 +112,9 @@
     "verify-federal-judgment": "Original provenance-first verification workflow based on the official FCFCOA website and Federal Law Search, with an explicit non-bypass posture for the Federal Court bot challenge.",
     "verify-hca-judgment": "Original provenance-first verification workflow based on the official High Court of Australia judgments database including CLR volumes 1-100.",
     "verify-nsw-judgment": "Original provenance-first verification workflow based on the official NSW Caselaw website and the Copyright in Judicial Decisions Notice 1995 (NSW) conditions.",
-    "verify-qld-judgment": "Original provenance-first verification workflow modelled on the NSW verifier, based on the Queensland Judgments website. The publisher statement, the decision path for [2023] QCA 1 and the decision page fields were read at queenslandjudgments.com.au on 2026-11-09."
+    "verify-qld-judgment": "Original provenance-first verification workflow modelled on the NSW verifier, based on the Queensland Judgments website. The publisher statement, the decision path for [2023] QCA 1 and the decision page fields were read at queenslandjudgments.com.au on 2026-11-09.",
+    "verify-sa-judgment": "Original provenance-first verification workflow modelled on the NSW and Queensland verifiers, based on the Courts Administration Authority of South Australia judgments site and SACAT decisions page.",
+    "verify-tribunal-judgment": "Original provenance-first verification workflow for Fair Work Commission and Administrative Review Tribunal decisions based on fwc.gov.au and art.gov.au.",
+    "verify-wa-judgment": "Original provenance-first verification workflow modelled on the NSW and Queensland verifiers, based on the eCourts Portal of Western Australia decisions database."
   }
 }

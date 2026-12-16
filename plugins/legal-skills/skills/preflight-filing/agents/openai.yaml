@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pre-Flight Filing"
+  short_description: "Run court AI protocol, citation verification and AGLC4 audit before filing"
+  default_prompt: "Use $preflight-filing on this draft before filing it in an Australian court or tribunal."
+policy:
+  allow_implicit_invocation: false

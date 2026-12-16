@@ -1,6 +1,6 @@
 ---
 name: assess-discrimination-and-positive-duty
-description: Map discrimination and positive-duty exposure under Commonwealth, NSW, Vic and Qld law. Use for incident reviews. For psychosocial use `$review-psychosocial-risk-controls`. Never determines liability or certifies compliance.
+description: Map discrimination and positive-duty exposure under Cth, NSW, Vic and Qld law. For psychosocial risk use `$review-psychosocial-risk-controls`. Never determines liability or certifies compliance.
 ---
 
 # Assess Discrimination and Positive Duty

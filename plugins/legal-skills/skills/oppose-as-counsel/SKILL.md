@@ -18,8 +18,9 @@ Put the other side's best counters in front of the lawyer. Label speculation.
 Stop short of advising the opposing party. Jurisdiction is lawyer-supplied. A
 qualified lawyer owns the outcome.
 
-Read [the sparring session contract](../../references/sparring-contract.md)
-before responding.
+Consult [the sparring session contract](../../references/sparring-contract.md)
+for session-record and partial-refusal edge cases; the core contract is
+reflected below.
 
 ## Workflow
 

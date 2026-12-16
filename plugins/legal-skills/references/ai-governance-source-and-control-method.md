@@ -100,23 +100,32 @@ Currency and application must be checked at use time:
 
 - OAIC AI guidance (developing and training generative AI models; commercial
   AI products): <https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies>;
-- automated-decision transparency (APP 1.7–1.9, commencing 10 December 2026)
+- automated-decision transparency (APP 1.7–1.9, commenced 10 December 2026;
+  uncompiled in the Privacy Act as at 16 December 2026)
   is asserted, with its verify-at-use instruction, in the Australian Privacy
   & Cybersecurity area's automated-decision method reference — defer to it;
 - ASIC REP 798 (October 2024) governance-gap review:
   <https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-798-beware-the-gap-governance-arrangements-in-the-face-of-ai-innovation/>;
 - APRA letter to industry on AI (April 2026), layered on CPS 220/230/234:
   <https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai>;
-- eSafety Online Safety Codes and Standards — Phase 2 Age-Restricted Material
-  Codes: three in effect from 27 December 2025, six from 9 March 2026;
-  Regulatory Guidance updated April 2026 (a further September 2026 update
-  was reported after the snapshot — verify the current version at use):
-  <https://www.esafety.gov.au/industry/codes>;
-- DTA Policy for the Responsible Use of AI in Government v2.0 (mandatory for
-  non-corporate Commonwealth entities; v2.0 effective 15 December 2025 with
-  staged per-requirement deadlines, with the remaining requirements
-  including AI impact assessments reportedly due by 15 December 2026 —
-  verify the specific deadline at use):
+- eSafety Online Safety Codes and Standards and Digital Duty of Care — Phase 2
+  Age-Restricted Material Codes: three in effect from 27 December 2025, six
+  from 9 March 2026; Regulatory Guidance updated September 2026:
+  <https://www.esafety.gov.au/industry/codes>. The *Online Safety Amendment
+  (Digital Duty of Care) Act 2026* (`C2026A00117`, Act No. 117 of 2026, Royal
+  Assent 2 December 2026, verified 16 December 2026) commenced Schedule 1 on
+  **3 December 2026** (including Part 6A takedown notices for apps/websites
+  predominantly designed or used for generating fake nude material;
+  incorporated in Online Safety Act Compilation No. 5 `C2026C00552`), with
+  Schedule 2 (statutory digital duty of care explicitly covering generative AI
+  services under s 25B(1)(h), plus Privacy Act amendments in Part 2 items
+  53–53A) and Schedule 3 (repeal of online content scheme industry codes and
+  standards) commencing **2 December 2027**;
+- DTA Policy for the Responsible Use of AI in Government v2.1 (mandatory for
+  non-corporate Commonwealth entities; v2.0 took effect 15 December 2025 with
+  minor updates in v2.1 on 21 October 2026; the 12-month implementation window
+  from v2.0 passed on 15 December 2026 — verify specific agency compliance
+  requirements in the current policy PDF at use):
   <https://www.digital.gov.au/ai/ai-in-government-policy>;
 - Australia's AI Ethics Principles (2019):
   <https://www.industry.gov.au/publications/australias-ai-ethics-principles>; and
@@ -150,7 +159,14 @@ Currency and application must be checked at use time:
 - ss 180–190 of the *Corporations Act 2001* (Cth) are routing leads for board
   AI oversight (s 189 permits reliance on "persons", not AI systems); verify
   through `$check-commonwealth-legislation` and route board-process depth to
-  `$assess-director-duties-governance`.
+  `$assess-director-duties-governance`. In December 2026 the ASX Limited Board
+  approved the 5th edition of the *ASX Corporate Governance Principles and
+  Recommendations* (applying to financial years commencing on or after
+  1 July 2027, with early full adoption allowed from 1 January 2027): it has no
+  standalone AI Recommendation, but Principle 2 commentary addresses directors'
+  use of AI for board packs and safeguards for confidential/privileged
+  information, and Principle 7 commentary lists data and AI governance among
+  material risks (verified in the final ASX PDF on 16 December 2026).
 
 ## Evidence states
 

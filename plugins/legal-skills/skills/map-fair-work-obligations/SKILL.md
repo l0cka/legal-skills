@@ -1,6 +1,6 @@
 ---
 name: map-fair-work-obligations
-description: Which Fair Work Act, NES, award and agreement provisions apply to an employment arrangement. Use for onboarding and entitlement queries. To review a contract use `$review-employment-contract`. Never concludes award coverage or calculates pay.
+description: Map Fair Work Act, NES, award and agreement rules for an employment arrangement. For contracts use `$review-employment-contract`. Never concludes award coverage or calculates pay.
 ---
 
 # Map Fair Work Obligations

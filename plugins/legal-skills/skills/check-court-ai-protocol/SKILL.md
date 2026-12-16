@@ -1,6 +1,6 @@
 ---
 name: check-court-ai-protocol
-description: Which Australian court or tribunal generative AI practice note applies to a document being filed, what it bans and what disclosure it needs. Use before filing AI-assisted evidence or submissions. For AI governance documents use `$check-ai-guidance-alignment`.
+description: Find which Australian court or tribunal generative AI practice note applies before filing AI-assisted evidence or submissions, incl. bans and disclosure. For AI governance use `$check-ai-guidance-alignment`.
 ---
 
 # Check Court AI Protocol

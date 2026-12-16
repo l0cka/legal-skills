@@ -1,6 +1,6 @@
 ---
 name: check-nsw-legislation
-description: Verify NSW legislation at the official NSW legislation website - in force, version on a date, citation match. Use for NSW law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify NSW legislation on legislation.nsw.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check NSW Legislation
@@ -20,9 +20,8 @@ substantive legal advice.
 Use the NSW legislation website as the controlling source. Produce a
 provenance record, not a bare assertion that legislation is "current".
 
-Read [references/nsw-legislation-method.md](references/nsw-legislation-method.md)
-before performing a check. It defines the official-source hierarchy,
-authorisation boundary, point-in-time method and URL structure.
+Consult [references/nsw-legislation-method.md](references/nsw-legislation-method.md)
+for authorisation edge cases, point-in-time nuances and URL structure.
 
 For Commonwealth law use `$check-commonwealth-legislation`.
 

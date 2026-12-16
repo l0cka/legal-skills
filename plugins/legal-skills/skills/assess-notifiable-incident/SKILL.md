@@ -1,6 +1,6 @@
 ---
 name: assess-notifiable-incident
-description: Assess an Australian workplace death or serious injury straight after it happens: candidate notifiable incident, regulator and clock, site preservation. Cyber incident: `$assess-australian-data-breach`. Never decides whether to notify.
+description: Urgent triage for an Australian workplace death or serious injury: candidate notifiable incident, regulator, clock and site preservation. Cyber incident: `$assess-australian-data-breach`. Never decides notice.
 ---
 
 # Assess Notifiable Incident

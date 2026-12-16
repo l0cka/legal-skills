@@ -46,12 +46,12 @@ claim that all Australian contract law has been reviewed.
 
 | Subject | Official source and provisions to verify at use | Snapshot / drafting consequence |
 | --- | --- | --- |
-| Consumer guarantees and unfair terms | [Competition and Consumer Act 2010](https://www.legislation.gov.au/C2004A00109/latest/text), Schedule 2 (ACL), ss 3, 18, 23–28, 29(1)(m), 48, 60–64A, 224 and 267–269; compilation C2026C00405, 16 September 2026 | Preserve non-excludable rights; test consumer status separately from UCT coverage; inspect limitation and remedy provisions before drafting |
+| Consumer guarantees and unfair terms | [Competition and Consumer Act 2010](https://www.legislation.gov.au/C2004A00109/latest/text), Schedule 2 (ACL), ss 3, 18, 23–28, 29(1)(m), 48, 60–64A, 224 and 267–269; compilation C2026C00486, 27 October 2026 (checked 16 December 2026; ACL unchanged from C2026C00405 snapshot) | Preserve non-excludable rights; test consumer status separately from UCT coverage; inspect limitation and remedy provisions before drafting |
 | UCT transition | [Treasury Laws Amendment (More Competition, Better Prices) Act 2022](https://www.legislation.gov.au/C2022A00054/asmade/text), commencement table and Schedule 2 application rules; [ACCC contracts guidance](https://www.accc.gov.au/business/selling-products-and-services/contracts) | Penalty regime from 9 November 2023; test making, renewal and term variation dates, not just original contract date |
 | Future unfair trading and subscription duties | [Competition and Consumer Amendment (Unfair Trading Practices) Act 2026](https://www.legislation.gov.au/C2026A00064/asmade/text), s 2 and Schedule 1, inserting ACL ss 28B, 48A–48H and 311–313 | Enacted, commences 1 July 2027; separate preparation from current duties and check cohort, regulations and transition using the notes below |
 | Subscription guidance | [ACCC subscription-trap guidance in online and mobile games](https://www.accc.gov.au/consumers/advertising-and-promotions/online-and-mobile-games) | Regulator guidance, not legislation or a substitute for checking commencement and application |
-| Privacy coverage | [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/latest/text), ss 6C–6EA, Schedule 1 APP 1 and APP 8; compilation C2026C00227, 4 June 2026 | Verify exemption exceptions and data flows before describing coverage or overseas disclosure |
-| Privacy reforms | [Privacy and Other Legislation Amendment Act 2024](https://www.legislation.gov.au/C2024A00128/asmade/text), s 2 table item 7, Schedule 1 Part 15 items 87–89 | APP 1.7–1.9 transparency commences 10 December 2026; distinguish current policy and future implementation wording and verify decision-date application |
+| Privacy coverage | [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/latest/text), ss 6C–6EA, Schedule 1 APP 1 and APP 8; latest registered compilation C2026C00227 (4 June 2026) with commenced unincorporated amendments from 10 December 2026 (checked 16 December 2026) | Verify exemption exceptions, uncompiled amendments and data flows before describing coverage or overseas disclosure |
+| Privacy reforms | [Privacy and Other Legislation Amendment Act 2024](https://www.legislation.gov.au/C2024A00128/asmade/text), s 2 table item 7, Schedule 1 Part 15 items 87–89; [Privacy (Children's Online Privacy) Code 2026](https://www.legislation.gov.au/F2026L01709/asmade/text) (`F2026L01709`) | APP 1.7–1.9 transparency commenced 10 December 2026 (uncompiled at 16 December 2026); apply for post-commencement decisions and verify item 89 application. Children's Online Privacy Code registered 10 December 2026, commences 10 December 2027 (s 2) |
 | Privacy tort and current reforms | [Privacy Act 1988](https://www.legislation.gov.au/C2004A03712/latest/text), Schedule 2, s 26GC, ss 13G–13K, s 100(1A)–(1B), APP 8.2(aa), 8.3 and 11.3; [2024 amending Act](https://www.legislation.gov.au/C2024A00128/asmade/text), s 2 table items 2–5 and 8 | Serious-invasion tort commenced 10 June 2025; distinguish APP coverage from tort exposure. Current code-development, overseas-prescription and enforcement mechanisms need the qualifications below |
 | Privacy guidance | OAIC APP guidelines [Chapter 1](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information) and [Chapter 8](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information) | Regulator guidance; check version separately and reconcile it with the statute and intended use date |
 | Marketing | [Spam Act 2003](https://www.legislation.gov.au/C2004A01214/latest/text), ss 16–18 and Schedule 2 | Verify consent, sender identification and unsubscribe rules; a policy is not marketing consent |
@@ -88,15 +88,19 @@ The Privacy Act Schedule 2 serious-invasion tort is current from 10 June 2025,
 not a proposal. Assess its own elements, defences and exemptions through
 Australian Privacy Cybersecurity; APP exemption alone does not determine tort
 exposure. The 2024 Act's s 2 table item 8 concerns the tort; item 7 concerns
-future automated-decision transparency. Part 15 item 87 adds the APP 1.7 penalty
-lead, item 88 inserts APP 1.7–1.9, and item 89 addresses decision-date application.
+automated-decision transparency, which commenced on 10 December 2026 (in force
+but not yet compiled into a new Privacy Act compilation as at 16 December 2026).
+Part 15 item 87 adds the APP 1.7 penalty lead, item 88 inserts APP 1.7–1.9, and
+item 89 addresses decision-date application.
 
 Current reforms include APP 11.3 technical/organisational measures, the
-Children's Online Privacy Code development/registration requirement in s 26GC,
+Children's Online Privacy Code registered on 10 December 2026 under s 26GC as
+the *Privacy (Children's Online Privacy) Code 2026* (`F2026L01709`, operational
+commencement deferred by s 2 to 10 December 2027),
 and the APP 8.2(aa)/8.3 prescribed-country or binding-scheme mechanism with
-s 100 prerequisites and conditions. A statutory mechanism is not proof that a
-code is registered, operative or applicable, or that a country/scheme has been
-prescribed. Verify the actual code, regulations and conditions before reliance;
+s 100 prerequisites and conditions. A statutory mechanism or registration alone
+is not proof that a code is operative or applicable, or that a country/scheme
+has been prescribed. Verify the actual code, regulations and conditions before reliance;
 otherwise write "verify against legislation.gov.au" and mark the proposition
 not verified. Enforcement leads are s 13G (serious interference), s 13H
 (interference) and s 13K (specified breaches eligible for infringement/compliance

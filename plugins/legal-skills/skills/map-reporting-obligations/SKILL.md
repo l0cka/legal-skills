@@ -1,6 +1,6 @@
 ---
 name: map-reporting-obligations
-description: Which AML/CTF reports a legal practice may need, incl. suspicious matter reports, tipping-off and privilege. Use for scenarios. For coverage use `$map-designated-services`. Never decides a matter is suspicious or drafts a report.
+description: Map AML/CTF reporting duties for a legal practice (SMRs, tipping-off, LPP). For service coverage use `$map-designated-services`. Never decides suspicion or drafts a report.
 ---
 
 # Map Reporting Obligations

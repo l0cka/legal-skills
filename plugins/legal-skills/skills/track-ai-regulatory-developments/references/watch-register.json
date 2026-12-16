@@ -14,9 +14,9 @@
         "https://www.pm.gov.au/media/meeting-national-cabinet-26-august-26",
         "https://www.pmc.gov.au/domestic-policy/office-ai/getting-it-right-building-ai-infrastructure-works-australia"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "No exposure draft or Bill located. National Cabinet's 26 August 2026 communique and the Prime Minister's 15 July 2026 release both still say the Commonwealth intends to legislate in early 2027; the communique records agreement to develop nationally consistent mandatory standards for large data centres (energy, water, land use), and commentary (not the communique) reports that a renewables requirement was not agreed. PM&C's consultation 'Getting it right: Building AI infrastructure that works for Australia' ran 18 September to 9 October 2026 and its insights were published on 13 November 2026 (see pmc-ai-infrastructure-consultation). That consultation covers conditions for training AI models, but PM&C states that copyright policy is outside its scope and is led by the Attorney-General, so the creator-consent copyright limb in the 15 July announcement should be treated as unsettled. A reported (leaked) Attorney-General's Department paper floating an opt-out model rests on secondary sources",
-      "review_basis": "pm.gov.au release and National Cabinet communique, and pmc.gov.au consultation page, read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "No exposure draft or Bill announced. Verified on pmc.gov.au Office of AI page on 16 December 2026: Office of AI (established 15 July 2026) continues to coordinate work on Australia's AI standards (mandatory large data-centre energy and water standards plus creator copyright protections); latest news item remains Friday 13 November 2026 ('AI standards shaped by Australians'; see pmc-ai-infrastructure-consultation). Copyright policy remains led by the Attorney-General and unsettled pending an exposure draft or Bill",
+      "review_basis": "pmc.gov.au office-ai page read on 2026-12-16 (National Cabinet communique and consultation scope carried from 2026-11-16 check)"
     },
     {
       "id": "oaic-adm-guidance",
@@ -28,9 +28,9 @@
         "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
         "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making"
       ],
-      "reviewed_on": "2026-11-02",
-      "status_at_review": "Final guidance published 30 Sep 2026: APP Guidelines chapter 1 (Version 2.0, updated 30 Sep 2026), linking an APP 1.7-1.9 Transparency Obligation fact sheet, a supplementary fact sheet for government agencies and a flowchart. Reported (secondary sources) themes: 'computer program' read broadly (rule-based tools, spreadsheets and generative AI included); human review does not take a tool out of scope where its output is a material input to the decision; the duty sits with the entity that arranges the use, not the vendor; the commercial-in-confidence carve-out is narrow. Guidance only, not law; APP 1.7-1.9 apply from 10 Dec 2026. The watch item can close once the guidance is reflected in the privacy skills",
-      "review_basis": "OAIC chapter 1 page, media release and consultation page (updated 16 Oct 2026) read on 2026-11-02; the three PDFs and the guideline's substance were not read. Read the current chapter before quoting it"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "APP 1.7-1.9 commenced on 10 December 2026 (in force; uncompiled in the Privacy Act as at 16 December 2026 — see C2024A00128 Sch 1 Pt 15 items 87-89). Verified on oaic.gov.au on 16 December 2026: APP Guidelines Chapter 1 remains Version 2.0 (Updated 30 September 2026), with Key Points addressing APP 1.7-1.9 automated-decision privacy policy obligations and linking Chapter 1 v2.0 PDF (233 KB), APP 1.7-1.9 Transparency Obligation Flowchart PDF (210 KB), Supplementary Government Fact Sheet PDF (143 KB) and Fact Sheet PDF (179 KB). The linked PDFs were not read in full. Guidance only, not law",
+      "review_basis": "Federal Register API check of C2004A03712 and oaic.gov.au APP Guidelines Chapter 1 page read on 2026-12-16"
     },
     {
       "id": "asx-cgc-5th-edition",
@@ -38,11 +38,12 @@
       "status_at_snapshot": "Draft in consultation (July 2026); verified negative: the draft contains no AI-specific recommendation, only generic material-risk disclosure; 4th edition (2019) remains in force; 5th edition targeted at financial years commencing on or after 1 July 2027",
       "expected_trigger": "Recommendation of the final 5th edition to the ASX board (expected December 2026) and final publication",
       "primary_sources": [
-        "https://www.asx.com.au/about/regulation/corporate-governance-principles-and-recommendations"
+        "https://www.asx.com.au/about/regulation/corporate-governance-principles-and-recommendations",
+        "https://www.asx.com.au/content/dam/asx/about/corporate-governance-council/cgc-principles-and-recommendations-fifth-edn.pdf"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "Consultation on the draft fifth edition closed 14 September 2026. The ASX Corporate Governance Council Advisory Group met on 12 October 2026, anticipates recommending changes to the ASX Board in early December 2026 and next meets on 24 November 2026. The fourth edition remains in effect until ASX notifies otherwise. The first reporting periods and the absence of an AI-specific recommendation recorded at the snapshot are not stated on the page or the communique and were not re-verified against the draft",
-      "review_basis": "asx.com.au corporate governance page and the 13 October 2026 Advisory Group communique read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Approved and published in December 2026: the ASX Limited Board approved the fifth edition following the Advisory Group's recommendation (page modified 10 December 2026). Applies from the first day of a listed entity's first financial year commencing on or after 1 July 2027 (first statements FY ending 30 Jun/30 Sep/31 Dec 2028 or 31 Mar 2029); voluntary full early adoption is available for financial years commencing on or after 1 January 2027; the fourth edition remains operative until an entity's application date, and Listing Rule 4.7.3 and Appendix 4G cease to apply from 1 July 2027 (subject to regulatory approvals). Verified in the final 5th edition PDF: still no standalone AI Recommendation, but commentary explicitly addresses AI under Principle 2 (AI may assist summarising board packs, is not a substitute for director judgment/review, and entities should consider clear safeguards for directors' AI use to protect confidential and privileged information) and Principle 7 (lists digital disruption, cyber-resilience, data and AI governance among material risks)",
+      "review_basis": "asx.com.au corporate governance page (modified 2026-12-10) and final fifth edition PDF read on 2026-12-16"
     },
     {
       "id": "kmart-art-review",
@@ -78,9 +79,9 @@
         "https://www.ag.gov.au/rights-and-protections/publications/government-response-privacy-act-review-report",
         "https://consultations.ag.gov.au/rights-and-protections/privacy-reform/"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The Attorney-General's Department consultation page confirms that the Exposure Draft Privacy Amendment (Personal Data Protection) Bill 2026 was released on 31 August 2026 and that the consultation closed on 18 September 2026; it says the Bill 'remains subject to further consideration by government'. No Bill introduction was confirmed either way: the Parliament bills list could not be filtered reliably. The proposal details recorded at the snapshot were not re-verified against the exposure draft",
-      "review_basis": "consultations.ag.gov.au privacy reform page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged on consultations.ag.gov.au: the Exposure Draft Privacy Amendment (Personal Data Protection) Bill 2026 (released 31 August 2026, submissions closed 18 September 2026) still 'remains subject to further consideration by government'. No Privacy Amendment Bill was enacted among 2026 Commonwealth Acts up to Act No. 123 (C2026A00123). Separately, the Privacy (Children's Online Privacy) Code 2026 (F2026L01709) was registered 10 December 2026 under s 26GC(1) (commencing 10 December 2027 under s 2)",
+      "review_basis": "consultations.ag.gov.au privacy reform page and Federal Register API 2026 Acts/instruments check read on 2026-12-16"
     },
     {
       "id": "esafety-code-phases",
@@ -90,9 +91,9 @@
       "primary_sources": [
         "https://www.esafety.gov.au/industry/codes"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The phase dates are unchanged on the eSafety industry codes page (updated 17 September 2026). eSafety's regulatory guidance is now dated September 2026 and says it was updated after a Federal Court judgment that eSafety links as [2026] FCA 1123; the judgment was not read",
-      "review_basis": "esafety.gov.au industry codes page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Phase 1 and Phase 2 codes and the September 2026 Regulatory Guidance (linking [2026] FCA 1123; judgment not read) remain current on esafety.gov.au. However, Schedule 3 of the Online Safety Amendment (Digital Duty of Care) Act 2026 (C2026A00117, Royal Assent 2 December 2026) repeals the online content scheme industry codes and standards (Online Safety Act 2021 Part 9 Division 7) on 2 December 2027 when the statutory digital duty of care commences",
+      "review_basis": "esafety.gov.au industry codes page and as-made text of C2026A00117 (s 2 and Schedule 3) read on 2026-12-16"
     },
     {
       "id": "joint-select-committee-ai",
@@ -100,11 +101,12 @@
       "status_at_snapshot": "Not on the register at the 14 August 2026 snapshot",
       "expected_trigger": "Committee report (reportedly due 30 November 2026) and any government response",
       "primary_sources": [
-        "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence"
+        "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence",
+        "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "Appointed 20 August 2026; submissions closed 14 September 2026; the committee page gives the reporting date as 30 November 2026 and lists a letter of the committee to the Prime Minister dated 12 October 2026 (not read). The remit reportedly includes adequacy of existing laws, copyright, national security, data sovereignty, consumer protection, deepfakes and cyber security; the terms of reference were not re-read",
-      "review_basis": "aph.gov.au committee page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Report tabled in November 2026 ('Artificial Intelligence – the Australian way') AND committee extended until 1 March 2027 by resolution of both Houses on 23 November 2026. Verified recommendations in the November 2026 report include establishing a permanent Joint Standing Committee (Rec 1), additional AI Safety Institute funding (Rec 2), a proportionate risk-based AI standards framework with compliance and penalties (Rec 3), mandatory frontier-lab incident monitoring/reporting (Rec 4) and independent auditing (Rec 5), expanded Limited Use Protections (Rec 6), early model access for ASD and AISI (Rec 7), PSPF 002-2026 stocktake use (Rec 8), and international interoperability (Rec 9). Recommendations are not law; watch for any government response or further report by 1 March 2027",
+      "review_basis": "aph.gov.au committee homepage and report recommendations page read on 2026-12-16"
     },
     {
       "id": "pmc-ai-infrastructure-consultation",
@@ -114,9 +116,21 @@
       "primary_sources": [
         "https://www.pmc.gov.au/domestic-policy/office-ai/getting-it-right-building-ai-infrastructure-works-australia"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "Closed 5 pm AEDT Friday 9 Oct 2026. On 13 Nov 2026 PM&C published 'Public consultation insights', recording 1,533 submissions and a five-stage process (consultation, evidence base, standards development, government consideration, introduction of standards) ending with 'Australia's AI standards to be released'. It gives no date, exposure draft or Bill. The consultation page says copyright policy is outside the consultation's scope and is led by the Attorney-General; the insights page nonetheless reports that 64% of submissions addressed copyright and AI training data and that views diverged. Feeds the development of the Australian Standards for AI (see standards-for-ai-bill)",
-      "review_basis": "pmc.gov.au news item and consultation page read on 2026-11-16; the insights page read on the same day from a copy the maintainer downloaded (the site blocks automated access)"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Closed 5 pm AEDT Friday 9 Oct 2026; verified on pmc.gov.au Office of AI page on 16 December 2026 that the latest news remains Friday 13 November 2026 ('AI standards shaped by Australians' / Public consultation insights, 1,533 submissions) with no exposure draft, release date or Bill announced. Feeds the development of the Australian Standards for AI (see standards-for-ai-bill)",
+      "review_basis": "pmc.gov.au office-ai page read on 2026-12-16; insights submission count and scope carried from 2026-11-16 check"
+    },
+    {
+      "id": "online-safety-digital-duty-of-care-2026",
+      "item": "Online Safety Amendment (Digital Duty of Care) Act 2026",
+      "status_at_snapshot": "Not on the register at the 14 August 2026 snapshot",
+      "expected_trigger": "Commencement of substantive schedules and eSafety Commissioner guidance or subordinate instruments",
+      "primary_sources": [
+        "https://www.legislation.gov.au/C2026A00117/asmade/text"
+      ],
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Enacted and partly in force: Act No. 117 of 2026 (C2026A00117), Royal Assent 2 December 2026, registered 3 December 2026. Verified s 2 commencement table: ss 1–3 on 2 December 2026; Schedules 1 and 4 on 3 December 2026 (in force and incorporated in Online Safety Act 2021 Compilation No. 5, C2026C00552, registered 15 December 2026); Schedules 2 and 3 on 2 December 2027 (day after 12 months beginning on assent). Schedule 1 Part 1 Division 1 inserts Part 6A (Fake nude material), enabling takedown/removal notices to app distribution, search engine and hosting services for apps or websites predominantly designed or used for generating fake nude material, alongside expanded removal/link-deletion notices and increased penalties. Schedule 2 introduces a statutory digital duty of care, risk assessments, user empowerment tools and age assurance for covered 'online services', explicitly including generative AI services under s 25B(1)(h) ('a service that generates material using artificial intelligence and that uses an internet carriage service in the course of providing the service'), and Part 2 items 53–53A amend the Privacy Act 1988 (adding eSafety as an enforcement body in s 6(1)(ac) and OAIC assessment power in s 33C(1)(fa) over age-assurance data handling/destruction). Schedule 3 repeals online content scheme industry codes and standards on 2 December 2027",
+      "review_basis": "As-made text of C2026A00117 (s 2, Schedule 1 Part 1, Schedule 2 s 25B and Part 2 items 53–53A, Schedule 3) and Federal Register API metadata for C2021A00076 (C2026C00552) read on 2026-12-16"
     }
   ]
 }

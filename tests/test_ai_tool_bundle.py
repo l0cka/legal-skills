@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import importlib.util
 import os
 import shutil
@@ -71,7 +72,9 @@ class BundleContentTests(unittest.TestCase):
 
     def test_every_code_dependent_skill_has_a_linked_no_code_replacement(self) -> None:
         skills = bundle.code_dependent_skills()
-        self.assertEqual(len(skills), 9)
+        self.assertEqual(len(skills), 18)
+        self.assertIn("review-commercial-agreement", skills)
+        self.assertIn("review-draft-against-checklist", skills)
         router = self.files["ROUTER.md"].decode()
         for skill in skills:
             with self.subTest(skill=skill):
@@ -97,6 +100,8 @@ class BundleContentTests(unittest.TestCase):
             ("check-australian-privacy-principles", "hash not computed"),
             ("check-commonwealth-legislation", "NOT VERIFIED"),
             ("check-nsw-legislation", "NOT VERIFIED"),
+            ("check-victoria-legislation", "NOT VERIFIED"),
+            ("check-queensland-legislation", "NOT VERIFIED"),
             ("trace-commonwealth-legislative-change", "NOT VERIFIED"),
             ("configure-legal-triage", "automated validation not\nrun"),
             ("route-case-citation", "parsed manually"),
@@ -321,6 +326,150 @@ class SourceCheckTests(unittest.TestCase):
         body = "# Demo\n<!-- ai-tool:code -->\nrun\n<!-- /ai-tool:code -->\n\n## AI-tool mode\n\nBy hand.\n"
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(bundle.source_problems(self.make_plugin(tmp, body)), [])
+
+
+class OfflinePythonBundleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.files = bundle.build_files(profile="offline-python")
+
+    def test_offline_python_passes_every_bundle_check(self) -> None:
+        self.assertEqual(bundle.validate_all("offline-python"), [])
+
+    def test_full_bundle_ships_twelve_offline_scripts_and_omits_network_scripts(self) -> None:
+        py_files = sorted(name for name in self.files if name.endswith(".py"))
+        expected = [
+            "skills/build-evidence-chronology/scripts/build_evidence_docx.py",
+            "skills/build-evidence-chronology/scripts/build_schedule_xlsx.py",
+            "skills/build-evidence-chronology/scripts/extract_pdf_bundle.py",
+            "skills/build-evidence-chronology/scripts/render_docx_preview.py",
+            "skills/build-negotiation-redline-memo/scripts/apply_docx_redline.py",
+            "skills/check-australian-privacy-principles/scripts/compare_app_inventory.py",
+            "skills/check-nsw-legislation/scripts/nsw_lookup.py",
+            "skills/check-queensland-legislation/scripts/qld_lookup.py",
+            "skills/check-victoria-legislation/scripts/vic_lookup.py",
+            "skills/compute-procedural-deadlines/scripts/compute_deadline.py",
+            "skills/configure-legal-triage/scripts/validate_triage_profile.py",
+            "skills/route-case-citation/scripts/parse_citation.py",
+        ]
+        self.assertEqual(py_files, expected)
+        for name in self.files:
+            self.assertNotIn("__pycache__", name)
+            self.assertFalse(name.endswith(".pyc"), name)
+            for net_skill in bundle.NETWORK_ONLY_SCRIPT_SKILLS:
+                self.assertFalse(name.startswith(f"skills/{net_skill}/scripts/"), name)
+        for py_name in py_files:
+            ast.parse(self.files[py_name].decode("utf-8"), filename=py_name)
+
+    def test_only_network_only_skills_ship_no_code_procedures(self) -> None:
+        no_code_files = sorted(name for name in self.files if name.endswith("/no-code.md"))
+        expected = sorted(f"skills/{skill}/no-code.md" for skill in bundle.NETWORK_ONLY_SCRIPT_SKILLS)
+        self.assertEqual(no_code_files, expected)
+        router = self.files["ROUTER.md"].decode("utf-8")
+        for skill in bundle.NETWORK_ONLY_SCRIPT_SKILLS:
+            text = self.files[f"skills/{skill}/SKILL.md"].decode("utf-8")
+            self.assertIn(bundle.SECTION_HEADING, text)
+            self.assertIn("](no-code.md)", text.split(bundle.SECTION_HEADING, 1)[1])
+            self.assertIn(f"(skills/{skill}/no-code.md)", router)
+        for skill in ("compute-procedural-deadlines", "review-commercial-agreement", "review-draft-against-checklist"):
+            text = self.files[f"skills/{skill}/SKILL.md"].decode("utf-8")
+            self.assertNotIn(bundle.SECTION_HEADING, text, skill)
+            self.assertNotIn("no-code.md", text, skill)
+            self.assertNotIn(f"(skills/{skill}/no-code.md)", router)
+        self.assertIn("compute_deadline.py", self.files["skills/compute-procedural-deadlines/SKILL.md"].decode("utf-8"))
+        self.assertIn("build_schedule_xlsx.py", self.files["skills/review-commercial-agreement/SKILL.md"].decode("utf-8"))
+
+    def test_keeps_workbook_runtime_note_and_zero_marker_leaks(self) -> None:
+        self.assertIn(bundle.ai_tool_workbooks.DEADLINE_WORKBOOK, self.files)
+        self.assertIn("offline-python", self.files["VERSION"].decode("utf-8"))
+        router = self.files["ROUTER.md"].decode("utf-8")
+        self.assertIn("cannot `pip install`", router)
+        self.assertIn("NOT VERIFIED", router)
+        self.assertIn("UNVERIFIABLE", router)
+        for name, data in self.files.items():
+            if name.endswith(".md"):
+                self.assertIsNone(bundle.ANY_MARKER.search(data.decode("utf-8")), name)
+
+    def test_area_bundles_auto_include_cross_area_scripts_and_block_network_scripts(self) -> None:
+        contract_files = bundle.build_files("contract-review", profile="offline-python")
+        self.assertIn("skills/build-evidence-chronology/scripts/build_schedule_xlsx.py", contract_files)
+        self.assertIn("skills/build-evidence-chronology/scripts/render_docx_preview.py", contract_files)
+        self.assertIn("skills/build-negotiation-redline-memo/scripts/apply_docx_redline.py", contract_files)
+        self.assertEqual(bundle.check_files(contract_files, profile="offline-python"), [])
+
+        drafting_files = bundle.build_files("commercial-drafting", profile="offline-python")
+        self.assertIn("skills/build-evidence-chronology/scripts/build_schedule_xlsx.py", drafting_files)
+        self.assertEqual(bundle.check_files(drafting_files, profile="offline-python"), [])
+
+        deadlines_files = bundle.build_files("litigation-deadlines", profile="offline-python")
+        self.assertIn("skills/compute-procedural-deadlines/scripts/compute_deadline.py", deadlines_files)
+        self.assertEqual(bundle.check_files(deadlines_files, profile="offline-python"), [])
+
+        for area in bundle.load_catalog()["areas"]:
+            area_files = bundle.build_files(area["id"], profile="offline-python")
+            self.assertEqual(bundle.check_files(area_files, profile="offline-python"), [], area["id"])
+            for net_skill in bundle.NETWORK_ONLY_SCRIPT_SKILLS:
+                self.assertFalse(
+                    any(name.startswith(f"skills/{net_skill}/scripts/") for name in area_files),
+                    area["id"],
+                )
+
+    def test_offline_python_zip_filenames_and_determinism(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            full_zip = bundle.build(Path(tmp), None, "t", profile="offline-python")
+            area_zip = bundle.build(Path(tmp), "contract-review", "t", profile="offline-python")
+            self.assertEqual(full_zip.name, "legal-skills-offline-python-t.zip")
+            self.assertEqual(area_zip.name, "legal-skills-offline-python-contract-review-t.zip")
+            with zipfile.ZipFile(full_zip) as archive:
+                infos = archive.infolist()
+                self.assertTrue(all(i.filename.startswith("legal-skills/") for i in infos))
+                self.assertTrue(all(i.date_time == bundle.FIXED_TIME for i in infos))
+            paths = []
+            for name in ("one", "two"):
+                subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        str(ROOT / "scripts" / "ai_tool_bundle.py"),
+                        "t",
+                        "--profile",
+                        "offline-python",
+                        "--dist",
+                        str(Path(tmp) / name),
+                    ],
+                    check=True,
+                    capture_output=True,
+                )
+                paths.append(Path(tmp) / name / "legal-skills-offline-python-t.zip")
+            self.assertEqual(paths[0].read_bytes(), paths[1].read_bytes())
+
+    def test_offline_python_checker_rejects_violations(self) -> None:
+        self.assertTrue(
+            bundle.check_files(
+                {"skills/check-commonwealth-legislation/scripts/frl_lookup.py": b"print(1)\n"},
+                profile="offline-python",
+            )
+        )
+        self.assertTrue(
+            bundle.check_files(
+                {"skills/demo/scripts/bad.py": b"def broken(:\n"},
+                profile="offline-python",
+            )
+        )
+        self.assertTrue(
+            bundle.check_files(
+                {"skills/demo/scripts/__pycache__/x.pyc": b"\x00"},
+                profile="offline-python",
+            )
+        )
+        self.assertTrue(
+            bundle.check_files(
+                {"skills/demo/SKILL.md": b"Run `../other/scripts/missing.py`.\n"},
+                profile="offline-python",
+            )
+        )
+        with self.assertRaises(bundle.BundleError):
+            bundle.build_files(profile="invalid-profile")
 
 
 if __name__ == "__main__":

@@ -54,6 +54,13 @@ reported as fabricated.
 - `verify-qld-judgment` checks Queensland court and tribunal citations at
   Queensland Judgments, recording both the date of orders and the date
   reasons were published.
+- `verify-wa-judgment` checks Western Australian court and tribunal citations
+  (`WASC`, `WASCA`, `WADC`, `WASAT`, `WAR`) at the WA eCourts Portal.
+- `verify-sa-judgment` checks South Australian court and tribunal citations
+  (`SASC`, `SASCA`, `SASCFC`, `SADC`, `SACAT`, `SASR`) at `courts.sa.gov.au`.
+- `verify-tribunal-judgment` checks Fair Work Commission (`FWC`, `FWCFB`,
+  `FWCA`) and Administrative Review Tribunal (`ARTA`) citations at their
+  official government sites.
 - `verify-federal-judgment` checks FCFCOA citations directly and Federal
   Court citations through a human-operated browser or an explicit manual
   path, because the Federal Court website challenges automated clients.
@@ -103,8 +110,11 @@ preserved, and family-law statutory anonymisation is respected.
 
 ## Limitations
 
-Case-law verification covers the High Court, NSW and the federal courts;
-citations for other jurisdictions return `UNVERIFIABLE` with a manual path.
+Case-law verification covers the High Court, the federal courts, the Fair Work
+Commission and ART, NSW, Queensland, Western Australia and South Australia;
+citations for Victoria (whose courts publish full decisions via AustLII),
+Tasmania, the ACT, the Northern Territory and the Takeovers Panel return
+`UNVERIFIABLE` with a manual path.
 Subsequent treatment (overruled, followed, distinguished) is out of scope
 because no free official citator exists. The AGLC4 distillation omits
 appendices A–C (law report abbreviations, medium-neutral court identifiers

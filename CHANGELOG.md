@@ -9,6 +9,145 @@ manifests contain the intended release version.
 
 ## Unreleased
 
+### Added
+
+- Three official-publisher judgment verification skills in `legal-research`
+  (now 115 skills across 17 practice areas): `verify-wa-judgment` (WA eCourts
+  Portal: `WASC`, `WASCA`, `WADC`, `WASAT`, `WAR`), `verify-sa-judgment`
+  (`courts.sa.gov.au` and `sacat.sa.gov.au`: `SASC`, `SASCA`, `SASCFC`, `SADC`,
+  `SACAT`, `SASR`), and `verify-tribunal-judgment` (Fair Work Commission
+  `fwc.gov.au` and Administrative Review Tribunal `art.gov.au`: `FWC`,
+  `FWCFB`, `FWCA`, `ARTA`, `AATA`).
+- Three cross-practice workflows for Australian practitioners:
+  `preflight-filing` (typed-only command in `getting-started` chaining
+  `$check-court-ai-protocol`, `$check-citations` and `$format-aglc4-citations`
+  without clearing a filing), `respond-regulatory-notice` (ASIC, ACCC s 155,
+  ATO s 353-10, OAIC, FWO compulsory notices and subpoenas in
+  `corporations-governance`), and `check-costs-disclosure` (Legal Profession
+  Uniform Law Part 4.3 / s 174 review and non-LPUL state routing in
+  `contract-review`).
+- Unified Practice Context schema (`references/practice-context-schema.md`)
+  and three fictional multi-area starters (law firm, in-house team, sole
+  practitioner) integrated into `$setup` and `profile-guide.md`, keeping all
+  nine standalone `configure-*` profiles backward-compatible.
+- Zero-dependency Python stdlib OOXML helpers: `build_evidence_docx.py`
+  (A4 landscape/portrait `.docx` builder with repeating table headers and
+  `DRAFT - HUMAN REVIEW REQUIRED` banners for `evidence-workflows`) and
+  `apply_docx_redline.py` (tracked-changes `<w:del>`/`<w:ins>` with default
+  word-level `--granularity word` via `diff-match-patch` or stdlib `difflib`,
+  plus `--granularity block` and margin comments `<w:comment>` on a working
+  copy without overwriting the source for `build-negotiation-redline-memo`),
+  with full `AI-tool mode`, `no-code/*.md` and `README.md` disclosure parity.
+- Harvey-stack offline Python helpers and `--profile offline-python` bundle
+  support (`scripts/ai_tool_bundle.py`): added optional-import, fail-closed
+  `build_schedule_xlsx.py` (`chronology`, `document_index`, `privilege_log`,
+  `inconsistency_map`, `issue_matrix`, `contract_review`),
+  `extract_pdf_bundle.py` (offline PDF text/Bates extraction with
+  `pdfplumber`/`pypdf`/`pikepdf`/`pdftotext` fallback), and
+  `render_docx_preview.py` (LibreOffice + Poppler page-PNG visual QA), plus
+  Vault flat-directory table discovery in `compute_deadline.py`. Wired the new
+  helpers inside code-only blocks across `evidence-workflows`,
+  `build-negotiation-redline-memo`, `review-commercial-agreement` and
+  `review-draft-against-checklist` (with `AI-tool mode` and `no-code/*.md`
+  parity for all 18 code-dependent skills), and documented `--profile
+  offline-python` vs `--profile no-code` in `references/ai-tool-mode.md`,
+  `docs/portability.md` and `README.md`.
+- December 2026 currency audits (`docs/audits/2026-12-04-currency-audit.md` and
+  `docs/audits/2026-12-16-currency-audit.md`): recorded Royal Assent and FRL
+  registration for `C2026A00106`, `C2026A00117` and `C2026A00110`; verified
+  *Acts Interpretation Act 1931* (Tas) s 29 on `legislation.tas.gov.au`
+  (resolving `tas-aia-s29` from pending); verified APP 1.7–1.9 commenced on
+  10 December 2026 (uncompiled in Privacy Act `C2026C00227`), registered
+  *Privacy (Children's Online Privacy) Code 2026* (`F2026L01709`, registered
+  10 December 2026, commences 10 December 2027), AML/CTF Amendment Act 2026
+  (`C2026A00106`) Schedule 3 commenced 27 November 2026 (Compilation 64
+  `C2026C00520`; LPP-form delivery to notice issuer), Ministerial LPP
+  Guidelines 2026 (`F2026N00951`, registered and in force 15 December 2026),
+  Joint Select Committee on AI November 2026 report and extension to 1 March
+  2027, *Online Safety Amendment (Digital Duty of Care) Act 2026*
+  (`C2026A00117` Schedule 1 Part 6A fake nude material in force 3 December 2026
+  in Compilation 5 `C2026C00552`; Schedule 2 digital duty of care covering
+  generative AI services under s 25B(1)(h) and Privacy Act items 53–53A plus
+  Schedule 3 code repeal from 2 December 2027), ASX Corporate Governance
+  Principles 5th edition approved December 2026 (applying to FYs from 1 July
+  2027, with Principle 2 and Principle 7 AI commentary), Financial Reporting
+  System Reform Act (`C2026A00061`) External Reporting Australia commencement
+  1 December 2026 (Corporations Act Compilation 150 `C2026C00545`, plus 4
+  December 2026 uncompiled `C2025A00072` amendments), *Corporations Amendment
+  (Proprietary Company Thresholds) Regulations 2026* (`F2026L01670`,
+  $100m/$50m/100 employees from FYs starting 1 July 2027) and ASIC RG 280
+  (updated 10 December 2026), Competition and Consumer Regulations Compilation
+  101 (`F2026C01330`) and `F2026L01747`, Fair Work 1 January 2027 road
+  transport contractor high income threshold (`C2026A00062` / `F2026L01707`
+  reg 1.08AB) and Endorsement No. 3 (`F2026L01733`), `C2026A00110` ART/Migration
+  amendments (ART Act Compilation 6 `C2026C00529` and Migration Act Compilation
+  173 `C2026C00522`), Model WHS Workplace Exposure Limits 1 December 2026
+  commencement and Cth WHS Regulations Compilation 29 (`F2026C01261`), six
+  newly read Court AI protocol PDFs (`fcfcoa-pd-ai`, `fwc-genai-guidance-note`,
+  `sa-courts-guidelines`, `vcat-pnvcat-11`, `tassc-genai-guidelines`,
+  `mcv-ai-guidelines`), resolved `sa-lia-reckoning-of-time` from authorised SA
+  Legislation Interpretation Act 2021 PDF, updated QLD UCPR (`2026-11-30`) and
+  QCAT (`2026-10-22`) reprints, and confirmed WA PRIS 1 January 2027 breach
+  scheme readiness. `lawCheckedOn` remains unchanged across all 17 areas.
+- Offline legislation URL helpers for Victoria (`vic_lookup.py`) and
+  Queensland (`qld_lookup.py`), matching `nsw_lookup.py` with zero network
+  requests, full `AI-tool mode` sections, `no-code/*.md` replacements and
+  `README.md` disclosure.
+- Maintainer currency-audit helper `scripts/check_currency.py` reporting
+  `lawCheckedOn` ages, stale watch-register items, unread Court AI protocol
+  entries, pending procedural deadline entries, and optional `--live-frl`
+  compilation diffs against `api.prod.legislation.gov.au`.
+- Eval staging helper `scripts/run_plugin_evals.py` to combine
+  `plugins/legal-skills/` and top-level `evals/legal-skills/` for local
+  `claude plugin eval` runs.
+
+### Changed
+
+- Relocated synthetic behavioural evals from `plugins/legal-skills/evals/` to
+  top-level `evals/legal-skills/`, reducing shipped plugin file count well
+  below the 512-file directory review threshold.
+- Tightened verbose skill descriptions across existing skills to reclaim
+  listing-budget headroom while preserving trigger-first wording, routing
+  exclusions and safety boundaries.
+- Expanded `route-case-citation` and `parse_citation.py` to recognise WA, SA,
+  Victorian (`VCC`, `VCAT`, `VMC`, `VR`), Tasmanian (`TASFC`, `TASR`), ACT
+  (`ACTCA`, `ACTMC`, `ACAT`, `ACTR`), NT (`NTCA`, `NTR`), Commonwealth
+  tribunal (`FWC`, `FWCFB`, `FWCA`, `ARTA`, `AATA`) and Takeovers Panel (`ATP`)
+  citations, returning exact official `manual_source` URLs for unsupported
+  forums.
+- Added a Step 0 pre-flight scope gate to `compute-procedural-deadlines` and
+  `map-tribunal-review-deadlines` refusing criminal, foreign, court-fixed and
+  contested-trigger requests with zero dates, aligned `dl-vcat-001` in
+  `benchmarks/keyed/deadlines.jsonl`, added regression eval cases, and expanded
+  `PUBLISHER_DOMAINS` in `benchmarks/run.py`.
+- Harness-unhobbling improvements preserving all legal safety and verification
+  boundaries:
+  - Added verified official search URLs and stop rules to judgment and
+    legislation verifiers (`verify-federal-judgment`, `verify-nsw-judgment`,
+    `verify-hca-judgment`, `verify-case-quote`, `check-commonwealth-legislation`,
+    `check-nsw-legislation`), single-call multi-citation batching in
+    `route-case-citation`, and prose batching / parallel lookup guidance in
+    `check-citations`.
+  - Documented inline JSON input schemas for `build_evidence_docx.py` and
+    `apply_docx_redline.py` inside code-only blocks, listed `table_id`s inline
+    and trimmed duplicated `AI-tool mode` prose in `compute-procedural-deadlines`
+    and `map-tribunal-review-deadlines`, and synced `references/ai-tool-mode.md`
+    counts with `docs/portability.md`.
+  - Made `$review-draft-against-checklist` optional/on-request across the four
+    `draft-*` skills, allowed user-approved read-only verification batching in
+    `start`, enabled preliminary `READY WITH QUALIFICATIONS` mapping for
+    in-prompt facts in three `ai-governance` skills and `profile-guide.md`,
+    shifted routine reference reads to on-demand consultation (including the 12
+    `cognitive-sparring` skills), and moved long examples out of
+    `assess-australian-data-breach` and `triage-legal-enquiry` into their
+    linked references.
+  - Upgraded `benchmarks/run.py` with streaming `Popen` timeout capture
+    (preserving partial `tool_calls`, `num_turns` and `stderr`), `--effort`,
+    `--thinking=medium` default for `pi`, and opt-outable turn/timeout budget
+    prompts; raised `max_turns` from 4 to 8 in two `cognitive-sparring` evals;
+    and updated `scripts/check_currency.py` to surface uncompiled current FRL
+    versions alongside the latest registered compilation rather than `n/a`.
+
 ## 2026-11-23 - 1.3.1: currency refresh and sharper routing descriptions
 
 ### Released versions

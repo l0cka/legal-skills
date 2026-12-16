@@ -11,7 +11,8 @@ Issue-spot board and director-duty exposure for Australian AI adoption and
 board-level AI use — care-and-diligence engagement with AI-influenced
 information, reliance and delegation limits, board AI policy and record
 controls, and regulator overlays — using verified Corporations Act provisions,
-verified case-law leads and an approved AI-governance profile. Use for board
+verified case-law leads and either an approved AI-governance profile or
+explicit entity and regulator facts supplied in the prompt. Use for board
 AI policies, AI-assisted board packs, oversight reviews and APRA or
 ASIC-regulated AI adoption. Do not use to conclude breach or compliance,
 assess general board process outside AI, or give final legal advice.
@@ -20,9 +21,10 @@ Assess whether board-level AI governance gives the authorised human reviewer
 the evidence needed to address director-duty exposure. Do not predict or
 declare liability.
 
-Read the [source and control method](../../references/ai-governance-source-and-control-method.md)
-and use the approved [profile schema](../../references/ai-governance-profile-schema.md)
-profile.
+Consult the [source and control method](../../references/ai-governance-source-and-control-method.md)
+for source hierarchy and case-law leads, and the
+[profile schema](../../references/ai-governance-profile-schema.md) for
+organisation and overlay fields.
 
 For general duties use `$assess-director-duties-governance`.
 
@@ -32,6 +34,13 @@ For general duties use `$assess-director-duties-governance`.
    - Separate two postures: the board's oversight of organisational AI
      adoption, and directors' own use of AI in board work. Record which is in
      issue, the entities, roles and relevant dates.
+   - Use an approved AI-governance profile when supplied. When no approved
+     profile is supplied but the prompt states the entity type, oversight
+     posture and relevant facts, proceed with a preliminary assessment labelled
+     `READY WITH QUALIFICATIONS`, record every unconfirmed regulator overlay as
+     `unknown` (never `no`) and offer `$configure-ai-governance-profile`.
+     Return `NOT READY` when the oversight posture or decisive facts or
+     overlays cannot be established.
 2. Verify the legal framework.
    - Use `$check-commonwealth-legislation` for ss 180–190 of the
      *Corporations Act 2001* (Cth) at the relevant date. Treat s 180 (care
@@ -77,7 +86,7 @@ or `OUTSIDE SCOPE`.
 ```text
 Requested assessment: <oversight posture and question>
 Entity, roles and relevant date: <controlled facts>
-Profile: <approved identifier and version; decisive overlays>
+Profile: <approved identifier and version, or none — preliminary on prompt-supplied facts; decisive overlays>
 Verified legal sources: <provisions, versions, URLs and checked date>
 Case-law leads: <citation; verification status; propositions used as guidance>
 Guidance layer: <AICD, REP 798, APRA letter and other material, labelled>
