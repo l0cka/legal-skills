@@ -1,6 +1,6 @@
 ---
 name: verify-hca-judgment
-description: Verify a High Court decision exists at the High Court website - HCA, CLR, ALJR citations. Use via `$route-case-citation` or for a known one. For Federal Court use `$verify-federal-judgment`. Not for case treatment.
+description: Verify a High Court decision on hcourt.gov.au (HCA, CLR, ALJR). Use via `$route-case-citation`. For Federal Court use `$verify-federal-judgment`. Not for case treatment.
 ---
 
 # Verify HCA Judgment
@@ -32,9 +32,8 @@ began issuing medium-neutral citations in 1998; an earlier `[YEAR] HCA N`
 citation is a retrospective identifier that the official publisher does not
 index, so verify such cases by case name and reported citation instead.
 
-Read [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
-before verifying. It defines the outcome semantics, access rules and
-restriction handling.
+Consult [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
+for edge cases, access rules and restriction handling.
 
 For Federal Court use `$verify-federal-judgment`.
 
@@ -52,14 +51,21 @@ For Federal Court use `$verify-federal-judgment`.
      `UNVERIFIABLE` with the coverage boundary stated and a manual path
      (the Court registry or a library copy of the report series).
 3. Resolve the citation at the official publisher.
-   - Search the matching collection's keyword search by distinctive case
-     name terms, then match the result row's displayed `Citation:` field
-     exactly. The keyword index does not match bracketed citation strings,
-     so never conclude anything from a citation-string search alone.
-   - The 1998–current collection publishes each judgment PDF at a
-     deterministic path (`/sites/default/files/eresources/YEAR/HCA/N.pdf`);
+   - Use the official collections under
+     `https://www.hcourt.gov.au/cases-and-judgments/judgments`
+     (`judgments-1998-current`, `1-clr-100-clr`, `unreported-judgments`,
+     `single-justice-judgments`). For 1998–current decisions, query
+     `https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current?keywords=<distinctive case name>`
+     (or filter by year with `?f[0]=d:<YEAR>&items_per_page=100`), then match
+     the result row's displayed `Citation:` field exactly. The keyword index
+     does not match bracketed citation strings, so never conclude anything
+     from a citation-string search alone.
+   - The 1998–current collection also publishes each judgment PDF at a
+     deterministic path
+     (`https://www.hcourt.gov.au/sites/default/files/eresources/<YEAR>/HCA/<N>.pdf`);
      a resolved and opened PDF corroborates the citation, but cite it only
-     after it resolved and was inspected.
+     after it resolved and was inspected. Use a short per-request timeout and
+     save any downloaded PDF to the session's writable temporary directory.
    - Make one targeted lookup per citation. Do not crawl listings.
 4. Confirm identity.
    - Match the case name, year, citation number and decision date as

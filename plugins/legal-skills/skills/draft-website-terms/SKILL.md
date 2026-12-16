@@ -82,7 +82,9 @@ To screen clauses use `$check-unfair-contract-terms`.
    suspension grounds, urgency, notice/cure, restoration and termination
    consequences against proportionality and the whole contract. Review forum
    and dispute access for consumer burden. Link to the privacy policy without
-   implying it establishes consent. Run `review-draft-against-checklist`.
+   implying it establishes consent. Complete the consistency and marker checks
+   inline; run `$review-draft-against-checklist` only when the user requests a
+   separate post-draft checklist review.
 
 ## Result contract
 

@@ -1,6 +1,6 @@
 ---
 name: check-citations
-description: Check every case citation, legislation reference and quoted passage in a draft against the official publishers and return one status table. Run by typing it with the draft; never marks a reference verified itself.
+description: Check every case citation, statute reference and quoted passage in a draft against official publishers in one status table. Run by typing it; never marks a reference verified itself.
 disable-model-invocation: true
 argument-hint: "[paste or attach the draft]"
 ---
@@ -15,10 +15,10 @@ quoted judicial passage, sends each one to the skill that verifies it, and
 collects the results in one table. It runs only when the user types it. For a
 single citation, the verification skills trigger on their own.
 
-Read
+Consult
 [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
 and [../../references/point-in-time-method.md](../../references/point-in-time-method.md)
-before checking. They define the outcomes each verifier may return. This
+as needed for outcome definitions and edge cases. This
 skill only finds, routes and collects; only a verifier that inspected the
 official publisher may report `VERIFIED`.
 
@@ -35,10 +35,12 @@ official publisher may report `VERIFIED`.
    - legislation references: Act or instrument, jurisdiction and provision;
    - passages quoted from a judgment.
    Number them in document order. State the total found.
-3. Route each one:
+3. Route every reference (batch all extracted case citations in a single
+   `$route-case-citation` pass, and run independent official-publisher lookups
+   in parallel where your environment allows):
    - case citations through `$route-case-citation`, which hands each to its
      verifier;
-   - quoted passages to `$verify-case-quote`, after the case itself;
+   - quoted passages to `$verify-case-quote`, once the case itself is verified;
    - Commonwealth legislation to `$check-commonwealth-legislation`, and state
      and territory legislation to `$check-nsw-legislation`,
      `$check-victoria-legislation`, `$check-queensland-legislation`,

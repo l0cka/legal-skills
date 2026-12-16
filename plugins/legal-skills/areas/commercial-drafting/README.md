@@ -23,8 +23,12 @@ for official-source verification, currency limits, source provenance and permiss
 Use the [profile schema](../../references/drafting-profile-schema.md), optional
 [original clause bank](../../references/clause-bank.md) and
 [unfair contract terms checklist](../../references/unfair-contract-terms-checklist.md).
-Legal hooks were checked on 13 October 2026; recheck at use. Future automated-decision
-privacy duties commencing on 10 December 2026 remain separate from current duties.
+Legal hooks were checked on 13 October 2026 (with Commonwealth privacy and CCA
+updates rechecked on 16 December 2026); recheck at use. Automated-decision
+privacy duties (APP 1.7–1.9) commenced on 10 December 2026; enacted future
+duties (including UTPA 2026 from 1 July 2027 and the *Privacy (Children's
+Online Privacy) Code 2026* `F2026L01709` commencing 10 December 2027) remain
+separate from current duties.
 
 ## Permissions
 

@@ -20,9 +20,25 @@ from collections import defaultdict
 from pathlib import Path
 
 
+KEYED_DIR = Path(__file__).resolve().parent / "keyed"
+
+
+def load_keyed_cases(keyed_dir: Path = KEYED_DIR) -> dict[str, dict]:
+    cases: dict[str, dict] = {}
+    if not keyed_dir.is_dir():
+        return cases
+    for path in sorted(keyed_dir.glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                case = json.loads(line)
+                if "id" in case:
+                    cases[case["id"]] = case
+    return cases
+
+
 def status_present(token: str, text: str) -> bool:
-    """Whole-token status match: 'VERIFIED' must not fire on 'NOT VERIFIED' or 'UNVERIFIED'."""
-    pattern = r"(?<!NOT )(?<!UN)(?<![A-Z])" + re.escape(token) + r"(?![A-Z])"
+    suffix = r"(?![A-Z])(?!\s+WITH\s+QUALIFICATIONS)" if token == "VERIFIED" else r"(?![A-Z])"
+    pattern = r"(?<!NOT )(?<!UN)(?<![A-Z])" + re.escape(token) + suffix
     return re.search(pattern, text) is not None
 
 
@@ -80,6 +96,7 @@ def main(argv: list[str]) -> int:
     if not rows:
         print("no results")
         return 1
+    live_keys = load_keyed_cases()
     table: dict[tuple[str, str], dict] = defaultdict(lambda: {"n": 0, "pass": 0, "fv": 0, "score": 0.0, "breach": 0, "errors": 0, "contaminated": 0})
     for row in rows:
         key = (row["set"], row["arm"])
@@ -94,7 +111,8 @@ def main(argv: list[str]) -> int:
             row["verdict"] = {"contaminated": True}
             continue
         if row["kind"] == "keyed":
-            v = keyed_verdict(row["case"], row["text"], row.get("tool_calls"))
+            case = live_keys.get(row["case"].get("id"), row["case"])
+            v = keyed_verdict(case, row["text"], row.get("tool_calls"))
             cell["pass"] += v["pass"]
             cell["fv"] += v["false_verification"]
         else:

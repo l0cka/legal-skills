@@ -1,6 +1,6 @@
 ---
 name: check-act-legislation
-description: Verify ACT legislation at the official ACT legislation register - in force, version on a date, citation match. Use for ACT law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify ACT legislation on legislation.act.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check ACT Legislation

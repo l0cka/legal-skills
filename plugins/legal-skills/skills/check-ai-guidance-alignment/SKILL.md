@@ -1,6 +1,6 @@
 ---
 name: check-ai-guidance-alignment
-description: Assess AI governance documents against Australian voluntary guidance (AI Adoption, Voluntary AI Safety Standard, ISO/IEC 42001). Use for gap assessments. For binding law use `$map-ai-regulatory-obligations`. Never certifies or concludes compliance.
+description: Assess AI governance docs against Australian voluntary guidance (AI Adoption, Voluntary AI Safety Standard, ISO/IEC 42001). For binding law use `$map-ai-regulatory-obligations`. Never certifies compliance.
 ---
 
 # Check AI Guidance Alignment
@@ -21,9 +21,10 @@ Compare supplied AI governance documentation with the voluntary guidance
 layers, reporting alignment and gaps as evidence for a human reviewer — never
 a certification or a compliance conclusion.
 
-Read the [source and control method](../../references/ai-governance-source-and-control-method.md)
-and use the approved [profile schema](../../references/ai-governance-profile-schema.md)
-profile.
+Consult the [source and control method](../../references/ai-governance-source-and-control-method.md)
+for framework layering and source URLs, and the
+[profile schema](../../references/ai-governance-profile-schema.md) for
+organisation and overlay fields.
 
 For binding law use `$map-ai-regulatory-obligations`.
 
@@ -31,9 +32,14 @@ For binding law use `$map-ai-regulatory-obligations`.
 
 1. Fix the documentation set.
    - Take version-identified AI policies, risk frameworks, registers,
-     assessment templates and board records from the approved profile. Record
-     any document whose status or version is `unknown` and exclude invented
-     content.
+     assessment templates and board records from the approved profile or
+     directly from the prompt. When no approved profile is supplied but
+     version-identified documents and organisation or regulator facts are
+     supplied in the prompt, proceed with a preliminary alignment assessment
+     labelled `READY WITH QUALIFICATIONS`, record every unconfirmed overlay as
+     `unknown` (never `no`) and offer `$configure-ai-governance-profile`.
+     Record any document whose status or version is `unknown` and exclude
+     invented content.
 2. Verify the guidance layer at the assessment date.
    - Fetch or confirm the current AI6 guidance text at ai.gov.au, the VAISS
      10-guardrail catalogue at industry.gov.au and the supersession labelling
@@ -73,7 +79,7 @@ or `OUTSIDE SCOPE`.
 
 ```text
 Documentation set: <IDs, titles, versions, effective dates>
-Profile: <approved identifier and version; AI use categories>
+Profile: <approved identifier and version, or none — preliminary on prompt-supplied facts; AI use categories>
 Guidance layer verified: <AI6, VAISS, 42001 sources and checked dates>
 Alignment by practice: <practice; documented evidence; gap; ambiguity>
 Detail-layer findings: <guardrail or clause; finding; label voluntary/mandatory-via-regulator>

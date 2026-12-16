@@ -1,6 +1,6 @@
 ---
 name: track-ai-regulatory-developments
-description: What changed on the Australian AI regulatory watch list, checked on demand against primary sources. Use for horizon reviews. For current duties use `$map-ai-regulatory-obligations`. Never treats a pending instrument as law.
+description: Check changes on the Australian AI regulatory watch list against primary sources. For current duties use `$map-ai-regulatory-obligations`. Never treats a pending instrument as law.
 ---
 
 # Track AI Regulatory Developments

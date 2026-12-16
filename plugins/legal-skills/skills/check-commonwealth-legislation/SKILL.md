@@ -1,6 +1,6 @@
 ---
 name: check-commonwealth-legislation
-description: Verify Commonwealth Acts and instruments on the Federal Register of Legislation - in force, compilation on a date, citation match. Use for Commonwealth law. For changes over time use `$trace-commonwealth-legislative-change`.
+description: Verify Commonwealth Acts and instruments on the Federal Register of Legislation (status, date compilation, text). For changes over time use `$trace-commonwealth-legislative-change`.
 ---
 
 # Check Commonwealth Legislation
@@ -19,9 +19,8 @@ substantive legal advice.
 Use the Federal Register of Legislation as the controlling source. Produce a
 provenance record, not a bare assertion that legislation is "current".
 
-Read [references/register-method.md](references/register-method.md) before
-performing a check. It defines the official-source rules, edge cases and result
-schema.
+Consult [references/register-method.md](references/register-method.md) for
+official-source edge cases, stable URLs and a worked example.
 
 For changes over time use `$trace-commonwealth-legislative-change`.
 
@@ -39,6 +38,11 @@ For changes over time use `$trace-commonwealth-legislative-change`.
    - Search `legislation.gov.au` and identify the official title page.
    - Match the name, collection, principal/amending character, year/number and
      Title ID. Treat multiple plausible titles as ambiguous.
+   - Run at most two targeted searches per title: first the exact supplied
+     title, and if no match appears, one shorter distinctive phrase. Do not
+     keep broadening to single generic words. If no plausible matching title
+     exists on the Register, stop with `NOT VERIFIED` and do not cite
+     unrelated Register IDs in the result.
    <!-- ai-tool:code -->
    - When command execution is available, use the bundled helper:
 
@@ -105,38 +109,6 @@ Limitations and review: <what remains unverified and the human-review point>
 Use a separate evidence table when verifying more than one proposition. Cite
 the exact official page supporting each field. Never describe the result as
 legal advice or as proof of how a court would interpret or apply the law.
-
-## Example
-
-A completed `VERIFIED WITH QUALIFICATIONS` result. Every value below is
-illustrative; take real values only from the official pages inspected during
-the check.
-
-```text
-VERIFIED WITH QUALIFICATIONS
-
-Requested check: Privacy Act 1988 (Cth) s 13G
-Jurisdiction: Commonwealth of Australia
-As at: 2024-01-01
-Official title: Privacy Act 1988
-Collection: Act
-Title ID: C2004A03712
-Current title status: In force (present status; commencement caveat below)
-Applicable version: Compilation No. 97, Register ID C2023C00347
-Version status: In force at the requested date
-Version period: 2023-10-18 to 2024-05-22
-Currency flags: None reported by the Register for this version; check the
-  All versions page for amending Acts commencing after 2024-01-01
-Official sources: Title page, point-in-time result and All versions page for
-  C2004A03712; authorised PDF for the selected compilation
-Checked: 2026-08-26, Australia/Sydney
-Limitations and review: Interpretation and application of s 13G are for
-  lawyer review; case law was not considered
-```
-
-The qualification is what separates this from `VERIFIED`: identity and version
-are established, but a currency flag relevant to the request must be surfaced
-rather than silently dropped.
 
 ## Fail closed
 

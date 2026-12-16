@@ -1,6 +1,6 @@
 ---
 name: configure-litigation-deadline-profile
-description: Set up or update the litigation-deadlines practice profile (forums, named confirmer, diary system). Use before first use. To compute use `$compute-procedural-deadlines`. Never computes a date or approves the profile.
+description: Set up or update the litigation-deadlines profile (forums, confirmer, diary system). To compute use `$compute-procedural-deadlines`. Never computes a date or approves the profile.
 ---
 
 # Configure Litigation Deadline Profile

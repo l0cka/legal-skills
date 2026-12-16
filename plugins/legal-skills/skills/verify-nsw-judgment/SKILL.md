@@ -1,6 +1,6 @@
 ---
 name: verify-nsw-judgment
-description: Verify a NSW court or tribunal decision exists on NSW Caselaw - NSW citations and NSWLR. Use via `$route-case-citation` or for a known one. For Queensland use `$verify-qld-judgment`. Not for case treatment.
+description: Verify a NSW court or tribunal decision on NSW Caselaw (NSWSC, NSWCA, NSWDC, NSWCAT, NSWLR). Use via `$route-case-citation`. For Qld use `$verify-qld-judgment`. Not for treatment.
 ---
 
 # Verify NSW Judgment
@@ -24,9 +24,8 @@ other NSW courts and tribunals, with coverage from 1999 onward (earlier for
 some courts). Produce a provenance record, not a bare assertion that a case
 "exists".
 
-Read [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
-before verifying. It defines the outcome semantics, access rules and
-restriction handling.
+Consult [../../references/case-law-verification-method.md](../../references/case-law-verification-method.md)
+for edge cases, access rules and restriction handling.
 
 For Queensland use `$verify-qld-judgment`.
 
@@ -41,26 +40,42 @@ For Queensland use `$verify-qld-judgment`.
      may exist without being published there; that is an `UNVERIFIABLE`
      boundary, not `NOT FOUND`.
 2. Resolve the citation at the official publisher.
-   - Use the advanced search's Medium Neutral Citation field. The citation
-     must include the square brackets, as the form itself states.
-   - The search executes only when the request carries the form's full
-     query string, including the site's `courts` and `tribunals` identifier
-     parameters — a bare `mnc` parameter returns the empty form. Submit the
-     search through the site's own form (directly or in a browser) rather
-     than a hand-built minimal URL, and read the `Displaying X - Y of Z`
-     marker for the result count.
-   - Make one targeted lookup per citation; never crawl or bulk-download
-     listings.
+   - Query `https://www.caselaw.nsw.gov.au/search/advanced` directly with GET
+     (HEAD requests return 405 — do not probe unlisted paths) using `mnc` with
+     square brackets URL-encoded (`%5B2024%5D+NSWCA+137`) AND the matching
+     `courts` or `tribunals` identifier parameter:
+     - `NSWCA`: `courts=54a634063004de94513d8278`
+     - `NSWSC`: `courts=54a634063004de94513d8281`
+     - `NSWCCA`: `courts=54a634063004de94513d8279`
+     - `NSWDC`: `courts=54a634063004de94513d827c`
+     - `NSWLC`: `courts=54a634063004de94513d8280`
+     - `NSWLEC`: `courts=54a634063004de94513d8286&courts=54a634063004de94513d827f`
+     - `NSWCATAP`: `tribunals=54a634063004de94513d828d`
+     - `NSWCATCD`: `tribunals=54a634063004de94513d828b`
+     - `NSWCATAD`: `tribunals=54a634063004de94513d8289`
+     - `NSWCATOD`: `tribunals=54a634063004de94513d828a`
+     - `NSWCATGD`: `tribunals=54a634063004de94513d828c`
+     Example: `https://www.caselaw.nsw.gov.au/search/advanced?mnc=%5B2024%5D+NSWCA+137&courts=54a634063004de94513d8278`.
+     For any unlisted NSW court or tribunal, fetch `/search/advanced` once to
+     read its checkbox value. Never use a bare `mnc` parameter (returns 0
+     results) and never use `/search?query=...` for negative checks (full-text
+     search returns unrelated hits).
+   - Read the `Displaying X - Y of Z` marker and `/decision/<id>` link directly
+     from the response. When the `mnc` query returns `Displaying 1 - 0 of 0`,
+     run one follow-up case-name check scoped to the same court/tribunal ID:
+     `https://www.caselaw.nsw.gov.au/search/advanced?title=<distinctive-party>&courts=<id>`
+     (keep the court filter so results stay small and need no pagination).
+   - Make targeted lookups only; never crawl or bulk-download listings.
    - For an NSWLR citation, resolve to the medium-neutral citation through
-     the site's search before concluding anything.
+     `/search/advanced` before concluding anything.
 3. Confirm identity.
-   - Match the case name, citation, court and decision date as published,
-     and record the NSW Caselaw decision URL.
+   - When a decision link `/decision/<id>` is found, fetch that page once and
+     extract its metadata header fields (citation, case name, court, decision
+     date, before, catchwords and Restrictions) in a single pass.
    - A direct fetch of a decision page returns the metadata header only —
-     citation, case name, dates, before, catchwords and the Restrictions
-     field — which is sufficient for existence and identity. The judgment
-     body loads in a browser session; quote checks need the rendered page
-     or the site's document download, not the bare HTML fetch.
+     sufficient for existence and identity. The judgment body loads in a
+     browser session; quote checks need the rendered page or the site's
+     document download, not the bare HTML fetch.
    - Treat a supplied case name that differs materially from the published
      name as a qualification, and say which differs.
 4. Respect the publisher's conditions.
@@ -75,8 +90,9 @@ For Queensland use `$verify-qld-judgment`.
 
 ## Result contract
 
-Lead with one status: `VERIFIED`, `VERIFIED WITH QUALIFICATIONS`,
-`UNVERIFIABLE`, `NOT FOUND` or `OUTSIDE SCOPE`, as defined in the shared
+Lead the response with the exact ALL-CAPS status token on its own line:
+`VERIFIED`, `VERIFIED WITH QUALIFICATIONS`, `UNVERIFIABLE`, `NOT FOUND` or
+`OUTSIDE SCOPE` (never lowercase "Verified"), as defined in the shared
 method. `NOT FOUND` means NSW Caselaw was searched by citation and case name
 within its coverage period and contains no matching decision — report it as
 a fabrication flag for human confirmation, never as an accusation.

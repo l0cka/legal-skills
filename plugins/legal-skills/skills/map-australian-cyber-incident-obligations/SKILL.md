@@ -1,6 +1,6 @@
 ---
 name: map-australian-cyber-incident-obligations
-description: Map concurrent Australian cyber incident, data breach, ransomware payment, critical infrastructure and sector reporting duties by entity, trigger, recipient and clock. Full incident triage: `$assess-australian-data-breach`.
+description: Map concurrent Australian cyber, data breach, ransomware payment, SOCI and sector reporting duties by trigger and clock. Full incident triage: `$assess-australian-data-breach`.
 ---
 
 # Map Australian Cyber Incident Obligations

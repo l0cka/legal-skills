@@ -1,6 +1,6 @@
 ---
 name: draft-privacy-policy
-description: Draft a private-sector privacy policy from evidenced data practices, with an APP 1.4 map. Use for a privacy policy. For issues use `$assess-australian-privacy-issues`. Never invents data practices or publishes the policy.
+description: Draft an Australian private-sector privacy policy from evidenced data practices with an APP 1.4 map. For issues use `$assess-australian-privacy-issues`. Never invents practices or publishes.
 ---
 
 # Draft Privacy Policy
@@ -9,9 +9,9 @@ description: Draft a private-sector privacy policy from evidenced data practices
 
 Draft an Australian private-sector privacy policy from evidenced data
 practices, with an APP 1.4 map, exemption analysis, overseas disclosure and
-marketing controls, and separate future automated-decision transparency. Use
-with the Australian Privacy Cybersecurity workflows; do not invent data
-practices or publish a policy.
+marketing controls, and automated-decision transparency (APP 1.7–1.9 in force
+from 10 December 2026). Use with the Australian Privacy Cybersecurity workflows;
+do not invent data practices or publish a policy.
 
 Jurisdiction: Australian Commonwealth law and the identified governing state or
 territory. Record the legal as-at and intended use dates. The 2026-10-13 source
@@ -79,31 +79,35 @@ For issues use `$assess-australian-privacy-issues`.
 6. Route automated decisions to
    `$assess-automated-decision-transparency`.
    Verify the Privacy and Other Legislation Amendment Act 2024, s 2 table item 7,
-   Schedule 1 Part 15 items 87–89 on legislation.gov.au. APP 1.7–1.9 commence
-   on 10 December 2026: separate currently required wording from future wording.
+   Schedule 1 Part 15 items 87–89 on legislation.gov.au. APP 1.7–1.9 commenced
+   on 10 December 2026 (uncompiled in the Privacy Act as at 16 December 2026):
+   include currently required wording for post-commencement decisions and keep
+   any historical pre-commencement wording separate.
    Inventory personal-information kinds, solely automated decision kinds and
    kinds where a computer performs a substantially/directly related step, with
    the significant-rights/interests test and item 89 decision-date application.
-   Human involvement alone does not remove the latter category. If use is after
-   commencement, verify and apply the then-operative law; before commencement,
-   label preparation or voluntary transparency accurately. Do not duplicate the
-   specialist legal assessment in this drafting workflow.
+   Human involvement alone does not remove the latter category. Verify and apply
+   the operative law for the intended publication and decision dates. Do not
+   duplicate the specialist legal assessment in this drafting workflow.
 7. Map relevant 2024 enacted reforms and current regulations/codes through the
    privacy workflows, including security/retention, overseas data flows and
    enforcement. Verify the current Schedule 2 serious-invasion tort (commenced
    10 June 2025), its distinct elements/defences/exemptions and exposure even
    where APP coverage is exempt. Check the 2024 Act's s 2 table item 8 for the
-   tort, separately from item 7 for automated decisions. Check s 26GC's Children's
-   Online Privacy Code development/registration requirement, the actual code's
-   registration, commencement and application, and civil penalty tiers under
-   ss 13G, 13H and 13K. Verify APP 11.3 technical/organisational measures.
-   Enacted mechanisms do not prove an operative code or prescribed-country list.
+   tort, separately from item 7 for automated decisions. Check s 26GC and the
+   *Privacy (Children's Online Privacy) Code 2026* (`F2026L01709`, registered
+   10 December 2026; operational commencement deferred by s 2 to 10 December 2027),
+   verifying its current status, commencement and application, and civil penalty
+   tiers under ss 13G, 13H and 13K. Verify APP 11.3 technical/organisational measures.
+   Enacted mechanisms or registration alone do not prove an operative code or
+   prescribed-country list.
    If these instruments cannot be confirmed, write "verify against legislation.gov.au"
    and mark the affected claims not verified. Keep proposals separate from law.
    Draft the full factual policy
    with the APP checklist and a current/future change ledger for the lawyer.
-   Run `review-draft-against-checklist`; do not insert contract liability caps
-   into a privacy policy or use policy wording as blanket processing consent.
+   Do not insert contract liability caps into a privacy policy or use policy
+   wording as blanket processing consent; run `$review-draft-against-checklist`
+   only if the user asks for an independent checklist audit of the finished draft.
 
 ## Result contract
 

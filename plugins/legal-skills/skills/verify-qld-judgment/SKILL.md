@@ -1,6 +1,6 @@
 ---
 name: verify-qld-judgment
-description: Verify a Queensland court or tribunal decision exists at the Queensland Judgments website - Queensland citations and Qd R. Use via `$route-case-citation` or for a known one. For NSW use `$verify-nsw-judgment`. Not for case treatment.
+description: Verify a Queensland court or tribunal decision on Queensland Judgments (QSC, QCA, QDC, QCAT, Qd R). Use via `$route-case-citation`. For NSW use `$verify-nsw-judgment`. Not for case treatment.
 ---
 
 # Verify Queensland Judgment

@@ -18,8 +18,9 @@ persuade or fail on the supplied record. Do not predict the outcome as a
 certainty. Jurisdiction is lawyer-supplied. A qualified lawyer owns the
 outcome.
 
-Read [the sparring session contract](../../references/sparring-contract.md)
-before responding.
+Consult [the sparring session contract](../../references/sparring-contract.md)
+for session-record and partial-refusal edge cases; the core contract is
+reflected below.
 
 ## Workflow
 

@@ -1,6 +1,6 @@
 ---
 name: assess-officer-due-diligence
-description: Review evidence of officers' WHS due diligence, element by element, with gaps and board questions. Use for board WHS reviews. For a fresh incident use `$assess-notifiable-incident`. Never concludes due diligence was met.
+description: Review officer WHS due diligence evidence element by element, with gaps and board questions. For a fresh incident use `$assess-notifiable-incident`. Never concludes due diligence was met.
 ---
 
 # Assess Officer Due Diligence

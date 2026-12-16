@@ -79,8 +79,9 @@ For classification use `$assess-employee-vs-contractor`.
 7. Apply the [UCT checklist](../../references/unfair-contract-terms-checklist.md)
    and verify ACL Schedule 2 ss 3, 23–28 and 60–64A on legislation.gov.au when
    relevant: B2B services can attract consumer guarantees and small-business
-   UCT protection. Reconcile the SOW, IP, cap, indemnity and exit provisions.
-   Run `review-draft-against-checklist` before handover.
+   UCT protection. Reconcile the SOW, IP, cap, indemnity and exit provisions
+   inline; run `$review-draft-against-checklist` only when the user requests a
+   separate post-draft checklist review.
 
 ## Result contract
 

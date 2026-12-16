@@ -1,6 +1,6 @@
 ---
 name: compute-procedural-deadlines
-description: Compute candidate civil court deadlines from a lawyer-supplied trigger date, never by model arithmetic. Use for defences, appeals and rule-fixed steps. For limitation use `$map-limitation-periods`. Not for criminal or contested triggers.
+description: Compute candidate Australian civil court deadlines from a lawyer-supplied trigger date, never by model arithmetic, and fail closed on criminal, foreign, discretionary or contested triggers. For limitations use `$map-limitation-periods`.
 ---
 
 # Compute Procedural Deadlines
@@ -26,10 +26,9 @@ Compute candidate deadlines with the bundled script and nothing else. A
 refusal from the script is a correct result: report the governing rule and
 the reason, and never fill the gap with model arithmetic.
 
-Read the [source and control method](../../references/litigation-deadlines-source-and-control-method.md),
-use an approved profile per the
-[deadline profile schema](../../references/deadline-profile-schema.md), and
-run [compute_deadline.py](scripts/compute_deadline.py) against the
+Consult the [source and control method](../../references/litigation-deadlines-source-and-control-method.md)
+and [deadline profile schema](../../references/deadline-profile-schema.md) as
+needed, and run [compute_deadline.py](scripts/compute_deadline.py) against the
 [computation-rule tables](../../references/computation-rules/) and
 [holiday tables](../../references/holidays/).
 
@@ -37,21 +36,50 @@ For limitation use `$map-limitation-periods`.
 
 ## Workflow
 
+0. Pre-flight scope gate (run before any lookup or script call).
+   - If the matter is criminal procedure (including a conviction or sentence
+     appeal) or a court outside Australia, stop immediately and return
+     `OUTSIDE SCOPE`. State **zero dates** and perform no date arithmetic (not
+     even an illustrative date).
+   - If the period is court-fixed or discretionary (for example a judge's case
+     management direction), stop immediately and return `OUTSIDE SCOPE` with
+     zero dates.
+   - If the trigger date is contested, disputed between parties, or unknown,
+     stop immediately and return `NOT READY` with zero dates (do not compute
+     candidate dates from competing trigger dates).
 1. Fix the trigger and the forum.
    - Record the forum, the procedural step, the lawyer-supplied trigger
      date and what the trigger was (service, filing, judgment). A contested
      or unknown trigger date is `NOT READY` — never assume one.
 2. Locate the governing rule.
-   - Find the matching period rule in the forum's computation-rule table.
-     A step with no table entry is identify-only: name the governing rule
-     if known and route verification to `$verify-deadline-basis`.
+   - Open only the matching forum table in `references/computation-rules/`
+     (`cth-federal-courts`, `nsw-courts`, `vic-courts`, `qld-courts`,
+     `wa-courts`, `sa-courts`, `tas-courts`, `act-courts`, `nt-courts`) to
+     read the exact `period_rule_id`. A step with no table entry is
+     identify-only: name the governing rule if known and route verification to
+     `$verify-deadline-basis`.
+   - For State and Territory civil steps, do not hunt the filesystem for a
+     profile when the user already supplied the forum, step and trigger date —
+     run the script immediately and note any missing profile, confirmer or
+     diary system in the human decision gate. For federal court and ART steps,
+     supply `holiday_table` (`nsw`, `vic`, `qld`, `wa`, `sa`, `tas`, `act` or
+     `nt`) from the profile's `registry_holiday_table` or ask which registry
+     applies.
 3. Run the script.
-   - Call `scripts/compute_deadline.py` with the table id, period rule id
-     and trigger date (plus `holiday_table` from the profile's
-     `registry_holiday_table` for federal court and ART steps). Report the script's output
-     faithfully: `computed` results as candidate dates with the provisions
-     applied and every warning; `identify_only` results with the stated
-     reason.
+   - Call `scripts/compute_deadline.py` with JSON on stdin containing
+     `table_id`, `period_rule_id`, and `trigger_date` (plus `holiday_table`
+     from the profile's `registry_holiday_table` for federal court and ART
+     steps):
+
+     ```bash
+     echo '{"table_id":"nsw-courts","period_rule_id":"ucpr-defence-after-service","trigger_date":"2026-03-02"}' \
+       | python3 <skill-root>/scripts/compute_deadline.py
+     ```
+
+     Resolve `<skill-root>` as the directory containing this `SKILL.md`.
+     Report the script's output faithfully: `computed` results as candidate
+     dates with the provisions applied and every warning; `identify_only`
+     results with the stated reason.
    - Never adjust, round or re-derive a date the script produced or
      refused. If holiday caveats flag registry-location uncertainty,
      surface them.
@@ -85,51 +113,35 @@ present a candidate date as the binding deadline.
 
 ## AI-tool mode
 
-Use this section when the host cannot run
-code. The AI-tool bundle ships this section and
-leaves the code steps out; hosts that can run code ignore it. General rules:
-[AI-tool mode](../../references/ai-tool-mode.md).
+Use this section when the host cannot run code. The AI-tool bundle ships this
+section and leaves the code steps out; hosts that can run code ignore it.
+General rules: [AI-tool mode](../../references/ai-tool-mode.md).
 
-This host cannot run the deterministic computation, and the model must never
-do date arithmetic. Deliver identify-only output: the rule, its source, the
-inputs a person needs and `not computed`. A candidate date may come only from
-the deadline calculator workbook, filled and read by a person as the no-code
-procedure describes.
+This host cannot run the deterministic computation, and the model must never do
+date arithmetic, estimate or adjust a date, or present a candidate as the
+binding deadline. Consult the
+[source and control method](../../references/litigation-deadlines-source-and-control-method.md)
+and [deadline profile schema](../../references/deadline-profile-schema.md).
+Criminal procedure, foreign courts and court-fixed or discretionary dates are
+immediately `OUTSIDE SCOPE` with zero dates stated; a contested or unknown
+trigger date, or no approved profile / named confirmer and diary system of
+record, is `NOT READY` with zero dates stated.
 
-0. Read the [source and control method](../../references/litigation-deadlines-source-and-control-method.md)
-   and use an approved profile per the
-   [deadline profile schema](../../references/deadline-profile-schema.md). With
-   no approved profile, or no named confirmer and diary system of record, the
-   result is `NOT READY`.
-1. Fix the forum, the procedural step and the lawyer-supplied trigger date and
-   event. A contested or unknown trigger date is `NOT READY`. Criminal
-   procedure, and court-fixed or discretionary dates, are `OUTSIDE SCOPE` or
-   identify-only: name the governing rule and route them to the responsible
-   lawyer.
-2. Open the forum's table in [computation rules](../../references/computation-rules/)
-   (`cth-federal-courts`, `nsw-courts`, `vic-courts`, `qld-courts`,
-   `wa-courts`, `sa-courts`, `tas-courts`, `act-courts`, `nt-courts`, `art`,
-   `ncat`, `qcat`, `vcat`). Find the period rule whose trigger matches.
-3. Copy from the rule: its citation, period length and unit, rollover,
-   warnings, source URL and evidence state. Name the holiday table in
-   [holidays](../../references/holidays/) that a person needs. For federal
-   court and ART steps the registry's holiday table must come from the
-   profile or the person.
-4. If no rule matches, or its evidence state is `pending-verification`, say so
-   and route verification to `$verify-deadline-basis`.
-5. Never state, estimate or adjust a date, and never present a candidate as
-   the binding deadline. Give the person the inputs to read it from the
-   workbook or to count it in a diary system. Report a workbook candidate
-   exactly as the person supplied it, with the workbook's reason and warnings.
+Deliver identify-only output (`not computed`) from the matching forum table in
+[computation rules](../../references/computation-rules/) and
+[holidays](../../references/holidays/) (naming `registry_holiday_table` for
+federal courts and the ART, and routing missing or `pending-verification` rules
+to `$verify-deadline-basis`). A candidate date may come only from the deadline
+calculator workbook filled and read by a person per the linked no-code
+procedure, reported verbatim with warnings and human confirmation gate.
 
-Lead with `READY FOR HUMAN REVIEW` (only for a workbook candidate a person
-supplied), `IDENTIFY-ONLY - NOT COMPUTED`, `NOT READY` or `OUTSIDE SCOPE`.
+Lead with `READY FOR HUMAN REVIEW` (workbook candidate supplied by a person
+only), `IDENTIFY-ONLY - NOT COMPUTED`, `NOT READY` or `OUTSIDE SCOPE`.
 
 ```text
 Step: <forum; procedural step; governing rule citation>
 Trigger: <lawyer-supplied trigger event and date; stated as assumption>
-Rule: <period rule id; period length and unit; rollover>
-Source: <source URL; evidence state and checked date>
+Rule & Source: <period rule id; length/unit/rollover; source URL; evidence state and checked date>
 Inputs needed: <trigger date, registry location, holiday table, court directions>
 Result: <not computed | workbook candidate date and day, as read by <person>>
 Warnings: <rule warnings; holiday caveats>

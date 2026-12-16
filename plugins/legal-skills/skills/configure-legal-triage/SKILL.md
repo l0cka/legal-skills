@@ -1,6 +1,6 @@
 ---
 name: configure-legal-triage
-description: Set up or update a community legal centre's triage profile (scope, urgency pathways, eligibility, referrals). Use before legal triage. To triage use `$triage-legal-enquiry`. Never invents centre policy or approves the profile.
+description: Set up or update a CLC triage profile (scope, urgency pathways, eligibility, referrals). To triage use `$triage-legal-enquiry`. Never invents centre policy or approves the profile.
 ---
 
 # Configure Legal Triage

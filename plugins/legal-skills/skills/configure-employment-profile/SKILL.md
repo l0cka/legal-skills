@@ -1,6 +1,6 @@
 ---
 name: configure-employment-profile
-description: Set up or update the employer profile the Fair Work skills run against (coverage, size, awards, agreements). Use before other employment workflows. For all-area setup use `$setup`. Never decides coverage or approves the profile.
+description: Set up or update the employer profile for Fair Work skills (coverage, size, awards, agreements). For all-area setup use `$setup`. Never decides coverage or approves the profile.
 ---
 
 # Configure Employment Profile

@@ -1,6 +1,6 @@
 ---
 name: compute-underpayment-exposure-framework
-description: Australian underpayment exposure framework from entitlements, payroll evidence and limitation leads. Use for wage reviews. For entitlements use `$map-fair-work-obligations`. Never invents award rates or computes a final liability.
+description: Build an Australian underpayment exposure framework from entitlements, payroll records and limitations. For entitlements use `$map-fair-work-obligations`. Never invents award rates or final liability.
 ---
 
 # Compute Underpayment Exposure Framework

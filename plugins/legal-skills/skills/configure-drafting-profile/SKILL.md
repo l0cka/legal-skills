@@ -1,6 +1,6 @@
 ---
 name: configure-drafting-profile
-description: Set up or update the profile for first-draft Australian commercial documents (party, state, house style, positions). Use before drafting. For review positions use `$configure-review-playbook`. Never approves the profile.
+description: Set up or update the profile for first-draft Australian commercial docs (party, state, style, positions). For review use `$configure-review-playbook`. Never approves the profile.
 ---
 
 # Configure Drafting Profile

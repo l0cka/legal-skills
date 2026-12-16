@@ -1,6 +1,6 @@
 ---
 name: configure-review-playbook
-description: Set up or update a contract-review playbook of positions, fallbacks and approval thresholds. Use before inbound review. For drafting use `$configure-drafting-profile`. Never invents firm positions or approves the playbook.
+description: Set up or update a contract-review playbook (positions, fallbacks, approval thresholds). For drafting use `$configure-drafting-profile`. Never invents firm positions or approves the playbook.
 ---
 
 # Configure Review Playbook

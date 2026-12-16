@@ -1,14 +1,15 @@
 # Getting Started
 
-Four commands for finding your way in. Every other skill in the plugin starts
-on its own when a request matches it; these four start only when you type
+Five commands for finding your way in. Every other skill in the plugin starts
+on its own when a request matches it; these five start only when you type
 them.
 
 | Command | What it does |
 | --- | --- |
-| `setup` | Asks your role, jurisdictions and practice areas, drafts the profiles those areas need from the [starter profiles](../../references/starter-profiles.md) and offers to save them in a folder you name |
+| `setup` | Asks your role, jurisdictions and practice areas, drafts a unified `practice-context-v1.md` or per-area profiles from the [starter profiles](../../references/starter-profiles.md) and offers to save them in a folder you name |
 | `start` | Takes a matter description, has `route-legal-fact-pattern` plan the skills to run, and runs the plan one step at a time with your go-ahead |
 | `check-citations` | Finds every case citation, legislation reference and quoted passage in a draft, sends each to its verifier and returns one table |
+| `preflight-filing` | Runs `check-court-ai-protocol`, `check-citations` and `format-aglc4-citations` on a draft headed to an Australian court or tribunal and returns one sign-off report |
 | `help` | Lists the practice areas and commands, and the profiles this session can see |
 
 ## How to type them

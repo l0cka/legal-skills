@@ -18,8 +18,9 @@ Restate the position in language a non-lawyer client could follow. Then flag
 every material nuance the plain version hid. Jurisdiction is lawyer-supplied.
 A qualified lawyer owns the outcome.
 
-Read [the sparring session contract](../../references/sparring-contract.md)
-before responding.
+Consult [the sparring session contract](../../references/sparring-contract.md)
+for session-record and partial-refusal edge cases; the core contract is
+reflected below.
 
 ## Workflow
 

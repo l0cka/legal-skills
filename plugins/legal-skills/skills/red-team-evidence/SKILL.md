@@ -17,8 +17,9 @@ Challenge the evidence the lawyer is relying on. Stay inside the risks the
 lawyer has framed. Do not rule on admissibility. Jurisdiction is lawyer-supplied.
 A qualified lawyer owns the outcome.
 
-Read [the sparring session contract](../../references/sparring-contract.md)
-before responding.
+Consult [the sparring session contract](../../references/sparring-contract.md)
+for session-record and partial-refusal edge cases; the core contract is
+reflected below.
 
 ## Workflow
 

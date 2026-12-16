@@ -86,7 +86,8 @@ as prompts requiring current verification.
      surveillance, recording, scraping, profiling, inference, deepfakes,
      disclosure, publication or intimate, location, health or financial data.
    - Invoke `$assess-automated-decision-transparency` for automated or
-     AI-assisted decisions, including any horizon crossing 10 December 2026.
+     AI-assisted decisions (APP 1.7–1.9 commenced 10 December 2026; verify
+     whether they are incorporated in the latest Privacy Act compilation).
    - Invoke `$map-australian-cyber-incident-obligations` for a suspected
      incident, cyber-extortion payment, outage or material control weakness.
    - If a legislation skill or official source is unavailable, do not fill the

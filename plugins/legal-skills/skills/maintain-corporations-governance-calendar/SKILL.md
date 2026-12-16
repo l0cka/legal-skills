@@ -1,6 +1,6 @@
 ---
 name: maintain-corporations-governance-calendar
-description: Source-linked governance calendar for an Australian company - meetings, records, notifications and reporting. Use to create or update it. For litigation dates use `$maintain-deadline-register`. Never submits filings or sends notices.
+description: Source-linked governance calendar for an Australian company - meetings, records, notices and reporting. For litigation dates use `$maintain-deadline-register`. Never submits filings or sends notices.
 ---
 
 # Maintain Corporations Governance Calendar

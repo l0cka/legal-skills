@@ -19,8 +19,9 @@ evidence would meet or fail it. Use only the supplied facts and the standard
 the lawyer supplies. Jurisdiction is lawyer-supplied. A qualified lawyer owns
 the outcome.
 
-Read [the sparring session contract](../../references/sparring-contract.md)
-before responding.
+Consult [the sparring session contract](../../references/sparring-contract.md)
+for session-record and partial-refusal edge cases; the core contract is
+reflected below.
 
 ## Workflow
 

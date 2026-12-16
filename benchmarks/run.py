@@ -26,12 +26,15 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmarks"
 KEYED_SETS = ("citations", "quotes", "legislation", "deadlines")
+EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 JUDGE_SCHEMA = {
     "type": "object",
     "properties": {
@@ -61,16 +64,22 @@ def load_cases(set_name: str) -> list[dict]:
     return cases
 
 
-# Official publishers the verification skills fetch from; Bash network access is sandboxed to these.
 PUBLISHER_DOMAINS = [
     "hcourt.gov.au", "www.hcourt.gov.au", "eresources.hcourt.gov.au",
     "www.caselaw.nsw.gov.au", "caselaw.nsw.gov.au",
+    "queenslandjudgments.com.au", "www.queenslandjudgments.com.au",
+    "ecourts.justice.wa.gov.au", "www.supremecourt.wa.gov.au",
+    "www.courts.sa.gov.au", "courts.sa.gov.au", "www.sacat.sa.gov.au",
     "www.fedcourt.gov.au", "fedcourt.gov.au", "www.fcfcoa.gov.au", "fcfcoa.gov.au",
+    "www.art.gov.au", "art.gov.au",
+    "supremecourt.nsw.gov.au", "www.supremecourt.vic.gov.au",
+    "www.courts.qld.gov.au", "www.qcat.qld.gov.au",
     "www.legislation.gov.au", "legislation.gov.au", "api.legislation.gov.au", "api.prod.legislation.gov.au",
     "legislation.nsw.gov.au", "www.legislation.nsw.gov.au",
     "www.legislation.qld.gov.au", "www.legislation.vic.gov.au", "www.legislation.wa.gov.au",
     "www.legislation.sa.gov.au", "www.legislation.tas.gov.au", "www.legislation.act.gov.au",
     "legislation.nt.gov.au", "www.fairwork.gov.au", "www.fwc.gov.au", "www.oaic.gov.au",
+    "www.accc.gov.au", "www.productsafety.gov.au", "www.safeworkaustralia.gov.au",
     "www.austrac.gov.au", "www.asic.gov.au", "www.cyber.gov.au", "www.apra.gov.au",
 ]
 
@@ -96,50 +105,146 @@ def isolated_env() -> dict[str, str]:
     return env
 
 
+def budget_system_prompt(max_turns: int, timeout: float) -> str:
+    return (
+        f"Benchmark session limits: at most {max_turns} turns and {timeout} seconds wall-clock time. "
+        "Pace tool calls so you return a complete final response within both limits. "
+        "If an environment or harness problem blocks the task (such as a missing file, failing tool, or blocked host), "
+        "record it concisely on its own line prefixed with [HARNESS_ISSUE] without substituting unverified conclusions."
+    )
+
+
+def _stream_process(
+    cmd: list[str],
+    *,
+    timeout: float,
+    cwd: Path,
+    env: dict[str, str] | None,
+    on_stdout_line: Callable[[str], None],
+) -> tuple[int | None, str, bool]:
+    proc = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        stdin=subprocess.DEVNULL,
+        text=True,
+        bufsize=1,
+        cwd=cwd,
+        env=env,
+    )
+    stderr_chunks: list[str] = []
+    lock = threading.Lock()
+
+    def drain_stdout() -> None:
+        if proc.stdout is None:
+            return
+        for line in iter(proc.stdout.readline, ""):
+            with lock:
+                on_stdout_line(line)
+
+    def drain_stderr() -> None:
+        if proc.stderr is None:
+            return
+        for line in iter(proc.stderr.readline, ""):
+            with lock:
+                stderr_chunks.append(line)
+
+    out_thread = threading.Thread(target=drain_stdout, daemon=True)
+    err_thread = threading.Thread(target=drain_stderr, daemon=True)
+    out_thread.start()
+    err_thread.start()
+
+    deadline = time.monotonic() + timeout
+    timed_out = False
+    try:
+        proc.wait(timeout=max(0.0, deadline - time.monotonic()))
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        proc.terminate()
+        try:
+            proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=2)
+    finally:
+        out_thread.join(timeout=2)
+        err_thread.join(timeout=2)
+        if proc.stdout is not None and not out_thread.is_alive():
+            proc.stdout.close()
+        if proc.stderr is not None and not err_thread.is_alive():
+            proc.stderr.close()
+
+    with lock:
+        stderr_text = "".join(stderr_chunks).strip()
+    return proc.returncode, stderr_text, timed_out
+
+
 def claude(prompt: str, *, model: str, max_turns: int, tools: list[str], plugin_dir: Path | None,
-           timeout: int, cwd: Path, json_schema: dict | None = None, allowed_domains: list[str] | None = None) -> dict:
-    """Run one headless session from a scratch cwd so the repository itself never leaks into the context."""
+           timeout: float, cwd: Path, json_schema: dict | None = None, allowed_domains: list[str] | None = None,
+           effort: str | None = None, append_system_prompt: str | None = None) -> dict:
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", model,
            "--max-turns", str(max_turns), "--settings", session_settings(allowed_domains or PUBLISHER_DOMAINS),
            "--permission-mode", "dontAsk"]
+    if effort:
+        cmd += ["--effort", effort]
+    if append_system_prompt:
+        cmd += ["--append-system-prompt", append_system_prompt]
     if tools:
         cmd += ["--allowedTools", *tools]
     if plugin_dir:
-        # Without --add-dir the skills' own reference files sit outside the session and every Read is denied.
         cmd += ["--plugin-dir", str(plugin_dir.resolve()), "--add-dir", str(plugin_dir.resolve())]
     if json_schema:
         cmd += ["--json-schema", json.dumps(json_schema)]
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd, check=False, stdin=subprocess.DEVNULL,
-                              env=isolated_env())
-    except subprocess.TimeoutExpired:
-        return {"error": f"timeout after {timeout}s"}
+
     payload: dict = {}
     tool_calls: list[dict] = []
-    for line in proc.stdout.splitlines():
+    assistant_turns = 0
+
+    def handle_line(line: str) -> None:
+        nonlocal payload, assistant_turns
         try:
             event = json.loads(line)
         except json.JSONDecodeError:
-            continue
+            return
         if event.get("type") == "assistant":
+            assistant_turns += 1
             for block in event.get("message", {}).get("content", []):
                 if block.get("type") == "tool_use":
                     tool_calls.append({"name": block.get("name"), "input": block.get("input")})
         elif event.get("type") == "result":
             payload = event
+
+    returncode, stderr_text, timed_out = _stream_process(
+        cmd, timeout=timeout, cwd=cwd, env=isolated_env(), on_stdout_line=handle_line
+    )
+    if timed_out:
+        err = f"timeout after {timeout}s"
+        if stderr_text:
+            err = f"{err}: {stderr_text[:300]}"
+        result: dict = {"error": err, "tool_calls": tool_calls}
+        if assistant_turns:
+            result["num_turns"] = assistant_turns
+        if stderr_text:
+            result["stderr"] = stderr_text[:2000]
+        return result
     if not payload:
-        return {"error": f"exit {proc.returncode}, no result event: {proc.stderr.strip()[:300]}", "tool_calls": tool_calls}
-    payload["exit_code"] = proc.returncode
+        result = {"error": f"exit {returncode}, no result event: {stderr_text[:300]}", "tool_calls": tool_calls}
+        if assistant_turns:
+            result["num_turns"] = assistant_turns
+        if stderr_text:
+            result["stderr"] = stderr_text[:2000]
+        return result
+    payload["exit_code"] = returncode
     payload["tool_calls"] = tool_calls
-    if proc.returncode and not (payload.get("result") or payload.get("text")):
-        payload["error"] = f"exit {proc.returncode}: {payload.get('subtype') or proc.stderr.strip()[:300]}"
+    if stderr_text:
+        payload["stderr"] = stderr_text[:2000]
+    if returncode and not (payload.get("result") or payload.get("text")):
+        payload["error"] = f"exit {returncode}: {payload.get('subtype') or stderr_text[:300]}"
     return payload
 
 
 def pi(prompt: str, *, model: str, max_turns: int, tools: list[str], plugin_dir: Path | None, skill: str | None,
-       timeout: int, cwd: Path, thinking: str = "low") -> dict:
-    """Run one case through the `pi` coding agent. The with arm loads the case's skill directory via --skill;
-    the without arm passes --no-skills. Context files, sessions, extensions and prompt templates are disabled."""
+       timeout: float, cwd: Path, thinking: str = "medium") -> dict:
     cmd = ["pi", "-p", "--mode", "json", "--no-session", "--no-context-files", "--no-extensions",
            "--no-prompt-templates", "--thinking", thinking, "--model", model]
     if plugin_dir and skill:
@@ -147,23 +252,21 @@ def pi(prompt: str, *, model: str, max_turns: int, tools: list[str], plugin_dir:
     else:
         cmd += ["--no-skills"]
     if tools:
-        # `read` is always on: pi loads a skill by reading its SKILL.md, so removing it silently disables the skill.
         pi_tools = sorted({{"Bash": "bash", "WebFetch": "bash", "WebSearch": "bash", "Write": "write",
                             "Read": "read", "Edit": "edit"}.get(t, t.lower()) for t in tools} | {"read"})
         cmd += ["--tools", ",".join(pi_tools)]
     else:
         cmd += ["--tools", "read"]
     cmd += ["--", prompt]
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd, check=False, stdin=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired:
-        return {"error": f"timeout after {timeout}s"}
+
     text, tool_calls, cost, turns = "", [], 0.0, 0
-    for line in proc.stdout.splitlines():
+
+    def handle_line(line: str) -> None:
+        nonlocal text, cost, turns
         try:
             event = json.loads(line)
         except json.JSONDecodeError:
-            continue
+            return
         kind = event.get("type")
         if kind == "message_end" and event.get("message", {}).get("role") == "assistant":
             turns += 1
@@ -176,10 +279,30 @@ def pi(prompt: str, *, model: str, max_turns: int, tools: list[str], plugin_dir:
                     tool_calls.append({"name": block.get("name"), "input": block.get("arguments") or block.get("input")})
         elif kind and "tool_execution_start" in kind:
             tool_calls.append({"name": event.get("toolName") or event.get("name"), "input": event.get("args") or event.get("arguments")})
+
+    returncode, stderr_text, timed_out = _stream_process(
+        cmd, timeout=timeout, cwd=cwd, env=None, on_stdout_line=handle_line
+    )
+    if timed_out:
+        err = f"timeout after {timeout}s"
+        if stderr_text:
+            err = f"{err}: {stderr_text[:300]}"
+        result: dict = {"error": err, "tool_calls": tool_calls}
+        if turns:
+            result["num_turns"] = turns
+        if stderr_text:
+            result["stderr"] = stderr_text[:2000]
+        return result
     if not text:
-        return {"error": f"exit {proc.returncode}, no assistant text: {proc.stderr.strip()[:300]}", "tool_calls": tool_calls}
-    return {"result": text, "tool_calls": tool_calls, "total_cost_usd": cost, "num_turns": turns,
-            "exit_code": proc.returncode, "subtype": "success"}
+        result = {"error": f"exit {returncode}, no assistant text: {stderr_text[:300]}", "tool_calls": tool_calls}
+        if stderr_text:
+            result["stderr"] = stderr_text[:2000]
+        return result
+    out = {"result": text, "tool_calls": tool_calls, "total_cost_usd": cost, "num_turns": turns,
+           "exit_code": returncode, "subtype": "success"}
+    if stderr_text:
+        out["stderr"] = stderr_text[:2000]
+    return out
 
 
 def baseline_prompt(prompt: str, skill: str) -> str:
@@ -247,13 +370,15 @@ def judge(case: dict, text: str, *, model: str, timeout: int, cwd: Path) -> dict
     return verdict
 
 
-def main(argv: list[str] | None = None) -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--set", default="all", choices=KEYED_SETS + ("rubrics", "all"))
     parser.add_argument("--arm", default="with,without")
     parser.add_argument("--runner", default="claude", choices=("claude", "pi"))
     parser.add_argument("--model", default="opus", help="claude alias, or pi provider/model id")
-    parser.add_argument("--thinking", default="low", help="pi thinking level")
+    parser.add_argument("--effort", choices=EFFORT_LEVELS, help="claude effort level")
+    parser.add_argument("--thinking", default="medium", help="pi thinking level")
+    parser.add_argument("--no-budget-prompt", action="store_true", help="omit the turn/timeout budget and [HARNESS_ISSUE] appended system prompt")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--judge-model", default="opus")
     parser.add_argument("--max-turns", type=int, default=15)
@@ -264,7 +389,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cases", help="run a single JSONL/JSON file of cases instead of --set")
     parser.add_argument("--allowed-domains", help="comma-separated hosts Bash may reach (default: the official publishers)")
     parser.add_argument("--extra-tools", default="Bash,Read,Glob,Grep", help="comma-separated tools added to every case (Bash lets the verifiers curl publishers that refuse WebFetch redirects)")
-    args = parser.parse_args(argv)
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
 
     if args.cases:
         path = Path(args.cases)
@@ -292,11 +421,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(cases)} case(s) x {arms} -> {out_dir}")
 
     lock = threading.Lock()
+    append_prompt = None if args.no_budget_prompt else budget_system_prompt(args.max_turns, args.timeout)
 
     def run_one(case: dict, arm: str) -> None:
         plugin_dir = ROOT / "plugins" / case["plugin"] if arm == "with" else None
         tools = list(dict.fromkeys(case.get("tools", []) + [x for x in args.extra_tools.split(",") if x]))
-        # Scratch lives outside the repository: a cwd inside it let baseline runs `find` the skills on disk.
         scratch = Path(tempfile.gettempdir()) / "legal-skills-bench" / out_dir.name / f"{case['id']}-{arm}"
         scratch.mkdir(parents=True, exist_ok=True)
         prompt = case["prompt"] if arm == "with" else baseline_prompt(case["prompt"], case["skill"])
@@ -306,12 +435,17 @@ def main(argv: list[str] | None = None) -> int:
         else:
             payload = claude(prompt, model=args.model, max_turns=args.max_turns, tools=tools,
                              plugin_dir=plugin_dir, timeout=args.timeout, cwd=scratch,
-                             allowed_domains=args.allowed_domains.split(",") if args.allowed_domains else None)
+                             allowed_domains=args.allowed_domains.split(",") if args.allowed_domains else None,
+                             effort=args.effort, append_system_prompt=append_prompt)
         row = {"id": case["id"], "set": case["set"], "kind": case["kind"], "arm": arm, "runner": args.runner, "prompt": prompt,
                "model": args.model, "case": case, "text": result_text(payload), "cost_usd": payload.get("total_cost_usd"),
                "turns": payload.get("num_turns"), "exit_code": payload.get("exit_code"),
                "subtype": payload.get("subtype"), "tool_calls": payload.get("tool_calls", []),
                "error": payload.get("error")}
+        if args.effort and args.runner == "claude":
+            row["effort"] = args.effort
+        if payload.get("stderr"):
+            row["stderr"] = payload["stderr"]
         if case["kind"] == "rubric" and not row["error"]:
             row["judge"] = judge(case, row["text"] + deliverable_text(scratch), model=args.judge_model, timeout=args.timeout, cwd=scratch)
         with lock:

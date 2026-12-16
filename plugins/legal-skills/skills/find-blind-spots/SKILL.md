@@ -18,8 +18,9 @@ List what the lawyer has not addressed. Split must-check items from
 nice-to-have. Do not decide the missing points. Jurisdiction is lawyer-supplied.
 A qualified lawyer owns the outcome.
 
-Read [the sparring session contract](../../references/sparring-contract.md)
-before responding.
+Consult [the sparring session contract](../../references/sparring-contract.md)
+for session-record and partial-refusal edge cases; the core contract is
+reflected below.
 
 ## Workflow
 

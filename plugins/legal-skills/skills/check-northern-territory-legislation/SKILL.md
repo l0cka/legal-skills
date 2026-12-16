@@ -1,6 +1,6 @@
 ---
 name: check-northern-territory-legislation
-description: Verify Northern Territory legislation at the official NT legislation database - in force, version on a date, citation match. Use for Northern Territory law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify NT legislation on legislation.nt.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check Northern Territory Legislation

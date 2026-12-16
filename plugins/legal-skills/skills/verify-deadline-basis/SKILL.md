@@ -1,6 +1,6 @@
 ---
 name: verify-deadline-basis
-description: Verify the court-rule and public-holiday tables behind the deadline skills against official publishers. Use before first reliance or on rule changes. To compute use `$compute-procedural-deadlines`. Never computes dates.
+description: Verify court-rule and public-holiday tables behind deadline skills against official publishers. To compute use `$compute-procedural-deadlines`. Never computes dates.
 ---
 
 # Verify Deadline Basis

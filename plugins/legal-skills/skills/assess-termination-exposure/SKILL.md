@@ -1,6 +1,6 @@
 ---
 name: assess-termination-exposure
-description: Issue-spot dismissal or redundancy exposure - unfair dismissal, general protections, notice. Use before a dismissal or when a claim is threatened. For pay use `$map-fair-work-obligations`. Never concludes a dismissal was unfair.
+description: Issue-spot dismissal or redundancy exposure (unfair dismissal, general protections, notice). For pay use `$map-fair-work-obligations`. Never concludes a dismissal was unfair.
 ---
 
 # Assess Termination Exposure

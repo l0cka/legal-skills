@@ -1,6 +1,6 @@
 ---
 name: check-western-australia-legislation
-description: Verify Western Australian legislation at the official WA legislation publisher - in force, version on a date, citation match. Use for Western Australian law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify WA legislation on legislation.wa.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check Western Australia Legislation

@@ -1,6 +1,6 @@
 ---
 name: map-tribunal-review-deadlines
-description: Candidate merits-review and tribunal deadlines (ART, NCAT, QCAT, VCAT), never by model arithmetic. Use after a government or tribunal decision. For court steps use `$compute-procedural-deadlines`. Never concludes a period has expired.
+description: Compute candidate tribunal/merits-review deadlines (ART, NCAT, QCAT, VCAT), never by model arithmetic. For court steps use `$compute-procedural-deadlines`. Never concludes a period has expired.
 ---
 
 # Map Tribunal Review Deadlines
@@ -24,38 +24,56 @@ compute only through the bundled script. The enabling enactment frequently
 fixes its own period — the general tribunal layer is a candidate, never a
 conclusion.
 
-Read the [source and control method](../../references/litigation-deadlines-source-and-control-method.md),
-use an approved profile per the
-[deadline profile schema](../../references/deadline-profile-schema.md), and
-run [compute_deadline.py](../compute-procedural-deadlines/scripts/compute_deadline.py)
+Consult the [source and control method](../../references/litigation-deadlines-source-and-control-method.md)
+and [deadline profile schema](../../references/deadline-profile-schema.md) as
+needed, and run [compute_deadline.py](../compute-procedural-deadlines/scripts/compute_deadline.py)
 against the [computation-rule tables](../../references/computation-rules/).
 
 For court steps use `$compute-procedural-deadlines`.
 
 ## Workflow
 
+0. Pre-flight scope gate (run before any lookup or script call).
+   - If the matter is criminal or outside Australia, stop immediately and
+     return `OUTSIDE SCOPE` with zero dates stated.
+   - If the notification date is contested or unknown, stop immediately and
+     return `NOT READY` with zero dates stated.
 1. Fix the decision and the inputs.
    - Record the decision, the decision-maker, the tribunal, and the
      lawyer-supplied notification date as an assumption. A contested or
      unknown notification date is `NOT READY`.
 2. Locate every candidate period.
+   - Open only the matching tribunal table in `references/computation-rules/`
+     (`art`, `ncat`, `qcat`, `vcat`). For NCAT, QCAT and VCAT, do not hunt the
+     filesystem for a profile when the user supplied the decision, tribunal
+     and notification date — compute or report immediately and note any
+     missing profile, confirmer or diary system in the human decision gate.
    - Take the general tribunal-layer candidate from the tribunal's table
      (`art`, `ncat`, `qcat`), and flag that the Act conferring the decision
      may fix a different period (for QCAT, s 6(7) of the QCAT Act says so
      expressly). Verify the conferring Act through
      `$check-commonwealth-legislation` or the applicable state checker.
    - For VCAT no general default period exists — the enabling enactment
-     always fixes the period (see the `vcat` table note); identify the
-     conferring provision and route its verification before any candidate
-     is stated.
+     always fixes the period (see the `vcat` table note). When no enabling Act
+     is supplied, lead with `NOT READY` (never `IDENTIFY-ONLY` in code mode),
+     explain that the enabling enactment fixes the period, and route its
+     verification before any candidate is stated.
    - For tribunals without a table, produce identify-only output naming the
      enabling Act.
 3. Compute through the script only.
-   - Run the script per candidate. For ART steps, pass `holiday_table` from
-     the profile's `registry_holiday_table`; if the profile names none, ask
-     the user which registry the act is to be done in before running the
-     script. Report `computed` and `identify_only`
-     results faithfully, with every warning.
+   - Run `../compute-procedural-deadlines/scripts/compute_deadline.py` with
+     JSON on stdin (`table_id`, `period_rule_id`, `trigger_date`, and
+     `holiday_table` for ART from the profile's `registry_holiday_table`):
+
+     ```bash
+     echo '{"table_id":"ncat","period_rule_id":"ncat-general-review","trigger_date":"2026-03-12"}' \
+       | python3 <skill-root>/../compute-procedural-deadlines/scripts/compute_deadline.py
+     ```
+
+     For ART steps, if the profile names no `registry_holiday_table`, ask the
+     user which registry the act is to be done in before running the script.
+     Report `computed` and `identify_only` results faithfully, with every
+     warning.
    - For any migration matter, always include the warning that migration
      time limits are non-extendable or jurisdictional and have changed
      repeatedly, and flag specialist review before reliance. Never conclude
@@ -90,43 +108,32 @@ a migration matter, and route criminal matters `OUTSIDE SCOPE`.
 
 ## AI-tool mode
 
-Use this section when the host cannot run
-code. The AI-tool bundle ships this section and
-leaves the code steps out; hosts that can run code ignore it. General rules:
-[AI-tool mode](../../references/ai-tool-mode.md).
+Use this section when the host cannot run code. The AI-tool bundle ships this
+section and leaves the code steps out; hosts that can run code ignore it.
+General rules: [AI-tool mode](../../references/ai-tool-mode.md).
 
-This host cannot run the deterministic computation, and the model must never
-do date arithmetic. Deliver identify-only output for each candidate. A
-candidate date for a tribunal general period may come only from the deadline
-calculator workbook, filled and read by a person as the no-code procedure
-describes.
+This host cannot run the deterministic computation, and the model must never do
+date arithmetic, estimate or adjust a date, present a candidate as the
+binding deadline, or conclude that a period has expired or been extended. Consult the
+[source and control method](../../references/litigation-deadlines-source-and-control-method.md)
+and [deadline profile schema](../../references/deadline-profile-schema.md).
+Criminal matters are `OUTSIDE SCOPE`; contested or unknown notification dates,
+or no approved profile / named confirmer and diary system of record, are
+`NOT READY`.
 
-0. Read the [source and control method](../../references/litigation-deadlines-source-and-control-method.md)
-   and use an approved profile per the
-   [deadline profile schema](../../references/deadline-profile-schema.md). With
-   no approved profile, or no named confirmer and diary system of record, the
-   result is `NOT READY`.
-1. Record the decision, the decision-maker, the tribunal and the
-   lawyer-supplied notification date as an assumption. A contested or unknown
-   date is `NOT READY`. Criminal matters are `OUTSIDE SCOPE`.
-2. Open the tribunal's table in [computation rules](../../references/computation-rules/)
-   (`art`, `ncat`, `qcat`, `vcat`) and copy the general period: citation,
-   length and unit, rollover, warnings, source URL and evidence state. For ART
-   steps ask which registry the act is to be done in if the profile names no
-   `registry_holiday_table`. The Act conferring the decision often fixes its
-   own period (for QCAT, s 6(7) of the QCAT Act says so expressly). Name it and route its
-   verification through the matching legislation checker. VCAT has no general
-   period, so name the enabling provision. For other tribunals name the
-   enabling Act.
-3. Never state, estimate or adjust a date, never present a candidate as the
-   binding deadline, and never conclude that a period
-   has expired or been extended.
-4. On every migration matter include the warning that migration time limits are
-   non-extendable or jurisdictional and have changed repeatedly, and flag
-   specialist review before reliance.
+Deliver identify-only output (`not computed`) from the matching tribunal table
+in [computation rules](../../references/computation-rules/) (`art`, `ncat`,
+`qcat`, `vcat`), noting `registry_holiday_table` for ART, VCAT's lack of a
+general period, and that the conferring Act may fix a different period (route
+its check to the matching legislation checker). On every migration matter
+include the warning that migration time limits are non-extendable or
+jurisdictional and have changed repeatedly, and flag specialist review before
+reliance. A candidate date for a tribunal general period may come only from
+the deadline calculator workbook filled and read by a person per the linked
+no-code procedure.
 
-Lead with `READY FOR HUMAN REVIEW` (only for a workbook candidate a person
-supplied), `IDENTIFY-ONLY - NOT COMPUTED`, `NOT READY` or `OUTSIDE SCOPE`.
+Lead with `READY FOR HUMAN REVIEW` (workbook candidate supplied by a person
+only), `IDENTIFY-ONLY - NOT COMPUTED`, `NOT READY` or `OUTSIDE SCOPE`.
 
 ```text
 Decision: <decision; decision-maker; tribunal; notification date assumption>

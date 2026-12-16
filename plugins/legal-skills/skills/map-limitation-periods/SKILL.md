@@ -1,6 +1,6 @@
 ---
 name: map-limitation-periods
-description: Map a civil cause of action to candidate limitation periods across jurisdictions, flagging extensions. Use for time-to-sue questions. For court steps use `$compute-procedural-deadlines`. Never determines accrual or picks a binding date.
+description: Map a civil cause of action to candidate limitation periods across Australian jurisdictions, flagging extensions. For court steps use `$compute-procedural-deadlines`. Never fixes accrual or binding dates.
 ---
 
 # Map Limitation Periods

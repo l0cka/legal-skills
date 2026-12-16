@@ -1,6 +1,6 @@
 ---
 name: route-legal-fact-pattern
-description: Use first when a matter spans several practice areas or you are unsure which legal skill to run. Returns the skills in order with the human decision at each step. To step through use `$start`. Never answers the legal question.
+description: Use first when a matter spans practice areas or you are unsure which skill to run. Returns ordered steps and human decisions. To step through use `$start`. Never answers the legal question.
 ---
 
 # Route Legal Fact Pattern

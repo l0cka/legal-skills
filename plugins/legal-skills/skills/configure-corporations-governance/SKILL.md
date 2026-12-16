@@ -1,6 +1,6 @@
 ---
 name: configure-corporations-governance
-description: Set up or update an Australian company's governance profile (entity type, documents, board authority, delegations). Use before other governance skills. For all-area setup use `$setup`. Never approves the profile.
+description: Set up or update an Australian company's governance profile (entity, docs, board authority, delegations). For all-area setup use `$setup`. Never approves the profile.
 ---
 
 # Configure Corporations Governance

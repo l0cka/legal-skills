@@ -46,16 +46,16 @@ Each area guide lists its skills, scope, sources, permissions and validation.
 <!-- generated:area-table -->
 | Practice area | Skills | Description | Law checked |
 | --- | :---: | --- | :---: |
-| [**Getting Started**](areas/getting-started/README.md) | 4 | Four commands you type to set up profiles, start a matter, check every citation in a draft and see what the plugin covers. | 2026-11-10 |
+| [**Getting Started**](areas/getting-started/README.md) | 5 | Five commands you type to set up profiles, start a matter, check citations, pre-flight a court filing and see what the plugin covers. | 2026-11-10 |
 | [**Australian AI Governance**](areas/ai-governance/README.md) | 6 | Maps the AI rules and guidance that apply to an Australian organisation. Shows which items are law and which are only guidance. | 2026-08-26 |
 | [**Australian AML/CTF**](areas/aml-ctf/README.md) | 5 | Finds the AML/CTF obligations of an Australian legal practice under the tranche 2 reforms. A person must approve each report and decision. | 2026-08-26 |
 | [**Australian Commercial Drafting**](areas/commercial-drafting/README.md) | 6 | Drafts Australian NDAs, subscription terms, privacy policies and services agreements for lawyer review. | 2026-10-13 |
 | [**Australian Consumer & Competition**](areas/consumer-competition/README.md) | 7 | Maps consumer guarantees, marketing, merger notification, competition conduct and product safety for lawyer review. | 2026-10-13 |
-| [**Australian Contract Review**](areas/contract-review/README.md) | 7 | Reviews inbound Australian contracts against standard positions, fallbacks and approval thresholds. | 2026-10-13 |
-| [**Australian Corporations Governance**](areas/corporations-governance/README.md) | 5 | Helps govern an Australian company under the Corporations Act. Prepares board records and reviews for human approval. | 2026-08-26 |
+| [**Australian Contract Review**](areas/contract-review/README.md) | 8 | Reviews inbound Australian contracts against standard positions, fallbacks and approval thresholds. | 2026-10-13 |
+| [**Australian Corporations Governance**](areas/corporations-governance/README.md) | 6 | Helps govern an Australian company under the Corporations Act. Prepares board records and reviews for human approval. | 2026-08-26 |
 | [**Australian Employment & Fair Work**](areas/employment-fair-work/README.md) | 10 | Maps Fair Work obligations and reviews contracts, classification, discrimination, restraints and underpayment frameworks for lawyers. | 2026-08-26 |
 | [**Australian Estate Planning**](areas/estate-planning/README.md) | 3 | Prepares solicitor-review drafts from approved NSW, Victorian and Queensland estate planning precedents. | 2026-08-26 |
-| [**Australian Legal Research**](areas/legal-research/README.md) | 18 | Checks Australian legislation and case citations against the official publishers. Writes and reviews AGLC4 citations. | 2026-08-26 |
+| [**Australian Legal Research**](areas/legal-research/README.md) | 21 | Checks Australian legislation and case citations against the official publishers. Writes and reviews AGLC4 citations. | 2026-08-26 |
 | [**Australian Litigation Deadlines**](areas/litigation-deadlines/README.md) | 6 | Maps limitation periods and computes candidate court deadlines. A lawyer must confirm each date. | 2026-08-26 |
 | [**Australian Privacy & Cybersecurity**](areas/privacy-cybersecurity/README.md) | 8 | Maps the Australian privacy and cyber rules that can apply to a set of facts, a data breach or an AI use case. | 2026-08-26 |
 | [**Australian Work Health & Safety**](areas/work-health-safety/README.md) | 5 | Maps WHS duty holders, assesses candidate notifiable incidents, reviews officer due diligence evidence and psychosocial controls for lawyer review. | 2026-10-28 |
@@ -80,7 +80,6 @@ give a fictional example to edit for each.
   registers the skills link to.
 - `areas/<area>/` holds each practice area's guide and, where it has one,
   its vocabulary (`CONTEXT.md`).
-- `evals/<area>-<case>/` holds synthetic behavioural evals.
 
 ## What it runs and connects to
 
@@ -98,10 +97,23 @@ authority from the user and human review.
   send read-only HTTPS GET requests to the Federal Register of Legislation
   API (`api.prod.legislation.gov.au`). They send only a title search phrase,
   a Title ID and dates.
-- **Offline helpers.** The other five scripts (`compute_deadline.py`,
-  `parse_citation.py`, `nsw_lookup.py`, `compare_app_inventory.py` and
-  `validate_triage_profile.py`) make no network requests. `nsw_lookup.py`
-  only builds `legislation.nsw.gov.au` links for the assistant to open.
+- **Offline helpers.** The other twelve scripts (`compute_deadline.py`,
+  `parse_citation.py`, `nsw_lookup.py`, `vic_lookup.py`, `qld_lookup.py`,
+  `compare_app_inventory.py`, `validate_triage_profile.py`,
+  `build_evidence_docx.py`, `apply_docx_redline.py`, `build_schedule_xlsx.py`,
+  `extract_pdf_bundle.py` and `render_docx_preview.py`) run strictly offline
+  with zero network access. `nsw_lookup.py`, `vic_lookup.py` and
+  `qld_lookup.py` only build official state legislation links for the assistant
+  to open; `build_evidence_docx.py` and `apply_docx_redline.py` write draft
+  `.docx` files only to the user-named output path and never overwrite source
+  files; `build_schedule_xlsx.py` writes draft `.xlsx` schedules to the
+  user-named output path when `openpyxl` is installed (failing closed if
+  absent); `extract_pdf_bundle.py` reads local PDFs via installed offline
+  libraries (`pdfplumber`/`pypdf`/`pikepdf`) or local `pdftotext` and
+  optionally writes a `.json` extract to the user-named output path; and
+  `render_docx_preview.py` invokes local `soffice` (LibreOffice) and
+  `pdftoppm` or `pdf2image` to write preview `.pdf` and `.png` files into the
+  user-named output directory for visual inspection.
 - **Nothing is sent to the author.** There is no telemetry, analytics,
   account or remote storage. See [PRIVACY.md](PRIVACY.md).
 
