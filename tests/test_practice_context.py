@@ -4,7 +4,6 @@ import re
 import unittest
 
 import yaml
-
 from layout import PLUGIN
 
 SCHEMA = PLUGIN / "references" / "practice-context-schema.md"

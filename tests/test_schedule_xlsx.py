@@ -11,7 +11,6 @@ from pathlib import Path
 from unittest import mock
 
 import openpyxl
-
 from layout import PLUGIN
 
 SCRIPT = PLUGIN / "skills" / "build-evidence-chronology" / "scripts" / "build_schedule_xlsx.py"

@@ -19,7 +19,6 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-
 KEYED_DIR = Path(__file__).resolve().parent / "keyed"
 
 
