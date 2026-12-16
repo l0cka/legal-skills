@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import importlib.util
 import json
 import re
 import shutil
@@ -47,7 +48,9 @@ def select_engine(backends: dict[str, bool] | None = None) -> str | None:
 
 
 def _unavailable_payload(backends: dict[str, bool]) -> dict[str, Any]:
-    missing = [name for name in ("pdfplumber", "pypdf", "pikepdf", "pdftotext") if not backends.get(name)]
+    missing = [name for name in ("pdfplumber", "pypdf", "pdftotext") if not backends.get(name)]
+    if not backends.get("pikepdf+pdftotext") and importlib.util.find_spec("pikepdf") is None:
+        missing.insert(2, "pikepdf")
     return {
         "status": "UNAVAILABLE",
         "missing": missing,
@@ -114,7 +117,7 @@ def _run_pdftotext(path: Path, max_pages: int | None) -> list[dict[str, Any]]:
     cmd = ["pdftotext"]
     if max_pages is not None:
         cmd.extend(["-f", "1", "-l", str(max_pages)])
-    cmd.extend([str(path), "-"])
+    cmd.extend(["--", str(path), "-"])
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         raise RuntimeError(f"pdftotext failed for {path}: {proc.stderr.strip()}")
@@ -142,7 +145,7 @@ def _extract_with_pikepdf_and_pdftotext(
 def _pdfinfo_metadata(path: Path) -> tuple[dict[str, str], int | None]:
     if shutil.which("pdfinfo") is None:
         return {}, None
-    proc = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True, check=False)
+    proc = subprocess.run(["pdfinfo", "--", str(path)], capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         return {}, None
     meta: dict[str, str] = {}

@@ -7,8 +7,10 @@ import datetime as dt
 import difflib
 import hashlib
 import json
+import os
 import re
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -181,6 +183,90 @@ def compute_diff_ops(current_text: str, proposed_text: str, granularity: str) ->
     return ops, "difflib"
 
 
+ALLOWED_PARAGRAPH_CHILDREN = frozenset({qn("pPr"), qn("r")})
+
+
+def unsupported_paragraph_tags(p_elem: ET.Element) -> list[str]:
+    tags: list[str] = []
+    for child in p_elem:
+        if child.tag not in ALLOWED_PARAGRAPH_CHILDREN:
+            local = child.tag.split("}", 1)[-1] if "}" in child.tag else child.tag
+            if local not in tags:
+                tags.append(local)
+    return tags
+
+
+def apply_paragraph_edits(
+    p_elem: ET.Element,
+    edits_for_p: list[dict[str, Any]],
+    *,
+    iso_date: str,
+    rev_id_start: int,
+    granularity: str = "word",
+) -> tuple[int, str]:
+    full = paragraph_text(p_elem)
+    ppr = p_elem.find(qn("pPr"))
+    first_run = p_elem.find(qn("r"))
+    rpr_template = first_run.find(qn("rPr")) if first_run is not None else None
+
+    for child in list(p_elem):
+        if child is not ppr:
+            p_elem.remove(child)
+
+    rev_id = rev_id_start
+    engine = "block" if granularity == "block" else "difflib"
+    cursor = 0
+
+    for item in sorted(edits_for_p, key=lambda e: (e["start_idx"], e["end_idx"])):
+        start_idx = item["start_idx"]
+        end_idx = item["end_idx"]
+        if start_idx > cursor:
+            p_elem.append(make_text_run(full[cursor:start_idx], rpr_template=rpr_template))
+
+        comment_id = item["comment_id"]
+        if comment_id is not None:
+            c_start = ET.Element(qn("commentRangeStart"))
+            c_start.set(qn("id"), str(comment_id))
+            p_elem.append(c_start)
+
+        ops, engine = compute_diff_ops(item["current_text"], item["proposed_text"], granularity)
+        for kind, text in ops:
+            if kind == "equal":
+                p_elem.append(make_text_run(text, rpr_template=rpr_template))
+            elif kind == "delete":
+                del_elem = ET.Element(qn("del"))
+                del_elem.set(qn("id"), str(rev_id))
+                del_elem.set(qn("author"), item["author"])
+                del_elem.set(qn("date"), iso_date)
+                del_elem.append(make_text_run(text, rpr_template=rpr_template, deleted=True))
+                p_elem.append(del_elem)
+                rev_id += 1
+            elif kind == "insert":
+                ins_elem = ET.Element(qn("ins"))
+                ins_elem.set(qn("id"), str(rev_id))
+                ins_elem.set(qn("author"), item["author"])
+                ins_elem.set(qn("date"), iso_date)
+                ins_elem.append(make_text_run(text, rpr_template=rpr_template))
+                p_elem.append(ins_elem)
+                rev_id += 1
+
+        if comment_id is not None:
+            c_end = ET.Element(qn("commentRangeEnd"))
+            c_end.set(qn("id"), str(comment_id))
+            p_elem.append(c_end)
+            c_run = ET.Element(qn("r"))
+            c_ref = ET.SubElement(c_run, qn("commentReference"))
+            c_ref.set(qn("id"), str(comment_id))
+            p_elem.append(c_run)
+
+        cursor = end_idx
+
+    if cursor < len(full):
+        p_elem.append(make_text_run(full[cursor:], rpr_template=rpr_template))
+
+    return rev_id, engine
+
+
 def apply_paragraph_edit(
     p_elem: ET.Element,
     *,
@@ -196,62 +282,22 @@ def apply_paragraph_edit(
     start_idx = full.find(current_text)
     if start_idx == -1:
         raise ValueError("current_text not found in matched paragraph")
-    end_idx = start_idx + len(current_text)
-
-    before = full[:start_idx]
-    after = full[end_idx:]
-
-    ppr = p_elem.find(qn("pPr"))
-    first_run = p_elem.find(qn("r"))
-    rpr_template = first_run.find(qn("rPr")) if first_run is not None else None
-
-    for child in list(p_elem):
-        if child is not ppr:
-            p_elem.remove(child)
-
-    if before:
-        p_elem.append(make_text_run(before, rpr_template=rpr_template))
-
-    if comment_id is not None:
-        c_start = ET.Element(qn("commentRangeStart"))
-        c_start.set(qn("id"), str(comment_id))
-        p_elem.append(c_start)
-
-    ops, engine = compute_diff_ops(current_text, proposed_text, granularity)
-    rev_id = rev_id_start
-    for kind, text in ops:
-        if kind == "equal":
-            p_elem.append(make_text_run(text, rpr_template=rpr_template))
-        elif kind == "delete":
-            del_elem = ET.Element(qn("del"))
-            del_elem.set(qn("id"), str(rev_id))
-            del_elem.set(qn("author"), author)
-            del_elem.set(qn("date"), iso_date)
-            del_elem.append(make_text_run(text, rpr_template=rpr_template, deleted=True))
-            p_elem.append(del_elem)
-            rev_id += 1
-        elif kind == "insert":
-            ins_elem = ET.Element(qn("ins"))
-            ins_elem.set(qn("id"), str(rev_id))
-            ins_elem.set(qn("author"), author)
-            ins_elem.set(qn("date"), iso_date)
-            ins_elem.append(make_text_run(text, rpr_template=rpr_template))
-            p_elem.append(ins_elem)
-            rev_id += 1
-
-    if comment_id is not None:
-        c_end = ET.Element(qn("commentRangeEnd"))
-        c_end.set(qn("id"), str(comment_id))
-        p_elem.append(c_end)
-        c_run = ET.Element(qn("r"))
-        c_ref = ET.SubElement(c_run, qn("commentReference"))
-        c_ref.set(qn("id"), str(comment_id))
-        p_elem.append(c_run)
-
-    if after:
-        p_elem.append(make_text_run(after, rpr_template=rpr_template))
-
-    return rev_id, engine
+    return apply_paragraph_edits(
+        p_elem,
+        [
+            {
+                "start_idx": start_idx,
+                "end_idx": start_idx + len(current_text),
+                "current_text": current_text,
+                "proposed_text": proposed_text,
+                "author": author,
+                "comment_id": comment_id,
+            }
+        ],
+        iso_date=iso_date,
+        rev_id_start=rev_id_start,
+        granularity=granularity,
+    )
 
 
 def apply_redlines(
@@ -295,10 +341,11 @@ def apply_redlines(
     next_comment_id = next_numeric_id(comments_root, ("comment",))
 
     paragraphs = list(doc_root.iter(qn("p")))
-    applied: list[dict[str, Any]] = []
+    paragraph_texts = [paragraph_text(p) for p in paragraphs]
     unmatched: list[dict[str, Any]] = []
     ambiguous: list[dict[str, Any]] = []
-    comments_added = 0
+    unsupported_markup: list[dict[str, Any]] = []
+    grouped: dict[int, list[dict[str, Any]]] = {}
     diff_engine = "block" if granularity == "block" else "difflib"
 
     for idx, edit in enumerate(edits):
@@ -313,61 +360,124 @@ def apply_redlines(
             unmatched.append({"id": edit_id, "reason": "empty current_text"})
             continue
 
-        matches = [p for p in paragraphs if current_text in paragraph_text(p)]
-        if not matches:
+        match_indices = [p_idx for p_idx, text in enumerate(paragraph_texts) if current_text in text]
+        if not match_indices:
             unmatched.append({"id": edit_id, "current_text": current_text, "reason": "no matching paragraph"})
             continue
-        if len(matches) > 1:
-            if isinstance(occurrence, int) and 0 <= occurrence < len(matches):
-                target_p = matches[occurrence]
+        if len(match_indices) > 1:
+            if isinstance(occurrence, int) and 0 <= occurrence < len(match_indices):
+                target_idx = match_indices[occurrence]
             else:
                 ambiguous.append(
                     {
                         "id": edit_id,
                         "current_text": current_text,
-                        "match_count": len(matches),
+                        "match_count": len(match_indices),
                         "reason": "matched multiple paragraphs; supply narrower current_text or zero-based 'occurrence'",
                     }
                 )
                 continue
         else:
-            target_p = matches[0]
+            target_idx = match_indices[0]
 
-        cid: int | None = None
-        if comment_text:
-            cid = next_comment_id
-            next_comment_id += 1
-            c_elem = ET.SubElement(comments_root, qn("comment"))
-            c_elem.set(qn("id"), str(cid))
-            c_elem.set(qn("author"), author)
-            c_elem.set(qn("date"), iso_date)
-            c_p = ET.SubElement(c_elem, qn("p"))
-            c_p.append(make_text_run(str(comment_text)))
-            comments_added += 1
+        target_p = paragraphs[target_idx]
+        bad_tags = unsupported_paragraph_tags(target_p)
+        if bad_tags:
+            unsupported_markup.append(
+                {
+                    "id": edit_id,
+                    "current_text": current_text,
+                    "tags": bad_tags,
+                    "reason": "target paragraph contains pre-existing markup or tracked changes that cannot be safely rewritten",
+                }
+            )
+            continue
 
-        rev_id, diff_engine = apply_paragraph_edit(
-            target_p,
-            current_text=current_text,
-            proposed_text=proposed_text,
-            author=author,
-            iso_date=iso_date,
-            rev_id_start=rev_id,
-            comment_id=cid,
-            granularity=granularity,
+        full = paragraph_texts[target_idx]
+        in_paragraph_count = full.count(current_text)
+        if in_paragraph_count > 1:
+            ambiguous.append(
+                {
+                    "id": edit_id,
+                    "current_text": current_text,
+                    "match_count": in_paragraph_count,
+                    "reason": "current_text appears multiple times within the matched paragraph; supply narrower context",
+                }
+            )
+            continue
+
+        start_idx = full.find(current_text)
+        grouped.setdefault(target_idx, []).append(
+            {
+                "id": edit_id,
+                "start_idx": start_idx,
+                "end_idx": start_idx + len(current_text),
+                "current_text": current_text,
+                "proposed_text": proposed_text,
+                "author": author,
+                "comment_text": comment_text,
+            }
         )
-        applied.append({"id": edit_id, "comment_id": cid})
 
-    if strict and (unmatched or ambiguous):
+    validated_groups: dict[int, list[dict[str, Any]]] = {}
+    for target_idx, items in grouped.items():
+        ordered = sorted(items, key=lambda e: (e["start_idx"], e["end_idx"]))
+        accepted: list[dict[str, Any]] = []
+        for item in ordered:
+            if accepted and item["start_idx"] < accepted[-1]["end_idx"]:
+                ambiguous.append(
+                    {
+                        "id": item["id"],
+                        "current_text": item["current_text"],
+                        "conflicts_with": accepted[-1]["id"],
+                        "reason": "overlapping edit spans within the same paragraph",
+                    }
+                )
+                continue
+            accepted.append(item)
+        if accepted:
+            validated_groups[target_idx] = accepted
+
+    if strict and (unmatched or ambiguous or unsupported_markup):
         return {
             "status": "refused",
-            "reason": "one or more edits did not match uniquely; no output file written",
-            "applied_candidates": len(applied),
+            "reason": "one or more edits did not match uniquely or targeted unsupported markup; no output file written",
+            "applied_candidates": sum(len(v) for v in validated_groups.values()),
             "unmatched": unmatched,
             "ambiguous": ambiguous,
+            "unsupported_markup": unsupported_markup,
             "granularity": granularity,
             "diff_engine": diff_engine,
             "source_unchanged": file_sha256(source_path) == source_before,
         }
+
+    applied: list[dict[str, Any]] = []
+    comments_added = 0
+    for target_idx in sorted(validated_groups):
+        target_p = paragraphs[target_idx]
+        edits_for_p = validated_groups[target_idx]
+        for item in edits_for_p:
+            cid: int | None = None
+            if item["comment_text"]:
+                cid = next_comment_id
+                next_comment_id += 1
+                c_elem = ET.SubElement(comments_root, qn("comment"))
+                c_elem.set(qn("id"), str(cid))
+                c_elem.set(qn("author"), item["author"])
+                c_elem.set(qn("date"), iso_date)
+                c_p = ET.SubElement(c_elem, qn("p"))
+                c_p.append(make_text_run(str(item["comment_text"])))
+                comments_added += 1
+            item["comment_id"] = cid
+            applied.append({"id": item["id"], "comment_id": cid})
+
+        rev_id, diff_engine = apply_paragraph_edits(
+            target_p,
+            edits_for_p,
+            iso_date=iso_date,
+            rev_id_start=rev_id,
+            granularity=granularity,
+        )
 
     entries["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)
     if comments_added > 0:
@@ -378,14 +488,27 @@ def apply_redlines(
             entries[rels_key] = ensure_comments_rel(entries[rels_key])
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_DEFLATED) as dst:
-        for name, data in entries.items():
-            dst.writestr(name, data)
-
-    with zipfile.ZipFile(output_path, "r") as check_archive:
-        ET.fromstring(check_archive.read("word/document.xml"))
-        if comments_added > 0:
-            ET.fromstring(check_archive.read("word/comments.xml"))
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=output_path.parent,
+            prefix=".tmp-",
+            suffix=".docx",
+            delete=False,
+        ) as handle:
+            tmp_path = Path(handle.name)
+        with zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED) as dst:
+            for name, data in entries.items():
+                dst.writestr(name, data)
+        with zipfile.ZipFile(tmp_path, "r") as check_archive:
+            ET.fromstring(check_archive.read("word/document.xml"))
+            if comments_added > 0:
+                ET.fromstring(check_archive.read("word/comments.xml"))
+        os.replace(tmp_path, output_path)
+    except Exception:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+        raise
 
     return {
         "status": "created",
@@ -396,6 +519,7 @@ def apply_redlines(
         "applied": applied,
         "unmatched": unmatched,
         "ambiguous": ambiguous,
+        "unsupported_markup": unsupported_markup,
         "comments_added": comments_added,
         "source_unchanged": file_sha256(source_path) == source_before,
         "verified_xml": True,

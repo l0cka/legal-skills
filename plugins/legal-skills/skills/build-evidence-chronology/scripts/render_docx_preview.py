@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import importlib
 import json
 import shutil
@@ -111,7 +112,8 @@ def render_preview(
     if conv.returncode != 0 or not pdf_path.is_file():
         raise RuntimeError(f"soffice PDF conversion failed: {conv.stderr.strip() or conv.stdout.strip()}")
 
-    for stale in output_dir.glob(f"{stem}-page*.png"):
+    escaped_stem = glob.escape(stem)
+    for stale in output_dir.glob(f"{escaped_stem}-page*.png"):
         stale.unlink()
 
     if caps["pdftoppm"]:
@@ -126,6 +128,7 @@ def render_preview(
                 "1",
                 "-l",
                 str(max_pages),
+                "--",
                 str(pdf_path),
                 str(prefix),
             ],
@@ -135,7 +138,7 @@ def render_preview(
         )
         if render.returncode != 0:
             raise RuntimeError(f"pdftoppm rendering failed: {render.stderr.strip()}")
-        images = [str(p) for p in sorted(output_dir.glob(f"{stem}-page*.png"))]
+        images = [str(p) for p in sorted(output_dir.glob(f"{escaped_stem}-page*.png"))]
     else:
         pdf2image = _try_import_pdf2image()
         pil_pages = pdf2image.convert_from_path(

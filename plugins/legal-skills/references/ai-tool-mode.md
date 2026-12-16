@@ -73,21 +73,27 @@ Hosts that run the full plugin with live command execution ignore this file.
 - Skills described as typed commands (`setup`, `start`, `check-citations`,
   `preflight-filing`, `help`) are asked for by name here. When the user types
   one, ignore any `/legal-skills:` or `$` prefix on the command.
-- A passing `--require-approved` validation for a legal triage profile cannot
-  run here. Treat the profile as validated only when a person at the centre
-  confirms it passed outside this host, and compare its review dates with
-  today's date (ask the person for it if the host cannot supply it): any date that has passed means do not use it for live triage.
-- Warnings in the rule tables that describe how the computation counts or
-  rounds describe what the workbook does. Without the workbook nothing is
-  computed: read them as the rule's caveats.
+- In no-code mode, a passing `--require-approved` validation for a legal triage
+  profile cannot run in the bundle (in the offline code profile, the bundled
+  offline validator runs locally). In no-code mode, treat the profile as
+  validated only when a person at the centre confirms it passed outside this
+  host, and compare its review dates with today's date (ask the person for it
+  if the host cannot supply it): any date that has passed means do not use it
+  for live triage.
+- In no-code mode, warnings in the rule tables that describe how the
+  computation counts or rounds describe what the workbook does (in the offline
+  code profile, they also describe the bundled offline deadline calculator).
+  Without the workbook or the offline calculator nothing is computed: read them
+  as the rule's caveats.
 
 ## What does not change
 
 - Official-source verification at use, fail-closed statuses, the result
   contracts and the human review gates apply as written in each skill.
 - The model never does date arithmetic, with or without code.
-- Any other mention of a computation step in a skill means the same
-  identify-only output in this mode.
+- In no-code mode (and for any skill stripped to `no-code.md` in the offline
+  code profile), any other mention of a computation step in a skill means the
+  same identify-only output.
 
 ## Firm context
 

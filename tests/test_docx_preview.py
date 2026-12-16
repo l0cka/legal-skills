@@ -103,6 +103,50 @@ class DocxPreviewRendererTests(unittest.TestCase):
             self.assertTrue(Path(result["pdf"]).is_file())
             self.assertTrue(Path(result["images"][0]).is_file())
 
+    def test_handles_bracketed_filename_and_passes_double_dash_to_pdftoppm(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docx_path = Path(tmp) / "Exhibit [A].docx"
+            docx_path.write_bytes(b"docx-content")
+            out_dir = Path(tmp) / "preview"
+            captured: list[list[str]] = []
+
+            def fake_run(cmd: list[str], **kwargs) -> subprocess.CompletedProcess[str]:
+                captured.append(list(cmd))
+                if "soffice" in cmd[0]:
+                    (out_dir / "Exhibit [A].pdf").write_bytes(b"%PDF-1.4\n%%EOF\n")
+                elif "pdftoppm" in cmd[0]:
+                    (out_dir / "Exhibit [A]-page-1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+
+            with (
+                mock.patch.object(RENDERER, "_find_soffice", return_value="/usr/bin/soffice"),
+                mock.patch.object(RENDERER, "_find_pdftoppm", return_value="/usr/bin/pdftoppm"),
+                mock.patch.object(RENDERER.subprocess, "run", side_effect=fake_run),
+            ):
+                result = RENDERER.render_preview(docx_path, out_dir, dpi=150, max_pages=5)
+
+            self.assertEqual(result["status"], "OK")
+            self.assertEqual(result["page_count"], 1)
+            self.assertTrue(result["images"][0].endswith("Exhibit [A]-page-1.png"))
+            pdftoppm_cmd = [c for c in captured if "pdftoppm" in c[0]][0]
+            self.assertIn("--", pdftoppm_cmd)
+            self.assertEqual(pdftoppm_cmd[pdftoppm_cmd.index("--") + 1], str(out_dir / "Exhibit [A].pdf"))
+
+            if RENDERER.check_capabilities()["status"] == "OK":
+                live_docx = Path(tmp) / "Live Exhibit [A].docx"
+                live_out = Path(tmp) / "live-preview"
+                DOCX_BUILDER.build_docx(
+                    {
+                        "title": "Bracketed Filename Live Test",
+                        "tables": [{"columns": ["Item"], "rows": [["Exhibit [A]"]]}],
+                    },
+                    live_docx,
+                )
+                live_res = RENDERER.render_preview(live_docx, live_out, dpi=72, max_pages=2)
+                self.assertEqual(live_res["status"], "OK")
+                self.assertGreaterEqual(live_res["page_count"], 1)
+                self.assertTrue(Path(live_res["images"][0]).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

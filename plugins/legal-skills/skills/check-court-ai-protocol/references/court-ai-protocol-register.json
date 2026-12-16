@@ -42,6 +42,7 @@
       "commences": "not stated in the instrument",
       "official_source": "https://www.fcfcoa.gov.au/sites/default/files/2026-05/fcfcoa_pd_-_use_of_artificial_intelligence_-_pd-ai_-_0526v1.pdf",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "Applies to all Division 1 and Division 2 proceedings and all court users, including AI embedded in drafting, search, transcription and document-management software; distinguishes Closed AI from Public AI (paras 1.1, 1.4, 1.6 and 2.1)",
         "Must verify accuracy, currency, authorities, quotes and media authenticity and not rely solely on GenAI to fact-check or proofread; use NAATI certified translators for non-English material (paras 4.4 to 4.7)",
@@ -77,6 +78,7 @@
       "commences": "2026-10-20",
       "official_source": "https://www.fwc.gov.au/documents/resources/guidance-note-use-of-generative-ai-in-commission-cases.pdf",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "Applies to creating, writing, editing, modifying or preparing any document lodged in a Commission case, excluding spelling, grammar or formatting-only use (paras 5 to 7)",
         "Requirement 1: state in the document that GenAI was used and how it was used (paras 8 and 25 to 27)",
@@ -220,6 +222,7 @@
       "commences": "not stated in the instrument",
       "official_source": "https://www.mcv.vic.gov.au/sites/default/files/2026-10/MCV%20Guidelines%20-%20Use%20of%20Artificial%20Intelligence%20by%20Court%20users.pdf",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "Applies to all venues of the Magistrates' Court of Victoria and all court users including practitioners and police prosecutors (paras 2 to 3)",
         "Court users remain accountable for all filed or relied-upon material and must verify all propositions, quotes and citations with meaningful human control (paras 4 to 6 and 9 to 10)",
@@ -237,6 +240,7 @@
       "commences": "2025-12-22",
       "official_source": "https://www.vcat.vic.gov.au/media/551/download",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "Issued by the Rules Committee under s 158 of the VCAT Act for all Divisions and all parties, lawyers, support persons and expert witnesses (paras 3 to 4)",
         "Prohibits submitting or uploading suppressed, subpoenaed, discovered, tribunal-book, protected or publication-prohibited material (including under s 34 of the VCAT Act) into a Gen AI tool (para 14)",
@@ -301,6 +305,7 @@
       "commences": "2026-01-01",
       "official_source": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "Applies from 1 January 2026 to Supreme, District, Magistrates, Youth, ERD Courts and Court of Disputed Returns under UCR 2020, USSR 2022 and JCR 2022 (para 1)",
         "No mandatory disclosure statement in filed legal documents, but parties must be in a position to inform a judicial officer if questioned (para 43)",
@@ -320,6 +325,7 @@
       "commences": "2026-10-21",
       "official_source": "https://supremecourt-tas-gov-au.assets.ionatahosting.net/uploads/2026/10/AI-Guidelines-for-Court-Users.pdf",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "Applies from 21 October 2026 to all Supreme Court of Tasmania proceedings and all court users including lawyers, litigants, witnesses and third parties (paras 1.1 to 1.4)",
         "Affidavits and witness statements must reflect the person's own knowledge, experience and words; expert reports must contain the expert's own opinion and reasoning and comply with the Expert Witness Code of Conduct (para 3.6)",

@@ -6,8 +6,10 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -193,6 +195,17 @@ def _cell_accent(value: Any, header: str) -> tuple[str, str] | None:
     return None
 
 
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _sanitize_cell_value(value: Any) -> Any:
+    if isinstance(value, str) and (
+        value.startswith(FORMULA_PREFIXES) or value.lstrip().startswith(FORMULA_PREFIXES)
+    ):
+        return "'" + value
+    return value
+
+
 def _coerce_list(value: Any) -> list[str]:
     if value is None:
         return []
@@ -267,22 +280,28 @@ def build_workbook(
     header_align = Alignment(horizontal="left", vertical="center", wrap_text=True)
     body_align = Alignment(horizontal="left", vertical="top", wrap_text=True)
 
-    ws.append(headers)
+    safe_headers = [_sanitize_cell_value(h) for h in headers]
+    ws.append(safe_headers)
     ws.row_dimensions[1].height = 24
-    for col_idx in range(1, len(headers) + 1):
+    for col_idx in range(1, len(safe_headers) + 1):
         cell = ws.cell(row=1, column=col_idx)
         cell.fill = header_fill
         cell.font = header_font
         cell.alignment = header_align
         cell.border = border
+        if isinstance(cell.value, str):
+            cell.data_type = "s"
 
     for row_offset, row_values in enumerate(rows, start=2):
-        ws.append(row_values)
+        safe_row = [_sanitize_cell_value(val) for val in row_values]
+        ws.append(safe_row)
         base_fill = zebra_fill if row_offset % 2 == 1 else white_fill
         for col_idx, val in enumerate(row_values, start=1):
             cell = ws.cell(row=row_offset, column=col_idx)
             cell.alignment = body_align
             cell.border = border
+            if isinstance(cell.value, str):
+                cell.data_type = "s"
             accent = _cell_accent(val, headers[col_idx - 1])
             if accent is not None:
                 bg, fg = accent
@@ -336,15 +355,19 @@ def build_workbook(
     gate_font = Font(name="Calibri", size=10, bold=True, color="991B1B")
 
     for row_idx, (field, value) in enumerate(meta_rows, start=2):
-        meta.append([field, value])
+        meta.append([_sanitize_cell_value(field), _sanitize_cell_value(value)])
         k_cell = meta.cell(row=row_idx, column=1)
         v_cell = meta.cell(row=row_idx, column=2)
         k_cell.font = key_font
         k_cell.alignment = body_align
         k_cell.border = border
         k_cell.fill = zebra_fill
+        if isinstance(k_cell.value, str):
+            k_cell.data_type = "s"
         v_cell.alignment = body_align
         v_cell.border = border
+        if isinstance(v_cell.value, str):
+            v_cell.data_type = "s"
         if field == "Review Gate":
             v_cell.fill = gate_fill
             v_cell.font = gate_font
@@ -357,7 +380,21 @@ def build_workbook(
     meta.column_dimensions["B"].width = 76
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    wb.save(output_path)
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=output_path.parent,
+            prefix=".tmp-",
+            suffix=".xlsx",
+            delete=False,
+        ) as handle:
+            tmp_path = Path(handle.name)
+        wb.save(tmp_path)
+        os.replace(tmp_path, output_path)
+    except Exception:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+        raise
 
     return {
         "status": "OK",

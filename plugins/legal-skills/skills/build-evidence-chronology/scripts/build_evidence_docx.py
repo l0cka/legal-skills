@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -266,19 +268,32 @@ def build_docx(spec: dict[str, Any], output_path: Path, *, force: bool = False) 
         "</w:document>"
     )
 
-    with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("[Content_Types].xml", CONTENT_TYPES_XML)
-        archive.writestr("_rels/.rels", RELS_XML)
-        archive.writestr("word/_rels/document.xml.rels", DOCUMENT_RELS_XML)
-        archive.writestr("word/styles.xml", STYLES_XML)
-        archive.writestr("word/header1.xml", header_xml(status_banner))
-        archive.writestr("word/footer1.xml", footer_xml(matter_label, generated_on))
-        archive.writestr("word/document.xml", document_xml)
-
-    with zipfile.ZipFile(output_path, "r") as check_archive:
-        ET.fromstring(check_archive.read("word/document.xml"))
-        ET.fromstring(check_archive.read("word/header1.xml"))
-        ET.fromstring(check_archive.read("word/footer1.xml"))
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=output_path.parent,
+            prefix=".tmp-",
+            suffix=".docx",
+            delete=False,
+        ) as handle:
+            tmp_path = Path(handle.name)
+        with zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("[Content_Types].xml", CONTENT_TYPES_XML)
+            archive.writestr("_rels/.rels", RELS_XML)
+            archive.writestr("word/_rels/document.xml.rels", DOCUMENT_RELS_XML)
+            archive.writestr("word/styles.xml", STYLES_XML)
+            archive.writestr("word/header1.xml", header_xml(status_banner))
+            archive.writestr("word/footer1.xml", footer_xml(matter_label, generated_on))
+            archive.writestr("word/document.xml", document_xml)
+        with zipfile.ZipFile(tmp_path, "r") as check_archive:
+            ET.fromstring(check_archive.read("word/document.xml"))
+            ET.fromstring(check_archive.read("word/header1.xml"))
+            ET.fromstring(check_archive.read("word/footer1.xml"))
+        os.replace(tmp_path, output_path)
+    except Exception:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+        raise
 
     return {
         "status": "created",

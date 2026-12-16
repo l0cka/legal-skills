@@ -98,7 +98,7 @@ Limitations: <checklist for lawyer review only; never certifies regulatory compl
 Return `NOT READY` when no engagement letter, costs agreement, costs
 disclosure or engagement facts are supplied, or when the practising
 jurisdiction cannot be identified. Never certify that a costs disclosure or
-costs agreement complies with LPUL or any Legal Profession Act, never rely on
-unverified dollar thresholds from memory, and Never infer client consent,
-s 170 commercial-client status or principal approval from silence. Route
+costs agreement complies with LPUL or any Legal Profession Act, and never rely
+on unverified dollar thresholds from memory. Never infer client consent, s 170
+commercial-client status or principal approval from silence. Route
 non-Australian jurisdictions `OUTSIDE SCOPE`.

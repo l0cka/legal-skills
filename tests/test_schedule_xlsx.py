@@ -112,6 +112,54 @@ class ScheduleXlsxTests(unittest.TestCase):
             self.assertEqual(cap_code, 2)
             self.assertEqual(json.loads(cap_buf.getvalue())["status"], "UNAVAILABLE")
 
+    def test_neutralises_formula_injection_and_literal_prefixes_in_both_sheets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "safe.xlsx"
+            payload = {
+                "title": "=HYPERLINK(\"http://evil\",\"click\")",
+                "matter": "@SUM(A1)",
+                "summary": "=== Note ===",
+                "headers": ["Item", "Formula", "Header", "Plus", "Minus", "At"],
+                "rows": [
+                    [
+                        "ROW-1",
+                        "=HYPERLINK(\"http://evil\",\"click\")",
+                        "=== Note ===",
+                        "+1+1",
+                        "-10",
+                        "@SUM(A1)",
+                    ],
+                    [
+                        "ROW-2",
+                        "\t=CMD()",
+                        "\r+2+2",
+                        "  -5",
+                        "plain text",
+                        42,
+                    ],
+                ],
+                "warnings": ["+WARNING"],
+                "notes": ["-NOTE"],
+            }
+            result = BUILDER.build_workbook("issue_matrix", payload, out)
+            self.assertEqual(result["status"], "OK")
+            wb = openpyxl.load_workbook(out, data_only=False)
+            for sheet_name in ("Schedule", "Metadata & Gate"):
+                ws = wb[sheet_name]
+                for row in ws.iter_rows():
+                    for cell in row:
+                        self.assertNotEqual(cell.data_type, "f", f"{sheet_name}!{cell.coordinate}={cell.value!r}")
+                        if isinstance(cell.value, str):
+                            self.assertEqual(cell.data_type, "s")
+                            self.assertFalse(cell.value.startswith(("=", "+", "-", "@", "\t", "\r")))
+            ws = wb["Schedule"]
+            self.assertEqual(ws["B2"].value, "'=HYPERLINK(\"http://evil\",\"click\")")
+            self.assertEqual(ws["C2"].value, "'=== Note ===")
+            self.assertEqual(ws["D2"].value, "'+1+1")
+            self.assertEqual(ws["E2"].value, "'-10")
+            self.assertEqual(ws["F2"].value, "'@SUM(A1)")
+            self.assertEqual(ws["F3"].value, 42)
+
 
 if __name__ == "__main__":
     unittest.main()

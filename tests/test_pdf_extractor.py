@@ -126,6 +126,44 @@ class PdfBundleExtractorTests(unittest.TestCase):
             self.assertEqual(cap_code, 2)
             self.assertEqual(json.loads(cap_buf.getvalue())["status"], "UNAVAILABLE")
 
+    def test_unavailable_payload_checks_pikepdf_spec_and_cli_passes_double_dash(self) -> None:
+        empty_backends = {
+            "pdfplumber": False,
+            "pypdf": False,
+            "pikepdf+pdftotext": False,
+            "pdftotext": False,
+        }
+        with mock.patch.object(EXTRACTOR.importlib.util, "find_spec", return_value=object()):
+            payload_with_pikepdf = EXTRACTOR._unavailable_payload(empty_backends)
+        self.assertNotIn("pikepdf", payload_with_pikepdf["missing"])
+        self.assertIn("pdftotext", payload_with_pikepdf["missing"])
+
+        with mock.patch.object(EXTRACTOR.importlib.util, "find_spec", return_value=None):
+            payload_without_pikepdf = EXTRACTOR._unavailable_payload(empty_backends)
+        self.assertIn("pikepdf", payload_without_pikepdf["missing"])
+
+        captured: list[list[str]] = []
+
+        def fake_run(cmd: list[str], **kwargs):
+            captured.append(list(cmd))
+            if cmd[0] == "pdftotext":
+                return mock.Mock(returncode=0, stdout="Ref ABC-000123\x0c", stderr="")
+            return mock.Mock(returncode=0, stdout="Pages:          1\nTitle:          Test\n", stderr="")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dash_pdf = Path(tmp) / "-leading-dash.pdf"
+            dash_pdf.write_bytes(build_minimal_pdf(["Ref ABC-000123"]))
+            with (
+                mock.patch.object(EXTRACTOR.shutil, "which", return_value="/usr/bin/tool"),
+                mock.patch.object(EXTRACTOR.subprocess, "run", side_effect=fake_run),
+            ):
+                pages, meta, count = EXTRACTOR._extract_with_pdftotext(dash_pdf, None)
+        self.assertEqual(count, 1)
+        self.assertEqual(meta["Title"], "Test")
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(captured[0][captured[0].index("--") + 1], str(dash_pdf))
+        self.assertEqual(captured[1][captured[1].index("--") + 1], str(dash_pdf))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,7 @@ import unittest
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from layout import PLUGIN
 
@@ -71,6 +72,15 @@ class EvidenceDocxBuilderTests(unittest.TestCase):
             out = Path(tmp) / "bad.docx"
             with self.assertRaises(ValueError):
                 BUILDER.build_docx({"title": "", "tables": []}, out)
+
+    def test_atomic_write_leaves_no_partial_output_or_temp_file_on_xml_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "broken.docx"
+            with mock.patch.object(BUILDER.ET, "fromstring", side_effect=ET.ParseError("malformed")):
+                with self.assertRaises(ET.ParseError):
+                    BUILDER.build_docx(self.sample_spec(), out)
+            self.assertFalse(out.exists())
+            self.assertEqual(list(Path(tmp).glob(".tmp-*.docx")), [])
 
 
 if __name__ == "__main__":
