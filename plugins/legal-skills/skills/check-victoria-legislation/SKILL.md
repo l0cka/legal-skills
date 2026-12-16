@@ -1,6 +1,6 @@
 ---
 name: check-victoria-legislation
-description: Verify Victorian legislation at the official Victorian legislation publisher - in force, version on a date, citation match. Use for Victorian law. For Commonwealth law use `$check-commonwealth-legislation`.
+description: Verify Victorian legislation on legislation.vic.gov.au (status, date version, text match). For Commonwealth law use `$check-commonwealth-legislation`.
 ---
 
 # Check Victoria Legislation
@@ -37,6 +37,18 @@ For Commonwealth law use `$check-commonwealth-legislation`.
 2. Resolve identity.
    - Search `legislation.vic.gov.au` and identify one official title and
      legislation type. Treat multiple plausible titles as ambiguous.
+   <!-- ai-tool:code -->
+   - When command execution is available and the slug is known, build official
+     navigation URLs offline with:
+
+     ```bash
+     python3 <skill-root>/scripts/vic_lookup.py urls <slug> --kind acts|statutory-rules [--version NNN]
+     ```
+
+     Resolve `<skill-root>` as the directory containing this `SKILL.md`. Do not
+     cite a generated URL as a source used unless it resolved and was actually
+     inspected.
+   <!-- /ai-tool:code -->
 3. Select the point-in-time version.
    - Select the official authorised version covering the requested date.
    - Record its version number or effective date range, the title's present
@@ -87,3 +99,14 @@ Return `NOT VERIFIED` instead of guessing when the title or type is ambiguous,
 the requested date cannot be tied to a displayed authorised version, the
 official publisher is unavailable, or a relevant commencement, amendment or
 currency issue cannot be resolved. Case law is outside scope.
+
+## AI-tool mode
+
+Use this section when the host cannot run code. The AI-tool bundle ships this
+section and leaves the code steps out; hosts that can run code ignore it.
+General rules: [AI-tool mode](../../references/ai-tool-mode.md).
+
+Inspect `legislation.vic.gov.au` directly or ask the user to supply the
+official title, version history and status text. If no official page can be
+opened, return `NOT VERIFIED` with the exact manual lookup steps and never
+guess an authorised version number or status.

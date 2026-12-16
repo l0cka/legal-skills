@@ -65,6 +65,13 @@ class GettingStartedTests(unittest.TestCase):
         self.assertIn("skill-map.md", body("help"))
         self.assertIn("never name a skill that is not in it", body("help"))
 
+    def test_preflight_filing_chains_checks_without_clearing_filing(self) -> None:
+        text = body("preflight-filing")
+        for skill in ("check-court-ai-protocol", "check-citations", "format-aglc4-citations"):
+            self.assertIn(f"`${skill}`", text)
+        self.assertIn("never clear a filing", text)
+        self.assertIn("never sample citations", text)
+
 
 if __name__ == "__main__":
     unittest.main()

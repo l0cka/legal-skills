@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Legal Skills for a practice. Asks role, jurisdictions and practice areas, drafts the profiles those areas need from the starter profiles, and saves them where you choose. Run by typing it; never approves a profile.
+description: Set up Legal Skills for a practice: asks role, jurisdictions and areas, drafts needed profiles from starters, and saves where chosen. Run by typing it; never approves a profile.
 disable-model-invocation: true
 ---
 
@@ -17,9 +17,11 @@ files in a folder the user names. It runs only when the user types it. Use
 `$help` to see what the plugin covers and `$start` to work on a matter.
 
 Read [../../references/profile-guide.md](../../references/profile-guide.md)
-before asking anything. It governs where profiles live, what happens without
-one and who may approve one. Each area's schema and `configure-*` skill
-govern the profile's content; this skill only sequences them.
+and [../../references/practice-context-schema.md](../../references/practice-context-schema.md)
+before asking anything. They govern unified vs per-area profiles, where
+profiles live, what happens without one and who may approve one. Each area's
+schema and `configure-*` skill govern area-specific content; this skill only
+sequences them.
 
 ## Workflow
 
@@ -29,6 +31,9 @@ govern the profile's content; this skill only sequences them.
    - the Australian jurisdictions the practice works in;
    - the practice areas they want to use, offering the list in
      [../../references/skill-map.md](../../references/skill-map.md);
+   - profile layout preference: one unified `practice-context-v1.md` file
+     (recommended when using two or more areas) or separate per-area profile
+     files;
    - where profiles should be kept: a folder path the assistant can write to,
      or `no files` to have each draft shown for copying instead.
    Accept `unknown` for any answer. Do not ask for client names, matter facts
@@ -55,11 +60,15 @@ govern the profile's content; this skill only sequences them.
 3. Show the plan: the profiles to draft, in the order above, and the areas
    that need none. Ask the user to confirm or drop items before drafting.
 4. For each confirmed profile, run its `configure-*` skill starting from the
-   matching starter in `starter-profiles.md`. Replace every example value
-   with the user's fact or `unknown`; never carry an example value into the
-   draft. Ask only the questions that skill needs and the user has not
-   already answered. Keep the status `draft` and leave approval fields blank
-   unless the user, holding the authority, states their role and the date.
+   matching starter in `starter-profiles.md`. When drafting a unified
+   `practice-context-v1.md`, populate the shared `profile` and `practice`
+   blocks once from [practice-context-schema.md](../../references/practice-context-schema.md)
+   and embed each confirmed area's section under `areas:` through that area's
+   `configure-*` skill. Replace every example value with the user's fact or
+   `unknown`; never carry an example value into the draft. Ask only the
+   questions that skill needs and the user has not already answered. Keep the
+   status `draft` and leave approval fields blank unless the user, holding the
+   authority, states their role and the date.
 5. Save, if a folder was given.
    - List the file names first, one per profile with the version in the name
      (for example `employment-profile-v1.md`), and wait for the user to

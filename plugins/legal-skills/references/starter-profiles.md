@@ -9,6 +9,136 @@ each value with the organisation's own fact, or write `unknown`. Approval
 fields are blank on purpose: only an authorised person can complete them.
 The schema named under each heading remains the authority for the fields.
 
+## Unified practice context starters
+
+Schema: [practice-context-schema.md](practice-context-schema.md). Entry point:
+`$setup` (delegates each area block to its owning `configure-*` skill). Use one
+of these three fictional starting points when you want a single
+`practice-context-v1.md` file across multiple practice areas.
+
+### Example A: Australian commercial and litigation law firm
+
+```yaml
+profile:
+  identifier: example-aus-law-firm
+  version: 1
+  status: draft
+  as_at: 2026-12-04
+  approved_by:
+  approved_date:
+  review_due: 2027-06-04
+
+practice:
+  role: law-firm
+  entity_name: EXAMPLE Harbour & Yarra Legal Pty Ltd
+  entity_type: incorporated-legal-practice
+  abn_acn: unknown
+  listed_or_regulated: none
+  jurisdictions: [Cth, NSW, VIC, QLD]
+  default_governing_law: New South Wales
+  primary_forums:
+    - Federal Court of Australia
+    - Supreme Court of NSW
+    - Supreme Court of Victoria
+  registry_holiday_table: nsw
+  responsible_lawyer: EXAMPLE - Practice Group Partner
+  confirmer: EXAMPLE - Supervising Litigation Partner
+  diary_system: EXAMPLE - Practice Management Court Diary
+  house_style: Australian spelling; AGLC4 footnotes; numbered clauses
+
+areas:
+  deadlines:
+    matter_types: [commercial disputes, corporate litigation, regulatory responses]
+    verification_posture: per-matter
+  contract_review:
+    default_side: unknown
+    playbook_ref: unknown
+  aml_ctf:
+    enrolment_status: unknown
+    compliance_officer_role: EXAMPLE - Risk & Compliance Partner
+```
+
+### Example B: Australian in-house legal team
+
+```yaml
+profile:
+  identifier: example-aus-inhouse-team
+  version: 1
+  status: draft
+  as_at: 2026-12-04
+  approved_by:
+  approved_date:
+  review_due: 2027-06-04
+
+practice:
+  role: in-house
+  entity_name: EXAMPLE Southern Cross Tech Pty Ltd
+  entity_type: proprietary-company
+  abn_acn: unknown
+  listed_or_regulated: unknown
+  jurisdictions: [Cth, NSW, VIC]
+  default_governing_law: Victoria
+  primary_forums:
+    - Federal Court of Australia
+    - Supreme Court of Victoria
+  registry_holiday_table: vic
+  responsible_lawyer: EXAMPLE - General Counsel
+  confirmer: EXAMPLE - General Counsel
+  diary_system: EXAMPLE - Legal Matter & Compliance Register
+  house_style: Australian spelling; plain commercial English; defined terms capitalised
+
+areas:
+  drafting:
+    commercial_perimeter: B2B SaaS and services agreements; supplier and customer side
+  contract_review:
+    approval_thresholds: unknown
+  employment:
+    national_system_employer: "yes; basis claimed: trading corporation"
+    small_business_employer: unknown
+  corporations_governance:
+    governing_documents: unknown
+  ai_governance:
+    ai_register_ref: unknown
+```
+
+### Example C: Sole practitioner or boutique practice
+
+```yaml
+profile:
+  identifier: example-aus-sole-practitioner
+  version: 1
+  status: draft
+  as_at: 2026-12-04
+  approved_by:
+  approved_date:
+  review_due: 2027-06-04
+
+practice:
+  role: sole-practitioner
+  entity_name: EXAMPLE Riverbank Legal
+  entity_type: sole-trader
+  abn_acn: unknown
+  listed_or_regulated: none
+  jurisdictions: [Cth, QLD]
+  default_governing_law: Queensland
+  primary_forums:
+    - Supreme Court of Queensland
+    - District Court of Queensland
+    - QCAT
+  registry_holiday_table: qld
+  responsible_lawyer: EXAMPLE - Principal Solicitor
+  confirmer: EXAMPLE - Principal Solicitor
+  diary_system: EXAMPLE - Practice Diary of Record
+  house_style: Australian spelling; plain English; AGLC4 for court filings
+
+areas:
+  deadlines:
+    matter_types: [commercial disputes, debt recovery, tribunal review]
+    verification_posture: per-matter
+  drafting:
+    commercial_perimeter: NDAs and small-business commercial agreements
+```
+
 ## Litigation deadlines
 
 Schema: [deadline-profile-schema.md](deadline-profile-schema.md). Skill:

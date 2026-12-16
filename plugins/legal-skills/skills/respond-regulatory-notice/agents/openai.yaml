@@ -1,0 +1,4 @@
+interface:
+  display_name: "Respond to Regulatory Notice"
+  short_description: "Triage an ASIC, ACCC, ATO, OAIC, FWO compulsory notice or subpoena"
+  default_prompt: "Use $respond-regulatory-notice to triage this Australian regulatory notice, map secrecy and LPP holds, and prepare a lawyer-review response plan."

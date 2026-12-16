@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify SA Judgment"
+  short_description: "Confirm a South Australian court or tribunal citation at courts.sa.gov.au"
+  default_prompt: "Use $verify-sa-judgment to confirm this South Australian citation exists at courts.sa.gov.au and record its provenance."
