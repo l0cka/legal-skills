@@ -30,6 +30,16 @@ For an index use `$build-document-index`.
    - Inventory every supplied file with a stable source ID, title, date as
      recorded, document type and readability status.
    - State that the output covers only the supplied and readable documents.
+   <!-- ai-tool:code -->
+   - When supplied files are PDFs and command execution is available, extract
+     page-indexed text, metadata, SHA-256 and Bates/exhibit IDs offline before
+     populating the source review table (optional `pdfplumber`/`pypdf`/
+     `pikepdf`/`pdftotext`; fails closed with `UNAVAILABLE` if absent):
+
+     ```bash
+     python3 <skill-root>/scripts/extract_pdf_bundle.py <pdf_or_dir>... --output bundle.json [--max-pages N]
+     ```
+   <!-- /ai-tool:code -->
 2. Build the source review table.
    - Use the runtime's native review-table or structured document-review feature
      when available. Do not replace an available native table with prose.
@@ -74,6 +84,44 @@ For an index use `$build-document-index`.
      and conflict, qualification or gap.
    - Mark the document `DRAFT - HUMAN REVIEW REQUIRED`. Use reviewer names,
      firm branding or matter identifiers only when supplied or approved.
+   <!-- ai-tool:code -->
+   - When command execution is available and no custom Word template is
+     supplied, generate the formatted A4 `.docx` deterministically with the
+     zero-dependency stdlib helper (accepts `--input <file.json>` or JSON on
+     stdin; pass `--force` only with user confirmation to overwrite):
+
+     ```bash
+     python3 <skill-root>/scripts/build_evidence_docx.py --input chronology.json --output <destination.docx>
+     ```
+
+     Input JSON shape:
+
+     ```json
+     {
+       "title": "Evidence Chronology",
+       "matter_label": "<matter>",
+       "orientation": "landscape",
+       "scope": "<supplied-source boundary>",
+       "tables": [{"heading": "Chronology", "columns": ["Event ID", "..."], "rows": [["E-001", "..."]]}],
+       "sections": [{"heading": "Evidence gaps", "items": ["..."]}]
+     }
+     ```
+
+     Optional keys: `status_banner` (defaults to `DRAFT - HUMAN REVIEW REQUIRED`),
+     `generated_on` (`YYYY-MM-DD`), and `sections[].text` (alternative to `items`).
+     Resolve `<skill-root>` as the directory containing this `SKILL.md`. It
+     creates a new `.docx` with repeating table headers, non-splitting rows
+     and a `DRAFT - HUMAN REVIEW REQUIRED` header/footer, refuses to overwrite
+     existing files without `--force`, and re-parses the written XML.
+   - When the user also requests a companion Excel schedule alongside (never
+     in place of) the `.docx`, generate a formatted two-sheet `.xlsx` workbook
+     (accepts `--input <file.json>` or stdin with the same payload keys;
+     optional `openpyxl`, fails closed with `UNAVAILABLE` if absent):
+
+     ```bash
+     python3 <skill-root>/scripts/build_schedule_xlsx.py --kind chronology --input chronology.json --output <destination.xlsx> [--force]
+     ```
+   <!-- /ai-tool:code -->
 6. Check traceability, document integrity and gaps.
    - Confirm that every material chronology row points to at least one source
      row and usable pinpoint or an express pinpoint limitation.
@@ -85,6 +133,15 @@ For an index use `$build-document-index`.
      preview or rendering capability when available and inspect every page for
      clipped text, broken tables and unreadable pinpoints. If visual inspection
      is unavailable, state that limitation in the document and result status.
+   <!-- ai-tool:code -->
+   - For offline visual QA when LibreOffice (`soffice`) and Poppler (`pdftoppm`
+     or `pdf2image`) are installed, render each page to PNG and inspect the
+     images (fails closed with `UNAVAILABLE` if absent):
+
+     ```bash
+     python3 <skill-root>/scripts/render_docx_preview.py --input <destination.docx> --output-dir <preview-dir> [--dpi 150] [--max-pages 20]
+     ```
+   <!-- /ai-tool:code -->
 
 ## Court use
 
@@ -134,3 +191,13 @@ and readable source set. Do not alter, send, file, publish or disclose source
 documents or the chronology without separate human authorisation. Do not
 substitute Markdown, PDF, a spreadsheet or prose-only output for the required
 `.docx` chronology.
+
+## AI-tool mode
+
+Use this section when the host cannot run code. The AI-tool bundle ships this
+section and leaves the code steps out; hosts that can run code ignore it.
+General rules: [AI-tool mode](../../references/ai-tool-mode.md).
+
+Use the host's native Word document export or return `NOT READY` if the host
+cannot produce a valid `.docx`. Never substitute prose or Markdown for the
+required `.docx` chronology.

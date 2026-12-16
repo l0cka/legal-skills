@@ -65,6 +65,76 @@ def table_path(tables_dir: Path, kind: str, table_id: object) -> Path:
     return tables_dir / kind / f"{table_id}.json"
 
 
+def _candidate_table_roots(tables_dir: Path | None) -> list[Path]:
+    if tables_dir is not None:
+        return [tables_dir]
+    script_path = Path(__file__).resolve()
+    candidates: list[Path] = []
+    if len(script_path.parents) > 3:
+        candidates.append(script_path.parents[3] / "references")
+        candidates.append(script_path.parents[3] / "references" / "rules")
+    if len(script_path.parents) > 2:
+        candidates.append(script_path.parents[2] / "references")
+        candidates.append(script_path.parents[2] / "references" / "rules")
+    cwd = Path.cwd()
+    candidates.extend(
+        [
+            cwd / "references",
+            cwd / "references" / "rules",
+            script_path.parent,
+            cwd,
+        ]
+    )
+    seen: set[Path] = set()
+    ordered: list[Path] = []
+    for root in candidates:
+        if root not in seen:
+            seen.add(root)
+            ordered.append(root)
+    return ordered
+
+
+def _load_matching_table(root: Path, kind: str, table_id: str) -> dict | None:
+    nested = root / kind / f"{table_id}.json"
+    if nested.is_file():
+        return load_json(nested, f"{kind} table")
+    if kind == "computation-rules":
+        rules_sub = root / "rules" / f"{table_id}.json"
+        if rules_sub.is_file():
+            return load_json(rules_sub, "computation-rule table")
+    flat = root / f"{table_id}.json"
+    if flat.is_file():
+        data = load_json(flat, f"{kind} table")
+        if kind == "computation-rules" and "period_rules" in data:
+            return data
+        if kind == "holidays" and "holidays" in data:
+            return data
+    if kind == "holidays":
+        prefixed = root / f"holidays-{table_id}.json"
+        if prefixed.is_file():
+            return load_json(prefixed, "holiday table")
+        bundle = root / "holidays.json"
+        if bundle.is_file():
+            data = load_json(bundle, "holiday table")
+            if data.get("table_id") == table_id and "holidays" in data:
+                return data
+            if isinstance(data.get(table_id), dict) and "holidays" in data[table_id]:
+                return data[table_id]
+    return None
+
+
+def resolve_table(tables_dir: Path | None, kind: str, table_id: object, label: str) -> dict:
+    if not isinstance(table_id, str) or not SLUG.fullmatch(table_id):
+        raise ValueError(f"{kind} id must be a lowercase hyphenated slug, got {table_id!r}")
+    roots = _candidate_table_roots(tables_dir)
+    for root in roots:
+        found = _load_matching_table(root, kind, table_id)
+        if found is not None:
+            return found
+    expected = table_path(roots[0], kind, table_id)
+    raise ValueError(f"{label} not found: {expected}")
+
+
 def parse_date(value: str, label: str) -> dt.date:
     try:
         return dt.date.fromisoformat(value)
@@ -193,14 +263,12 @@ def counted_day_deadline(
     return date
 
 
-def compute(request: dict, tables_dir: Path) -> dict:
+def compute(request: dict, tables_dir: Path | None = None) -> dict:
     for key in ("table_id", "period_rule_id", "trigger_date"):
         if not request.get(key):
             raise ValueError(f"request is missing required field {key!r}")
 
-    table = load_json(
-        table_path(tables_dir, "computation-rules", request["table_id"]), "computation-rule table"
-    )
+    table = resolve_table(tables_dir, "computation-rules", request["table_id"], "computation-rule table")
     trigger = parse_date(request["trigger_date"], "trigger_date")
 
     rules = {rule["id"]: rule for rule in table.get("period_rules", [])}
@@ -271,8 +339,8 @@ def compute(request: dict, tables_dir: Path) -> dict:
                         "this forum has no fixed holiday table; the request must name the "
                         "holiday_table of the registry where the act is to be done"
                     )
-            holiday_path = table_path(tables_dir, "holidays", holiday_id)
-            holiday_table = HolidayTable(load_json(holiday_path, "holiday table"))
+            holiday_data = resolve_table(tables_dir, "holidays", holiday_id, "holiday table")
+            holiday_table = HolidayTable(holiday_data)
             warnings.extend(holiday_table.caveats)
 
         if unit == "business_days":
@@ -315,8 +383,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path, help="request JSON file (default: stdin)")
     parser.add_argument(
         "--tables-dir",
+        "--tables",
+        dest="tables_dir",
         type=Path,
-        default=DEFAULT_TABLES_DIR,
+        default=None,
         help="references directory holding computation-rules/ and holidays/",
     )
     args = parser.parse_args(argv)
