@@ -94,12 +94,13 @@ skill has one, rejects `TODO` or `TBD` placeholders, and fails when
 
 ## 5. Add evals and tests
 
-Add synthetic evals at `plugins/legal-skills/evals/<area>-<case>/case.yaml`
+Add synthetic evals at `evals/legal-skills/<area>-<case>/case.yaml`
 covering the core deliverable and decisive missing-input or
 unsupported-approval cases. Keep each case in that one file, with the prompt
-under `execution.prompt` and the graders inline under `graders:`, because the
-plugin directory holds every version of a plugin with more than 512 files for
-manual review. Copy an existing case as a template. Never use client or matter data. Add the skill to its area's entry in
+under `execution.prompt` and the graders inline under `graders:`. Evals sit
+outside `plugins/legal-skills/` so the shipped plugin stays well below the
+plugin directory's 512-file manual-review threshold; use
+`scripts/run_plugin_evals.py` to stage and run them with `claude plugin eval`. Copy an existing case as a template. Never use client or matter data. Add the skill to its area's entry in
 `tests/test_plugin_structure.py`, and put legal invariants in the area's test
 file (`tests/test_<area>.py`, using `tests/layout.py`).
 

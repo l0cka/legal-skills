@@ -9,5 +9,6 @@ build/
 
 # Local session state
 .claude/
+evals/*/results/
 plugins/*/evals/results/
 benchmarks/results/

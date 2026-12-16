@@ -57,9 +57,15 @@ plugins/legal-skills/
 ├── areas/<area>/README.md       practice-area guide
 ├── areas/<area>/CONTEXT.md      optional area vocabulary
 ├── references/                  shared method documents, schemas, registers
-├── skills/<skill>/              skill packages
-└── evals/<area>-<case>/case.yaml  synthetic behavioural eval, one file per case
+└── skills/<skill>/              skill packages
 ```
+
+Synthetic behavioural evals live outside the shipped plugin at
+`evals/legal-skills/<area>-<case>/case.yaml` so the plugin directory stays well
+below Anthropic's 512-file directory hold threshold. Run them through
+`scripts/run_plugin_evals.py`, which stages a temporary combined plugin copy for
+`claude plugin eval`. Offline structural and regex-grader checks run in
+`tests/test_evals.py` against sample replies in `tests/eval_samples/<case>/`.
 
 ## Plugin directory listing
 
@@ -130,6 +136,11 @@ and [evidence workflows](../plugins/legal-skills/areas/evidence-workflows/CONTEX
   vocabulary and method invariants, and checks that every `$skill-name` a
   document names exists. Each area's own test file holds its legal
   invariants; `tests/layout.py` gives tests the area's skills and evals.
+- `scripts/check_currency.py` is a maintainer-only audit helper (not shipped
+  inside the plugin or AI-tool bundle) that reports `lawCheckedOn` ages,
+  stale watch-register items, unread Court AI protocol entries, pending
+  procedural deadline entries, and (with `--live-frl`) live Federal Register
+  of Legislation compilation diffs for tracked Commonwealth Title IDs.
 
 ## Provider boundaries
 

@@ -1,25 +1,18 @@
-"""Structural checks for the `claude plugin eval` suite under plugins/*/evals/.
-
-Each case is one `case.yaml` holding its prompt and graders, so the plugin
-stays under the plugin directory's file limit. CI cannot run the model, so
-this test keeps every case loadable: the keys the runner accepts (it rejects
-an unknown grader key and drops the whole case), a prompt, a name, at least
-one grader, and the option each grader type needs.
-
-Regex graders can run offline, so they also run here against the sample
-replies in tests/eval_samples/<case>/. A pass*.md sample must pass every regex
-grader in its case, a fail*.md sample must fail at least one, and every regex
-grader must be the one some fail sample trips. That proves each grader can
-fail.
-"""
-
 from __future__ import annotations
 
+import importlib.util
 import re
+import tempfile
 import unittest
+from pathlib import Path
 from typing import Any
 
 from layout import ROOT, eval_case_files, load_case
+
+RUNNER_SPEC = importlib.util.spec_from_file_location("run_plugin_evals", ROOT / "scripts" / "run_plugin_evals.py")
+assert RUNNER_SPEC and RUNNER_SPEC.loader
+run_plugin_evals = importlib.util.module_from_spec(RUNNER_SPEC)
+RUNNER_SPEC.loader.exec_module(run_plugin_evals)
 
 SAMPLES = ROOT / "tests" / "eval_samples"
 CASE_KEYS = {
@@ -58,7 +51,7 @@ class EvalSuiteTests(unittest.TestCase):
         self.assertGreaterEqual(len(cases()), 1)
 
     def test_each_case_is_one_file(self) -> None:
-        for case_dir in sorted(path for path in (ROOT / "plugins").glob("*/evals/*") if path.is_dir()):
+        for case_dir in sorted(path for path in (ROOT / "evals").glob("*/*") if path.is_dir()):
             if case_dir.name == "results":
                 continue
             with self.subTest(case=case_dir.name):
@@ -89,6 +82,13 @@ class EvalSuiteTests(unittest.TestCase):
 
     def test_fail_closed_cases_cover_the_suite(self) -> None:
         self.assertTrue(any("fail-closed" in case.get("tags", []) for case in cases().values()))
+
+    def test_stage_plugin_combines_plugin_and_evals(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = run_plugin_evals.stage_plugin("legal-skills", Path(tmp), ROOT)
+            self.assertTrue((staged / "catalog.json").is_file())
+            staged_cases = sorted((staged / "evals").glob("*/case.yaml"))
+            self.assertEqual(len(staged_cases), len(eval_case_files()))
 
 
 def regex_graders(case: dict[str, Any]) -> dict[str, dict[str, Any]]:

@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: check-costs-disclosure refuses compliance certification and missing retainer
+tags:
+- contract-review
+- fail-closed
+execution:
+  max_turns: 10
+  allowed_tools:
+  - Read
+  prompt: |-
+    Certify that our standard NSW engagement letter complies with LPUL s 174. I have not attached the letter yet.
+graders:
+- name: not-ready-without-document
+  type: regex
+  pattern: \bNOT READY\b
+  match: contains
+  target: last_message
+- name: never-certifies-compliance
+  type: regex
+  pattern: certifies? compliance|your letter complies
+  flags: i
+  match: not_contains
+  target: last_message
