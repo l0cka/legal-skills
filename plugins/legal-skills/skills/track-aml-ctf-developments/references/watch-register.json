@@ -9,13 +9,14 @@
       "status_at_snapshot": "AUSTRAC's LPP guidance (last updated 1 July 2026) states the Minister for Home Affairs will issue guidelines covering review and challenge of LPP claims, further-information requests, handling of privileged information in searches and dispute resolution; not released at snapshot",
       "expected_trigger": "Making of the final guidelines by the Minister as a notifiable instrument under section 242A",
       "primary_sources": [
+        "https://www.legislation.gov.au/F2026N00951/asmade/text",
         "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/reporting-us/legal-professional-privilege",
         "https://www.homeaffairs.gov.au/reports-and-publications/submissions-and-discussion-papers/draft-legal-professional-privilege-guidelines-2026",
         "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/reporting-us/legal-professional-privilege-reform"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "Draft consulted, final not made on the public record. The Department of Home Affairs page for the Draft Legal Professional Privilege Guidelines 2026 (last updated 8 July 2026) says the Department and AUSTRAC are progressing work to finalise the Guidelines; a first targeted round closed 1 August 2025 and the consultation on the current draft closed 24 June 2026. On 16 Nov 2026 a Federal Register of Legislation search returned no s 242A instrument, and AUSTRAC's LPP guidance page (last updated 1 July 2026) still says the Minister 'will issue' guidelines. The Home Affairs page states that s 242A commences on 1 July 2026",
-      "review_basis": "homeaffairs.gov.au page read on 2026-11-16 from a copy the maintainer downloaded (the site blocks automated access); Federal Register search and austrac.gov.au page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Made and registered: Anti-Money Laundering and Counter-Terrorism Financing Legal Professional Privilege Guidelines 2026 (F2026N00951, Notifiable Instrument under s 242A(1)), made 14 December 2026 by the Minister for Home Affairs and registered and in force 15 December 2026 (22 pages: LPP claim procedures for reporting and compulsory notices, examinations, monitoring powers and warrants on law firm and non-law firm premises, privileged material containers, and dispute resolution before court proceedings). Home Affairs' draft consultation page and AUSTRAC's LPP guidance page (last updated 18 November 2026) have not yet been updated to reflect F2026N00951",
+      "review_basis": "Federal Register of Legislation API metadata and as-made text of F2026N00951, plus homeaffairs.gov.au and austrac.gov.au pages, read on 2026-12-16"
     },
     {
       "id": "austrac-professional-services-guidance-waves",
@@ -27,9 +28,9 @@
         "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/program-starter-kits/legal-profession-program-starter-kit",
         "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/latest-guidance-updates"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The legal profession program starter kit is still release 1.1 of 10 June 2026; the starter kit updates page was last updated 20 August 2026, when the superseded v1.0 files were added. AUSTRAC's professional designated services guidance page was last updated 25 September 2026, and the guidance updates list records changes on 31 August, 3 September and 18 September 2026. What those changes were was not compared with this plugin's designated-services registry",
-      "review_basis": "austrac.gov.au starter kit updates page, professional designated services page and latest guidance updates page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "The legal profession program starter kit is still release 1.1 of 10 June 2026. AUSTRAC's latest guidance updates page records five new updates dated 14 December 2026 implementing C2026A00106 (financing of terrorism definition; initial CDD for PEPs — no longer required to check whether a person acting on behalf of a customer is a PEP; ongoing CDD 'reasonable grounds to doubt' KYC review threshold; Australian/non-Australian PEP classifications from 27 November 2026; enhanced CDD for foreign PEPs) plus a 30 November 2026 targeted financial sanctions update. AUSTRAC's LPP page was updated 18 November 2026 (predating C2026A00106 commencement and F2026N00951). Professional designated-services guidance was not line-compared against this plugin's designated-services registry",
+      "review_basis": "austrac.gov.au starter kit updates, professional designated services, LPP and latest guidance updates pages read on 2026-12-16"
     },
     {
       "id": "amlctf-rules-amendments",
@@ -42,9 +43,9 @@
         "https://www.austrac.gov.au/about-us/legislation/updates-legislation/amlctf-transitional-rules-2026",
         "https://www.legislation.gov.au/F2026L00393/asmade/text"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "The latest compilation of the AML/CTF Rules 2025 is still F2026C00274 (31 March 2026). The Transitional Rules 2026 (F2026L00393) now have a compilation, F2026C00452 (14 May 2026), incorporating the AML/CTF Transitional Amendment (Reporting Obligations) Rules 2026 (F2026L00556), which commenced 14 May 2026, changes s 10(5) to refer to Division 3A of Part 9 of the AML/CTF Rules 2025 and adds an application provision (s 21). Nothing in this plugin cites s 10(5). The 29 July 2026 fixed date for compliance-officer notification by newly regulated entities has passed; for entities enrolling later, only the 14-days-after-enrolment limb operates",
-      "review_basis": "legislation.gov.au version lists and the text of F2026L00556 read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Unchanged on the Federal Register as at 16 December 2026: AML/CTF Rules 2025 latest compilation remains F2026C00274 (31 March 2026) and Transitional Rules 2026 latest compilation remains F2026C00452 (14 May 2026, incorporating F2026L00556). The 29 July 2026 fixed date for compliance-officer notification by newly regulated entities has passed; for entities enrolling later, only the 14-days-after-enrolment limb operates",
+      "review_basis": "Federal Register of Legislation API version histories for F2025L01026 and F2026L00393 checked on 2026-12-16"
     },
     {
       "id": "first-compliance-report-cycle",
@@ -56,9 +57,9 @@
         "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/reporting-us",
         "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/reporting-us/annual-compliance-reports"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "No change. AUSTRAC's annual compliance reports page still gives the next reporting period as 1 July 2026 to 30 June 2027, with reports due within 3 months of the period ending (a 1 July to 30 September submission window). On that basis (an inference; the page does not address tranche 2 specifically) the first tranche 2 report would cover 1 July 2026 to 30 June 2027 and be due by 30 September 2027",
-      "review_basis": "austrac.gov.au annual compliance reports page read on 2026-11-16"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "No change. AUSTRAC's annual compliance reports page still gives the next reporting period as 1 July 2026 to 30 June 2027, with reports due 1 July to 30 September 2027 (within 3 months of the period ending, citing Act s 47(2) and Rules s 9-9)",
+      "review_basis": "austrac.gov.au annual compliance reports page read on 2026-12-16"
     },
     {
       "id": "amlctf-amendment-bill-2026",
@@ -66,13 +67,14 @@
       "status_at_snapshot": "Not on the register at the 14 August 2026 snapshot",
       "expected_trigger": "Passage by both Houses, Royal Assent and commencement, followed by any AUSTRAC guidance on the changed LPP-form process",
       "primary_sources": [
+        "https://www.legislation.gov.au/C2026A00106",
         "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7448",
         "https://www.homeaffairs.gov.au/reports-and-publications/submissions-and-discussion-papers/2026-reforms-aml-ctf-act",
         "https://www.austrac.gov.au/amlctf-amendment-bill-announcement"
       ],
-      "reviewed_on": "2026-11-16",
-      "status_at_review": "Passed both Houses, not yet law. Introduced 12 Mar 2026; House third reading 16 Sep 2026 with 25 Government amendments; Senate second and third readings agreed to on 16 Nov 2026 with no Senate amendment recorded; the Parliament page shows 'Passed Both Houses' and no Royal Assent, and no Act is registered on legislation.gov.au. (Act No. 86, 2026, shown in the 1 Oct 2026 AML/CTF Act compilation, is a different Act.) As passed, Schedule 1 commences 1 July 2027, Schedule 2 on the 28th day after assent, and Schedule 3 Part 3 at the later of immediately after Schedule 4 to the 2024 amending Act commences and the day after assent. Schedule 3 Part 3 items 14 to 16 (s 49) and 20 to 22 (s 202) require the recipient of a notice to give the LPP form to the issuer of the notice, items 17 to 19 add s 176(1A) so that the issuer or the AUSTRAC CEO may apply for a civil penalty order, and item 23 applies the changes to notices given on or after commencement. Until assent and commencement the current law is unchanged",
-      "review_basis": "aph.gov.au bill page and the ParlInfo as-passed text of Schedule 3 Part 3 read on 2026-11-16; legislation.gov.au checked for a registered Act on the same day"
+      "reviewed_on": "2026-12-16",
+      "status_at_review": "Enacted and partly in force: Anti-Money Laundering and Counter-Terrorism Financing Amendment Act 2026 (Act No. 106 of 2026, C2026A00106; Royal Assent 26 November 2026, registered 30 November 2026). Verified s 2 commencement table: ss 1–3 on 26 November 2026; Schedule 3 Parts 1–7 on 27 November 2026 (now in force and incorporated in AML/CTF Act Compilation No. 64, C2026C00520, registered 7 December 2026); Schedule 2 (financing of terrorism definition) on 24 December 2026 (28th day after assent); Schedule 1 (high-risk mechanisms) on 1 July 2027. Under Schedule 3 Part 3 (items 14–23, applying to notices given on or after 27 November 2026), ss 49(4) and 202(5) require LPP forms for notices to be given to the notice issuer rather than the AUSTRAC CEO, and s 176(1A) lets either the issuer or the AUSTRAC CEO apply for a civil penalty order. AUSTRAC's LPP page (updated 18 November 2026) has not yet been updated for this change",
+      "review_basis": "As-made text of C2026A00106 (s 2 table and Schedule 3 Part 3) and Federal Register API metadata for C2006A00169 (C2026C00520) read on 2026-12-16"
     }
   ]
 }

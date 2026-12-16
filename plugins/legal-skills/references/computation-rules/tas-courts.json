@@ -6,7 +6,7 @@
     "Magistrates Court of Tasmania"
   ],
   "holiday_table": "tas",
-  "note": "Verified against legislation.tas.gov.au on 2026-08-26. The Supreme Court Rules 2000 carry their own time code in Part 4: r 47 (a period of days not expressed as clear days excludes the first day and includes the last), r 48 (the period between 23 December and 7 January is not reckoned for filing, amendment or delivery of a pleading or appearance), r 50 (periods of less than 6 days exclude Saturdays, Sundays and Court holidays) and r 51 (a period expiring on a Saturday, Sunday or Court holiday runs to the next day that is none of those). 'Court holiday' is defined by r 19 and is not the same as a public holiday; the script approximates Court holidays and registry closures with the weekend-and-public-holiday table (Hobart basis, Easter Tuesday included), and every computed date carries a warning to confirm the registry was open. Acts Interpretation Act 1931 s 29 could not be retrieved from the publisher on the checked date (the site returned 404 or 'Internal Error' for every candidate identifier) and is recorded as pending-verification; no period rule depends on it because Part 4 is self-contained. Magistrates Court (Civil Division) Rules 1998 periods are not tabled here. An entry returned to pending-verification fails closed until re-verified.",
+  "note": "Verified against legislation.tas.gov.au on 2026-08-26 (and Acts Interpretation Act 1931 s 29 verified on 2026-12-04). The Supreme Court Rules 2000 carry their own time code in Part 4: r 47 (a period of days not expressed as clear days excludes the first day and includes the last), r 48 (the period between 23 December and 7 January is not reckoned for filing, amendment or delivery of a pleading or appearance), r 50 (periods of less than 6 days exclude Saturdays, Sundays and Court holidays) and r 51 (a period expiring on a Saturday, Sunday or Court holiday runs to the next day that is none of those). 'Court holiday' is defined by r 19 and is not the same as a public holiday; the script approximates Court holidays and registry closures with the weekend-and-public-holiday table (Hobart basis, Easter Tuesday included), and every computed date carries a warning to confirm the registry was open. Acts Interpretation Act 1931 s 29 is verified for statutory periods outside Part 4 (noting s 29(3) excluded days cover Sundays and statutory/public holidays, not Saturdays, while s 29(4) rolls filing or registration over on any day the office is not open). Magistrates Court (Civil Division) Rules 1998 periods are not tabled here. An entry returned to pending-verification fails closed until re-verified.",
   "computation_provisions": [
     {
       "id": "tas-scr-pt4-time",
@@ -49,14 +49,13 @@
       "id": "tas-aia-s29",
       "citation": "Acts Interpretation Act 1931 (Tas) s 29",
       "role": "time_computation_and_rollover",
-      "summary": "Reckoning of time under the Act (period dating from a day excludes that day; a period expiring on a Saturday, Sunday or holiday runs to the next day that is not) — routing lead only; the section number, text and its application to the Supreme Court Rules 2000 have not been verified against the publisher.",
-      "source_url": "https://www.legislation.tas.gov.au/browse/inforce/act/a",
+      "summary": "Reckoning of time: a period dated from a given day, act or event excludes that day (s 29(1)); clear days or 'at least' days exclude both endpoints (s 29(2)); where the time or endpoint falls on an excluded day — defined as a Sunday, a statutory holiday under the Statutory Holidays Act 2000, or a relevant public holiday (NOT Saturday) — forward periods move to the next non-excluded day and backward periods to the preceding non-excluded day (s 29(3)); for filing or registration of a document, if the last day falls on a day the office is not open, it may be done on the next day the office is open (s 29(4)); for periods not exceeding 6 days, excluded days are not reckoned (s 29(6)).",
+      "source_url": "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1931-059",
       "evidence": {
-        "state": "pending-verification",
-        "checked": "2026-08-26",
-        "method": "Retrieval attempted on the checked date; legislation.tas.gov.au returned HTTP 404 for the expected identifier and 'Internal Error' for the alternatives, so the text was not read. No period rule in this table applies this provision.",
-        "version": "not retrieved",
-        "note": "legislation.tas.gov.au returned 404 or Internal Error for every candidate identifier on 2026-08-26; the text was not read. No shipped Tasmanian period rule relies on this provision (Supreme Court Rules 2000 Part 4 is self-contained), so computation is unaffected. Re-verify when the publisher is stable."
+        "state": "verified",
+        "checked": "2026-12-04",
+        "method": "Plain HTTP fetch of the official current in-force HTML reprint (view/whole/html/inforce/current/act-1931-059); s 29(1)-(6) read in full. No shipped Supreme Court period rule applies this provision because Supreme Court Rules 2000 Part 4 is self-contained.",
+        "version": "Authorised in-force reprint (PublicationDate 20221026), accessed 4 December 2026"
       }
     }
   ],

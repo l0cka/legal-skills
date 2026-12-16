@@ -9,15 +9,12 @@
     "use": "discovery lead only"
   },
   "no_entry_at_snapshot": [
-    "Tasmania",
     "Australian Capital Territory",
     "Northern Territory",
-    "Victorian Civil and Administrative Tribunal",
-    "Magistrates' Court of Victoria",
     "Queensland District and Magistrates Courts",
     "Western Australian District and Magistrates Courts"
   ],
-  "no_entry_note": "The index source listed no instrument for these forums on the as-at date. That is not evidence that none exists. At the 16 November 2026 review, instruments were located on the forums' own websites for the Victorian Civil and Administrative Tribunal (Practice Note PNVCAT 11, effective 22 December 2025) and the District Court of Queensland (Practice Direction 12 of 2025), and Supreme Court of Tasmania guidelines commencing 21 October 2026 were reported but not opened at the court's website. None has been read into this register yet: open each at the forum's website.",
+  "no_entry_note": "The index source listed no instrument for these forums on the as-at date. That is not evidence that none exists. At the 16 December 2026 review, official instruments were read in full and added or upgraded for the Victorian Civil and Administrative Tribunal (PNVCAT 11), Magistrates' Court of Victoria (AI Guidelines issued 19 October 2026), County Court of Victoria (PNCCV 1-2026, 5 June 2026) and Supreme Court of Tasmania (Gen AI Guidelines commencing 21 October 2026). District Court of Queensland Practice Direction 12 of 2025 remains unread (courts.qld.gov.au district-court practice-directions URL returned 404): open it at the forum's website.",
   "instruments": [
     {
       "id": "fca-gpn-ai",
@@ -28,6 +25,7 @@
       "commences": "not stated in the instrument",
       "official_source": "https://www.fedcourt.gov.au/law-and-practice/practice-documents/practice-notes/gpn-ai",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
         "No outright ban. Affidavits and witness statements must reflect the person's own knowledge, and expert reports the expert's own opinion and reasoning (paras 4.7 to 4.9)",
         "Disclosure where AI summarised or analysed material a witness relies on, or affects admissibility (para 4.10), in the body at the start (para 4.11)",
@@ -40,22 +38,30 @@
       "forum": "Federal Circuit and Family Court of Australia",
       "jurisdiction": "Commonwealth",
       "instrument": "Practice Direction: Use of Artificial Intelligence (PD-AI)",
-      "issued": "not established",
-      "commences": "not established",
+      "issued": "2026-05-29",
+      "commences": "not stated in the instrument",
       "official_source": "https://www.fcfcoa.gov.au/sites/default/files/2026-05/fcfcoa_pd_-_use_of_artificial_intelligence_-_pd-ai_-_0526v1.pdf",
-      "evidence_state": "listed by the Law Society of NSW; instrument not read",
-      "points_at_snapshot": []
+      "evidence_state": "read at the official source",
+      "points_at_snapshot": [
+        "Applies to all Division 1 and Division 2 proceedings and all court users, including AI embedded in drafting, search, transcription and document-management software; distinguishes Closed AI from Public AI (paras 1.1, 1.4, 1.6 and 2.1)",
+        "Must verify accuracy, currency, authorities, quotes and media authenticity and not rely solely on GenAI to fact-check or proofread; use NAATI certified translators for non-English material (paras 4.4 to 4.7)",
+        "Affidavits must reflect the witness's own knowledge, experience or opinion in the witness's own words (para 4.9); lawyers engaging a private expert must provide PD-AI and ensure the expert certifies reading it (para 4.10)",
+        "No mandatory disclosure or certification for non-experts unless requested, but responsible users must be able to explain tool use, checking and supervision if asked (para 4.11)",
+        "Prohibits AI family violence or litigation abuse (para 4.20) and AI recording or transcription of proceedings (para 5.6); sanctions include disregarding material, costs or regulator referral (para 4.21)",
+        "Disable chat history and web search if available, keep confidential or sensitive info out of public GenAI, and do not enter discovery, subpoenaed, suppressed or implied-undertaking material unless closed-environment, supplier-confidentiality, no-LLM-training and proceeding-only conditions are met (paras 5.2 to 5.5)"
+      ]
     },
     {
       "id": "art-gen-ai-pd-2026",
       "forum": "Administrative Review Tribunal",
       "jurisdiction": "Commonwealth",
-      "instrument": "Administrative Review Tribunal (Generative AI) Practice Direction 2026",
+      "instrument": "Administrative Review Tribunal (Use of Generative AI) Practice Direction 2026",
       "issued": "2026-08-20",
       "commences": "on signing (para 1.3)",
       "official_source": "https://www.art.gov.au/sites/default/files/2026-08/Administrative%20Review%20Tribunal%20%28Generative%20AI%29%20Practice%20Direction.pdf",
       "evidence_state": "read at the official source",
       "points_at_snapshot": [
+        "Cover heading reads '(Use of Generative AI)' while the running footer reads '(Generative AI)'",
         "Statutory declarations and witness statements must not have evidence made up, exaggerated, changed or added to by AI (para 3.9)",
         "Disclosure where AI summarised or analysed witness material or translated evidence (para 3.11), prominently near the start (para 3.13)",
         "Verify authorities (para 3.6(b)); no reliance on a tool to verify its own output (para 2.4(f))",
@@ -67,16 +73,17 @@
       "forum": "Fair Work Commission",
       "jurisdiction": "Commonwealth",
       "instrument": "Guidance note: Use of generative artificial intelligence in Commission cases",
-      "issued": "2026-08",
+      "issued": "2026-08-24",
       "commences": "2026-10-20",
-      "official_source": "https://www.fwc.gov.au/about-us/news-and-media/news/new-genai-requirements-commission-cases",
-      "evidence_state": "news item read at the official source on 2026-11-16; guidance note not read",
+      "official_source": "https://www.fwc.gov.au/documents/resources/guidance-note-use-of-generative-ai-in-commission-cases.pdf",
+      "evidence_state": "read at the official source",
       "points_at_snapshot": [
-        "A person who uses generative AI to prepare a document for a Commission case must say so and say how it was used",
-        "The person must check the document is correct and relevant to the case",
-        "A witness statement or declaration must be based on the maker's own knowledge, reflect their own words and be true to the best of their knowledge",
-        "Legal practitioners and other professional representatives must hyperlink any case law mentioned in a document prepared using generative AI",
-        "These points paraphrase the Commission's 20 October 2026 news item. Read the guidance note itself, which replaced the 25 March 2026 exposure draft, before relying on them"
+        "Applies to creating, writing, editing, modifying or preparing any document lodged in a Commission case, excluding spelling, grammar or formatting-only use (paras 5 to 7)",
+        "Requirement 1: state in the document that GenAI was used and how it was used (paras 8 and 25 to 27)",
+        "Requirement 2: human-verify all facts, evidence, cases, legislation and quotes — not using the same or another GenAI tool — and state in the document that all details have been checked (paras 9 to 10 and 28 to 33)",
+        "Requirement 3: do not use GenAI to create factual content of a witness statement or declaration; check it reflects own knowledge and words, state this in the document and sign the truth declaration (paras 12 to 13 and 34 to 38)",
+        "Professional representatives (lawyers, paid agents, employed HR advisers, union/employer org reps) must hyperlink all referred case law where available (paras 45 to 46; recommended for others at paras 11 and 32)",
+        "Do not enter another person's personal information or confidential case information into public GenAI (which includes paid or subscription ChatGPT, Claude, CoPilot and Gemini) or unsecured GenAI (paras 14, 39 to 43 and 46); non-compliance risks less weight, disregard, costs, dismissal or regulator complaint (paras 15 and 44)"
       ]
     },
     {
@@ -189,12 +196,54 @@
       "id": "vcc-guidelines",
       "forum": "County Court of Victoria",
       "jurisdiction": "Victoria",
-      "instrument": "Guidelines for litigants on the responsible use of AI in litigation",
-      "issued": "not established",
-      "commences": "not established",
+      "instrument": "Practice Note PNCCV 1-2026: The Use of Artificial Intelligence by Court Users",
+      "issued": "2026-06-05",
+      "commences": "2026-06-05",
       "official_source": "https://www.countycourt.vic.gov.au/practice-notes",
-      "evidence_state": "listed by the Law Society of NSW; instrument not read",
-      "points_at_snapshot": []
+      "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
+      "points_at_snapshot": [
+        "Authorised by Chief Judge Chambers (Version 1.0, 5 June 2026; listed on the court's practice-notes page as updated 9 June 2026) for all Divisions; supersedes the Guidelines for Litigants updated 3 July 2024 (Document Control)",
+        "Applies to all Court users (lawyers, represented and self-represented litigants, lay and expert witnesses) and all Court documents including pleadings, submissions, affidavits, witness statements and expert reports; informed by the eight VLRC principles and distinguishes public AI from closed AI (Sections 1 to 3)",
+        "Court users remain responsible for Court document content, must not mislead the Court or participants, remain bound by the Civil Procedure Act 2010 (Vic), and risk costs orders; lawyers relying on unverified AI outputs risk referral to the Victorian Legal Services Board and Commissioner and personal costs orders (Section 5: Duties)",
+        "Must not enter confidential or sensitive information (including material subject to non-publication or suppression orders) into public AI tools; for closed AI tools, users must review contractual terms and privacy/confidentiality settings to confirm a secure environment (Section 5: Privacy matters)",
+        "No outright ban on evidence preparation, but particular caution is required for affidavits, witness statements and expert reports; documents must reflect the person's own knowledge and words, and expert reports must comply with the applicable Code of Conduct or Practice Note (Form 44A, PNCR 1-2025, PNCR 1-2017) (Section 5: Preparation of evidence)",
+        "AI-produced content must be verified with meaningful human control, including verifying authorities and quotes from reliable sources; one AI tool cannot verify another AI tool (though original source material housed within a GenAI tool may be used). No mandatory upfront disclosure, but the Court may direct further information and users must be prepared to identify AI-produced portions and explain verification (Section 6: Verification requirement)"
+      ]
+    },
+    {
+      "id": "mcv-ai-guidelines",
+      "forum": "Magistrates' Court of Victoria",
+      "jurisdiction": "Victoria",
+      "instrument": "Guidelines for the use of artificial intelligence by Court users",
+      "issued": "2026-10-19",
+      "commences": "not stated in the instrument",
+      "official_source": "https://www.mcv.vic.gov.au/sites/default/files/2026-10/MCV%20Guidelines%20-%20Use%20of%20Artificial%20Intelligence%20by%20Court%20users.pdf",
+      "evidence_state": "read at the official source",
+      "points_at_snapshot": [
+        "Applies to all venues of the Magistrates' Court of Victoria and all court users including practitioners and police prosecutors (paras 2 to 3)",
+        "Court users remain accountable for all filed or relied-upon material and must verify all propositions, quotes and citations with meaningful human control (paras 4 to 6 and 9 to 10)",
+        "Practitioners must exercise particular caution with affidavits, witness statements and expert reports so they reflect the person's own knowledge and words (para 8)",
+        "Court may direct further information; users must be prepared to identify AI-produced portions and explain verification; inaccuracies risk costs or regulatory referral (paras 11 to 13)",
+        "Recording proceedings and AI transcription of unauthorised recordings are prohibited; an AI transcript of an authorised audio recording is not an official court record (paras 14 to 18)"
+      ]
+    },
+    {
+      "id": "vcat-pnvcat-11",
+      "forum": "Victorian Civil and Administrative Tribunal",
+      "jurisdiction": "Victoria",
+      "instrument": "Practice Note – PNVCAT 11: Use of Generative Artificial Intelligence",
+      "issued": "not stated in the instrument",
+      "commences": "2025-12-22",
+      "official_source": "https://www.vcat.vic.gov.au/media/551/download",
+      "evidence_state": "read at the official source",
+      "points_at_snapshot": [
+        "Issued by the Rules Committee under s 158 of the VCAT Act for all Divisions and all parties, lawyers, support persons and expert witnesses (paras 3 to 4)",
+        "Prohibits submitting or uploading suppressed, subpoenaed, discovered, tribunal-book, protected or publication-prohibited material (including under s 34 of the VCAT Act) into a Gen AI tool (para 14)",
+        "Parties using Gen AI tools should disclose use to other parties and the Tribunal, e.g. on the front page; a Member may request verification assurance and process details (paras 16 to 18)",
+        "Independent verification of submissions, real-world citations and witness evidence is expected, and verification must not be performed using a Gen AI tool (paras 19 to 21)",
+        "Expert reports must not use Gen AI to generate an opinion (para 22); experts must disclose the tool (closed-loop or open-loop), uploaded material and AI-prepared portions in the report, and parties must notify experts of PNVCAT 11 (paras 23 to 25)"
+      ]
     },
     {
       "id": "qsc-pd-5-2025",
@@ -221,8 +270,13 @@
       "commences": "not stated in the instrument",
       "official_source": "https://www.qcat.qld.gov.au/__data/assets/pdf_file/0006/884940/qcat-practice-direction-10-of-2025-accuracy-of-references-in-submissions.pdf",
       "evidence_state": "read at the official source",
+      "reverified_on": "2026-12-16",
       "points_at_snapshot": [
-        "Same duties as Supreme Court Practice Direction 5 of 2025 (paras 6, 9 and 14)"
+        "Written submissions must name the responsible person(s) at the end; for legal practitioners this must be an individual solicitor or barrister, not only the firm; the oral advocate also becomes a responsible person for written submissions (paras 5 to 7)",
+        "Legal practitioner responsible persons must verify the accuracy and relevance of all references to legislation, authorities and other sources and ensure expression reflects professional and ethical judgment for written and oral submissions (paras 9 to 13)",
+        "Non-existent references risk referral to the Legal Services Commissioner and/or a show-cause order on personal costs (para 14)",
+        "Self-represented litigants are directed to the non-lawyers Gen AI guidelines (updated 15 September 2025) and must check references via public legal sources; non-existent references risk adjournment, reduced reliance or adverse costs (paras 15 to 17)",
+        "No affidavit ban, mandatory AI disclosure or confidentiality clause in this instrument"
       ]
     },
     {
@@ -242,12 +296,37 @@
       "id": "sa-courts-guidelines",
       "forum": "South Australian courts",
       "jurisdiction": "South Australia",
-      "instrument": "Guidelines concerning the use of Generative Artificial Intelligence in litigation in South Australian Courts",
-      "issued": "not established",
-      "commences": "reported on the courts' page as applying from 2026-01-01",
-      "official_source": "https://www.courts.sa.gov.au/2025/12/24/guidelines-concerning-the-use-of-generative-artificial-intelligence-in-litigation-in-south-australian-courts/",
-      "evidence_state": "announcement page partly read at the official source; guidelines not read",
-      "points_at_snapshot": []
+      "instrument": "Guidelines concerning the use of Generative artificial intelligence in litigation in South Australian Courts",
+      "issued": "not stated in the instrument",
+      "commences": "2026-01-01",
+      "official_source": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+      "evidence_state": "read at the official source",
+      "points_at_snapshot": [
+        "Applies from 1 January 2026 to Supreme, District, Magistrates, Youth, ERD Courts and Court of Disputed Returns under UCR 2020, USSR 2022 and JCR 2022 (para 1)",
+        "No mandatory disclosure statement in filed legal documents, but parties must be in a position to inform a judicial officer if questioned (para 43)",
+        "Inappropriate to present substantive Gen AI content without taking steps to verify accuracy and reliability; party or lawyer remains personally responsible (paras 12, 26, 29 and 42)",
+        "Uploading Harman-undertaking, suppressed, privileged, confidential or settlement material to a non-closed Gen AI system risks breach of obligations and contempt (paras 30 to 36 and 44)",
+        "Witness statements and affidavits carry no absolute ban (noting predictive text, para 52), but require strict witness-integrity care (paras 48 to 56); rarely proper for self-represented litigants to draft content (para 57) or for character references (para 71)",
+        "Undisclosed Gen AI alteration or enhancement of photographic or video evidence is inappropriate (paras 60 to 61); transparent disclosure is required for readability or organisation aides memoire (para 63)",
+        "An expert opinion based on Gen AI is likely inadmissible (para 66); preparatory use requires deployment to be reasonably apparent from the report and reliability to be establishable (paras 67 to 68)"
+      ]
+    },
+    {
+      "id": "tassc-genai-guidelines",
+      "forum": "Supreme Court of Tasmania",
+      "jurisdiction": "Tasmania",
+      "instrument": "Guidelines for the Use of Generative Artificial Intelligence",
+      "issued": "2026-10-21",
+      "commences": "2026-10-21",
+      "official_source": "https://supremecourt-tas-gov-au.assets.ionatahosting.net/uploads/2026/10/AI-Guidelines-for-Court-Users.pdf",
+      "evidence_state": "read at the official source",
+      "points_at_snapshot": [
+        "Applies from 21 October 2026 to all Supreme Court of Tasmania proceedings and all court users including lawyers, litigants, witnesses and third parties (paras 1.1 to 1.4)",
+        "Affidavits and witness statements must reflect the person's own knowledge, experience and words; expert reports must contain the expert's own opinion and reasoning and comply with the Expert Witness Code of Conduct (para 3.6)",
+        "Do not enter confidential, privileged, private, suppressed or implied-undertaking information into an AI tool that is not a closed tool (paras 3.7 to 3.8)",
+        "Verify all facts, citations, legislation, media authenticity and jurisdictional applicability by a person, not solely by a Gen AI tool (paras 4.1 to 4.3)",
+        "No mandatory certification, but must disclose Gen AI use if asked and explain the tool, how it was used and checking steps; experts must disclose under the Expert Witness Code of Conduct (paras 4.4 to 4.5); sanctions include disregard, costs, dismissal or Legal Profession Board of Tasmania referral (paras 5.1 to 5.2)"
+      ]
     },
     {
       "id": "wasc-guidelines",
